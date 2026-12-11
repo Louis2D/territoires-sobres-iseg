@@ -104,7 +104,7 @@ for (const a of articles) {
   const scoreHumain = totalHumain(revue);
   const relu = reelles([a.relu_par])[0];
   const contenu = `<article class="prose">
-<p class="meta"><span class="etiquette">${a.type === "pilier" ? "Article pilier" : "Article"}</span></p>
+<p class="surtitre">${a.type === "pilier" ? "Article pilier" : "Article satellite"} · ${esc(config.blog.nom)}</p>
 <h1>${esc(a.titre)}</h1>
 <p class="meta">Publié le <time datetime="${a.date_publication}">${dateFr(a.date_publication)}</time>${a.date_mise_a_jour && a.date_mise_a_jour !== a.date_publication ? ` · mis à jour le <time datetime="${a.date_mise_a_jour}">${dateFr(a.date_mise_a_jour)}</time>` : ""}${auteurs.length ? ` · par ${esc(auteurs.join(", "))}` : ""}</p>
 <p class="definition">${rendreCorps(a.definition, a.sources).replace(/^<p>|<\/p>\n?$/g, "")}</p>
@@ -155,6 +155,7 @@ ${autres.length ? `<nav aria-labelledby="serie"><h2 id="serie">Dans la même sé
 }
 
 // ------------------------------------------------------------ accueil
+const pilier = articles.find((x) => x.type === "pilier");
 const carte = config.carte_des_sujets.map((s) => {
   const a = articles.find((x) => x.sujet_id === s.id);
   return a
@@ -165,10 +166,15 @@ ecrire("/", page({
   chemin: "/",
   titre: config.blog.nom,
   description: config.promesse,
-  contenu: `<div class="prose"><h1>${esc(config.blog.nom)}</h1>
+  contenu: `<section class="ouverture" aria-labelledby="titre-accueil">
+<p class="surtitre">Carnet pédagogique · énergie, air, données</p>
+<h1 id="titre-accueil">${esc(config.blog.nom)}</h1>
 <p class="chapeau">${esc(config.promesse)}</p>
-<p>Pour qui : ${esc(config.lecteur.qui)}.</p></div>
-<h2>La série : un article pilier et quatre satellites</h2>
+<p class="pour-qui">Pour qui : ${esc(config.lecteur.qui)}.</p>
+${pilier ? `<a class="appel" href="/articles/${pilier.slug}/">Lire l'article pilier</a>` : `<a class="appel" href="/coulisses/">Voir la chaîne de production</a>`}
+</section>
+<p class="surtitre">La série</p>
+<h2 class="titre-serie">Un article pilier et quatre satellites</h2>
 <ul class="cartes">${carte.join("")}</ul>`,
   jsonld: [blogLd, { "@type": "WebSite", name: config.blog.nom, url: `${URL_SITE}/`, inLanguage: "fr-FR" }],
 }));
@@ -178,7 +184,7 @@ ecrire("/glossaire/", page({
   chemin: "/glossaire/",
   titre: "Glossaire",
   description: "Dix termes de l'éclairage public, de l'énergie et de la qualité de l'air, définis en une phrase.",
-  contenu: `<div class="prose"><h1>Glossaire</h1><p class="chapeau">Dix termes, une phrase chacun, repris à l'identique dans tous les articles.</p>
+  contenu: `<div class="prose"><p class="surtitre">Référence</p><h1>Glossaire</h1><p class="chapeau">Dix termes, une phrase chacun, repris à l'identique dans tous les articles.</p>
 <dl>${config.glossaire.map((g) => `<dt id="${g.terme.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-")}"><strong>${esc(g.terme)}</strong></dt><dd>${esc(g.definition)}</dd>`).join("\n")}</dl></div>`,
   jsonld: [{ "@type": "DefinedTermSet", name: `Glossaire de ${config.blog.nom}`, hasDefinedTerm: config.glossaire.map((g) => ({ "@type": "DefinedTerm", name: g.terme, description: g.definition })) }],
 }));
@@ -189,7 +195,7 @@ ecrire("/a-propos/", page({
   chemin: "/a-propos/",
   titre: "À propos : méthode, IA utilisées, équipe",
   description: "Méthode de production, intelligences artificielles utilisées et équipe du blog pédagogique.",
-  contenu: `<div class="prose"><h1>À propos</h1>
+  contenu: `<div class="prose"><p class="surtitre">Méthode · IA · équipe</p><h1>À propos</h1>
 <p class="chapeau">${esc(config.blog.nom)} est le blog « bac à sable » d'une équipe d'étudiants de l'ISEG (MBA spécialisé, 4e année), réalisé pour le cas pratique « Être visible dans les IA ». Il n'est pas indexé et ne représente aucune entreprise.</p>
 <h2>Notre promesse</h2><p>${esc(config.promesse)} Lecteur visé : ${esc(config.lecteur.qui)}.</p>
 <h2>Les IA utilisées, et pour quoi</h2>
@@ -252,7 +258,7 @@ ecrire("/coulisses/", page({
   chemin: "/coulisses/",
   titre: "Coulisses : la chaîne de production en direct",
   description: "Chaîne de production, notes des agents et des humains, journal des exécutions, tests des agents et banc de citabilité.",
-  contenu: `<h1>Coulisses</h1>
+  contenu: `<p class="surtitre">Transparence</p><h1>Coulisses</h1>
 <p class="chapeau prose">Tout ce que fait la chaîne est tracé ici, mis à jour à chaque publication : qui a fait quoi, avec quel modèle, pour quel coût, et où l'humain a tranché.</p>
 <ul class="chiffres">
 <li><strong>${articles.length}</strong> article(s) publié(s)</li>
