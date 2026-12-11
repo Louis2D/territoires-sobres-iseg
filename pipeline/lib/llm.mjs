@@ -59,9 +59,11 @@ async function appelerClaude(nom, systeme, entree, schema, effort = "medium") {
   // Repli côté serveur si un classifieur de sécurité refuse la requête
   // (proposé pour Sonnet / Opus / Fable ; Haiku n'en a pas).
   const repli = /^claude-(sonnet|opus|fable)-5/.test(nom) ? { betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" } : {};
-  const r = await client.beta.messages.parse({
+  // 20 000 jetons : le raisonnement du modèle en consomme une bonne part (jusqu'à 13 700 observés
+  // pour un article). Au-delà de ~21 000, le SDK exige le mode streaming.
+  const requete = {
     model: nom,
-    max_tokens: 16000,
+    max_tokens: 20000,
     ...repli,
     system: systeme,
     messages: [{
@@ -71,7 +73,19 @@ async function appelerClaude(nom, systeme, entree, schema, effort = "medium") {
         : entree,
     }],
     output_config: { effort, format: betaZodOutputFormat(schema) },
-  });
+  };
+  // Une réponse coupée (JSON incomplet) est rejouée une fois avant d'abandonner.
+  let r;
+  for (let essai = 1; ; essai++) {
+    try {
+      r = await client.beta.messages.parse(requete);
+      if (r.stop_reason !== "max_tokens") break;
+    } catch (e) {
+      if (!/Failed to parse structured output/.test(e.message) || essai >= 2) throw e;
+    }
+    if (essai >= 2) break;
+    console.warn(`  ${nom} : réponse tronquée, nouvel essai…`);
+  }
   if (r.stop_reason === "refusal") {
     throw new Error(`Refus du modèle (${r.stop_details?.category ?? "sans catégorie"}).`);
   }
