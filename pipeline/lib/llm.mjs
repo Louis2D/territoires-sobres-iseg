@@ -107,7 +107,8 @@ async function appelerGemini(nomDemande, systeme, entree, schema) {
   if (!process.env.GEMINI_API_KEY) {
     throw new Error("GEMINI_API_KEY manquante (clé gratuite Google AI Studio, secret GitHub ou .env).");
   }
-  const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+  // Délai maximal de 2 minutes par appel : un appel bloqué ne fige pas toute la chaîne.
+  const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY, httpOptions: { timeout: 120000 } });
   const nom = await resoudreGemini(ai, nomDemande);
   let derniere;
   for (let essai = 1; essai <= 4; essai++) {
@@ -138,7 +139,7 @@ async function appelerGemini(nomDemande, systeme, entree, schema) {
       const statut = e?.status ?? e?.code;
       const reessayable = [429, 500, 503].includes(statut) || e instanceof SyntaxError || e instanceof z.ZodError;
       if (!reessayable || essai === 4) break;
-      console.warn(`  Gemini, essai ${essai} échoué (${statut ?? e.name}) : nouvel essai…`);
+      console.warn(`  Gemini, essai ${essai} échoué (${statut ?? e.name} ${String(e.message).slice(0, 120)}) : nouvel essai…`);
       await attendre(essai * 8000);
     }
   }
