@@ -108,6 +108,8 @@ sources_reference:
   - url: "https://www.ecologie.gouv.fr/politiques-publiques/dispositif-certificats-deconomies-denergie"
     editeur: "Ministère de la Transition écologique"
     sujets: [aides, pilier]
+  # Page générale du Fonds vert : ne dit rien de l'éclairage. La mesure « luminaires » a été
+  # supprimée en 2025 (voir le bilan 2025 plus bas) : ne pas la présenter comme ouverte.
   - url: "https://www.ecologie.gouv.fr/fonds-vert"
     editeur: "Ministère de la Transition écologique"
     sujets: [aides]
@@ -117,15 +119,9 @@ sources_reference:
   - url: "https://aides-territoires.beta.gouv.fr/"
     editeur: "Aides-territoires (État)"
     sujets: [aides]
-  - url: "https://www.afe-eclairage.fr/"
-    editeur: "Association française de l'éclairage"
-    sujets: [led, pilier]
   - url: "https://www.atmo-france.org/"
     editeur: "Atmo France, fédération des AASQA"
     sujets: [air]
-  - url: "https://www.data.gouv.fr/fr/datasets/?q=eclairage+public"
-    editeur: "data.gouv.fr"
-    sujets: [interventions, pilier]
   - url: "https://www.atmo-france.org/article/lindice-atmo"
     editeur: "Atmo France, fédération des AASQA"
     sujets: [air]
@@ -138,8 +134,44 @@ sources_reference:
   - url: "https://www.cerema.fr/fr/mots-cles/eclairage-public"
     editeur: "Cerema"
     sujets: [led, pilier, interventions]
-  - url: "https://guides.data.gouv.fr/"
-    editeur: "data.gouv.fr, guides de la donnée publique"
+  # Ajouts du 11/12/2026, après la première veille : trois sources retirées (page d'accueil AFE
+  # vide, résultats de recherche data.gouv.fr, sommaire des guides data.gouv.fr : aucun fait
+  # exploitable) et remplacées par des pages précises, récupérées et relues une par une.
+  - url: "https://www.cerema.fr/fr/actualites/eclairage-public-poste-cle-reduire-consommations-energie"
+    editeur: "Cerema"
+    sujets: [pilier, led, aides]
+  - url: "https://www.cerema.fr/fr/actualites/extinction-eclairage-public-nouvelles-donnees-2024-2025"
+    editeur: "Cerema"
+    sujets: [pilier, led]
+  - url: "https://www.cerema.fr/fr/actualites/methode-novatrice-du-cerema-gerer-durablement-eclairage"
+    editeur: "Cerema"
+    sujets: [pilier, led]
+  - url: "https://www.banquedesterritoires.fr/eclairage-public-une-gestion-optimiser-estime-la-cour-des-comptes"
+    editeur: "Banque des Territoires (Localtis), synthèse d'un rapport de la Cour des comptes"
+    sujets: [pilier, led, aides]
+  - url: "https://www.banquedesterritoires.fr/eclairage-et-sobriete-energetique-un-nouveau-guide-pour-aider-les-elus-passer-laction"
+    editeur: "Banque des Territoires (Localtis)"
+    sujets: [led]
+  # PDF officiels : le récupérateur ne lit pas les PDF, l'extrait est recopié mot pour mot.
+  - url: "https://www.ecologie.gouv.fr/sites/default/files/documents/Bilan_Fonds_vert_2025.pdf"
+    editeur: "Ministère de la Transition écologique, Fonds vert, bilan 2025 (juin 2026)"
+    sujets: [aides, pilier]
+    extrait: "En parallèle, plusieurs mesures présentes en 2023 et 2024 ont été supprimées : la mesure de soutien à la rénovation des parcs de luminaires publics a été supprimée en 2025 et le financement des opérations est renvoyé à d'autres sources publiques et privées. […] l'inéligibilité de très nombreux projets de rénovation des luminaires publics en raison de l'extinction de la mesure en 2025."
+  - url: "https://www.ecologie.gouv.fr/sites/default/files/documents/FV_Cahier_Ingenierie.pdf"
+    editeur: "Ministère de la Transition écologique, Fonds vert, cahier « Appui à l'ingénierie », édition 2026"
+    sujets: [aides, pilier]
+    extrait: "La Banque des Territoires accompagne l'élaboration des projets de rénovation énergétique des bâtiments publics et des parcs d'éclairage public, visant à prioriser les travaux de rénovation et réaliser des études techniques, juridiques et financières nécessaires pour mettre en place des projets. […] (tableau, ligne « Financement des projets d'éclairage publics urbain ») : En particulier le Prêt Transformation écologique pour le financement des projets de maîtrise de l'éclairage public."
+  - url: "https://publications.cerema.fr/webdcdc/les-essentiels/ponts/"
+    editeur: "Cerema, « Ponts et murs communaux, apprendre à les gérer »"
+    sujets: [interventions]
+  - url: "https://www.cerema.fr/fr/actualites/surveillance-entretien-courant-ouvrages-art-routiers-guide"
+    editeur: "Cerema"
+    sujets: [interventions]
+  - url: "https://www.cerema.fr/fr/activites/services/connaitre-visualiser-votre-patrimoine-voiries"
+    editeur: "Cerema"
+    sujets: [interventions]
+  - url: "https://smart-city.cerema.fr/gouvernance-des-donnees/havre-seine-metropole"
+    editeur: "Cerema, plateforme Fabric'O"
     sujets: [interventions]
 
 # Veille : flux lus par l'automatisation. Ce sont des SIGNAUX (actualité),
