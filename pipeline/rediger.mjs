@@ -65,9 +65,10 @@ for (let tour = 0; tour <= MAX_REVISIONS; tour++) {
 
   console.log(`[${etiquette}] Pré-qualification indépendante…`);
   const pq = await prequalifier({ article: red.donnees, brief, sources: utilisables });
-  const s = synthese(pq.donnees, verif.bloquants);
+  const s = synthese(pq.donnees, verif.bloquants, verif.reserves);
   journaliser({ etape: "prequalification", slug, tour, version_consignes: pq.version, ...resumeAppel(pq), score: s.total, decision: s.decision, decision_agent: s.decision_agent });
   console.log(`  Score ${s.total}/100, décision ${s.decision}${s.coherent ? "" : ` (l'agent disait ${s.decision_agent})`}`);
+  if (s.reserves) console.log(`  Plafonné à RÉVISER : ${s.reserves.join(" | ")}`);
 
   versions.push({
     tour,
@@ -79,7 +80,7 @@ for (let tour = 0; tour <= MAX_REVISIONS; tour++) {
     prequalification: { consignes: pq.version, modele: pq.modele, jetons: pq.jetons, cout_usd: pq.cout_usd, reponse_brute: pq.brut, grille: pq.donnees, synthese: s },
   });
   if (s.decision === "PUBLIER") break;
-  corrections = [...verif.bloquants, ...pq.donnees.corrections, ...pq.donnees.bloquants.map((b) => `Bloquant ${b.type} : ${b.explication} (« ${b.extrait} »)`), ...verif.alertes.slice(0, 3)];
+  corrections = [...verif.bloquants, ...(verif.reserves ?? []), ...pq.donnees.corrections, ...pq.donnees.bloquants.map((b) => `Bloquant ${b.type} : ${b.explication} (« ${b.extrait} »)`), ...verif.alertes.slice(0, 3)];
 }
 
 const finale = versions.at(-1);

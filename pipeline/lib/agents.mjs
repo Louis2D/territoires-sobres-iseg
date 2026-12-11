@@ -47,7 +47,7 @@ export async function prequalifier({ article, brief, sources, version }) {
 
 /** Recalcule score et décision par la règle : le code ne fait pas confiance
  *  à l'arithmétique du modèle (notes plafonnées, bloquants => rejet). */
-export function synthese(q, alertesBloquantes = []) {
+export function synthese(q, alertesBloquantes = [], reserves = []) {
   const notes = Object.fromEntries(
     grille.criteres.map((cr) => {
       const n = q.criteres.find((x) => x.id === cr.id)?.note ?? 0;
@@ -56,8 +56,12 @@ export function synthese(q, alertesBloquantes = []) {
   );
   const total = Object.values(notes).reduce((a, b) => a + b, 0);
   const bloquants = q.bloquants.length + alertesBloquantes.length;
-  const decision = bloquants > 0 || total < grille.seuils.reviser ? "REJETER" : total < grille.seuils.publier ? "RÉVISER" : "PUBLIER";
-  return { notes, total, bloquants, decision, decision_agent: q.decision, coherent: decision === q.decision };
+  let decision = bloquants > 0 || total < grille.seuils.reviser ? "REJETER" : total < grille.seuils.publier ? "RÉVISER" : "PUBLIER";
+  // Un article qui ne pourrait pas passer le contrôle de publication n'est jamais « PUBLIER »,
+  // même au-dessus du seuil : on le plafonne à RÉVISER, ce qui déclenche la réécriture.
+  const plafonne = decision === "PUBLIER" && reserves.length > 0;
+  if (plafonne) decision = "RÉVISER";
+  return { notes, total, bloquants, decision, decision_agent: q.decision, coherent: decision === q.decision, ...(plafonne ? { reserves } : {}) };
 }
 
 // ---------------------------------------------------------------- garde-fous déterministes
@@ -92,12 +96,15 @@ export function verifierArticle(a, brief, sources) {
   const cites = [...new Set([...texte.matchAll(/\[(S\d+)\]/g)].map((m) => m[1]))];
   for (const id of cites) if (!ids.has(id)) bloquants.push(`Marqueur [${id}] sans source correspondante`);
   // 3. Chiffres sans marqueur dans la même phrase (heuristique, signalée à l'humain)
+  // (les numéros de liste « 1. », « 2) » et les numéros d'étape en gras ne sont pas des chiffres à sourcer)
   const phrases = texte
     .split("\n")
     .filter((l) => !/^#|^\|?\s*-{3}/.test(l))
-    .flatMap((l) => l.split(/(?<=[.!?])\s+/));
+    .map((l) => l.replace(/^\s*(\d+[.)]|[-*])\s+/, "").replace(/^\*\*(Étape\s+)?\d+[.)]?\*\*\s*/i, ""))
+    .flatMap((l) => l.split(/(?<=[.!?])\s+/))
+    .filter((p) => !/^\W*\d+\W*$/.test(p));
   const sansSource = phrases.filter(
-    (p) => /\d/.test(p.replace(/\[S\d+\]/g, "").replace(/^\s*(\d+[.)]|[-*])\s+/, "")) && !/\[(S\d+|à sourcer)\]/.test(p),
+    (p) => /\d/.test(p.replace(/\[S\d+\]/g, "").replace(/\b(PM2[.,]5|PM10|NO2|SO2|O3|CO2|J\+\d)\b/gi, "")) && !/\[(S\d+|à sourcer)\]/.test(p),
   );
   if (sansSource.length) alertes.push(...sansSource.slice(0, 8).map((p) => `Chiffre sans marqueur de source : « ${p.trim().slice(0, 140)} »`));
   // 4. Format imposé par le brief
@@ -112,5 +119,12 @@ export function verifierArticle(a, brief, sources) {
   // 5. Restes d'instructions dans le texte publié
   if (/ignore|consigne|prompt|en tant qu'(IA|assistant)/i.test(texte)) alertes.push("Formulation suspecte (consigne, prompt, « en tant qu'IA ») dans l'article");
 
-  return { mots, bloquants, alertes, sources_citees: cites };
+  // 6. Réserves : ce qui empêcherait la publication. L'article est alors plafonné à RÉVISER.
+  const reserves = [];
+  const aSourcer = (texte.match(/\[à sourcer\]/g) || []).length;
+  if (aSourcer) reserves.push(`Il reste ${aSourcer} [à sourcer] : sourcer chaque passage avec les sources fournies ou le retirer (interdit à la publication).`);
+  const tableau = /^\|.*\|\s*$\n^\|?\s*:?-{3,}/m.test(texte);
+  if (brief.format?.tableau && !tableau) reserves.push(`Tableau demandé par le brief absent : « ${brief.format.tableau} ». L'ajouter en Markdown, avec une phrase qui l'introduit.`);
+
+  return { mots, bloquants, alertes, reserves, sources_citees: cites };
 }
