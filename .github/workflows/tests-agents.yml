@@ -10,6 +10,9 @@ on:
       version:
         description: "Version des consignes (vide = version en production)"
         required: false
+      cas:
+        description: "Cas à rejouer, séparés par des virgules (vide = les 8)"
+        required: false
   push:
     branches: [main]
     paths: ["agents/*/v*.md", "agents/*/tests.yml", "agents/fixtures-tests.yml"]
@@ -35,7 +38,8 @@ jobs:
           MARQUES_INTERDITES: ${{ secrets.MARQUES_INTERDITES }}
           AGENT: ${{ inputs.agent || 'tous' }}
           VERSION: ${{ inputs.version }}
-        run: node pipeline/evals.mjs "$AGENT" $VERSION
+          CAS: ${{ inputs.cas }}
+        run: node pipeline/evals.mjs "$AGENT" $VERSION ${CAS:+--cas "$CAS"}
       - name: Archiver les résultats
         run: |
           git config user.name "github-actions[bot]"

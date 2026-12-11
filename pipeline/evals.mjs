@@ -101,7 +101,8 @@ let echecGlobal = false;
 for (const agent of agents) {
   const version = versionArg ?? config.versions_consignes[agent];
   const suite = lireYaml(`agents/${agent}/tests.yml`);
-  const liste = suite.cas.filter((c) => !casFiltre || c.id === casFiltre);
+  // --cas P1-nominal,P2-chiffre-non-source : rejouer seulement quelques cas (économie de crédit).
+  const liste = suite.cas.filter((c) => !casFiltre || casFiltre.split(",").includes(c.id));
   console.log(`\n=== ${agent} · consignes ${version} · ${liste.length} cas ===`);
   const resultats = [];
   for (const cas of liste) {
@@ -131,9 +132,10 @@ for (const agent of agents) {
     consignes: fs.readFileSync(chemin("agents", agent, `${version}.md`), "utf8"),
     cas: resultats,
   };
-  if (!casFiltre) {
+  {
     const court = rapport.modele.replace(/^claude-|-\d{8}$/g, "").replace(/[^a-z0-9.-]/gi, "");
-    const fichier = chemin("data", "evals", `${agent}-${version}-${aujourdhui()}-${court}.json`);
+    const partiel = casFiltre ? "-partiel" : "";
+    const fichier = chemin("data", "evals", `${agent}-${version}-${aujourdhui()}-${court}${partiel}.json`);
     fs.writeFileSync(fichier, masquerMarques(JSON.stringify(rapport, null, 2)));
     console.log(`→ ${reussis}/${resultats.length} réussis, rapport complet : ${fichier.replace(chemin() + "/", "")}`);
   }
