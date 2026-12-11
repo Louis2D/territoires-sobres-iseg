@@ -22,7 +22,7 @@ Blog « bac à sable » **non indexé** sur l'énergie, l'air et les données de
 | Veille, planification | `pipeline/veille.mjs` dans **GitHub Actions** (cron) | Gratuit sur dépôt public, versionné, journalisé ; pas de compte supplémentaire (Make/Zapier). |
 | File d'attente des briefs | **Issues GitHub** (labels `brief:proposé` → `brief:validé`) | Remplace le tableur : historique, commentaires, validation nominative (l'auteur du label est tracé). |
 | Briefeur, rédacteur | **API Gemini** (clé gratuite AI Studio) | Coût nul, sortie JSON contrainte par schéma. |
-| Pré-qualificateur | **API Claude** (Opus 5.5) | Fournisseur différent du rédacteur : contrôle réellement indépendant ; quelques centimes par article. |
+| Pré-qualificateur | **API Claude** (Sonnet 5.5, effort moyen) | Fournisseur différent du rédacteur : contrôle réellement indépendant ; quelques centimes par article. Le banc de citabilité utilise Haiku 5.5, 20 fois moins cher. |
 | Contrôles bloquants | `pipeline/controles.mjs`, vérification obligatoire sur la PR | La relecture humaine devient une condition technique, pas une bonne intention. |
 | Publication | **Vercel** (Hobby), aperçu automatique par PR | L'humain relit l'article rendu avant de fusionner. |
 | Mesure | `pipeline/banc.mjs` | Livrable 7 automatisé, v1 contre version finale. |

@@ -50,7 +50,7 @@ export function consignes(agent, version = config.versions_consignes[agent]) {
 /** Modèle d'un agent : variable d'environnement si définie, sinon défaut de la config. */
 export function modele(agent) {
   const m = config.modeles[agent];
-  return { fournisseur: m.fournisseur, nom: process.env[m.modele_env] || m.defaut };
+  return { fournisseur: m.fournisseur, nom: process.env[m.modele_env] || m.defaut, effort: m.effort };
 }
 
 export const slugify = (s) =>

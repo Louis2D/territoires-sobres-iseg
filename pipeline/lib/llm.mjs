@@ -10,7 +10,7 @@ import { modele } from "./config.mjs";
 const TARIFS = {
   "claude-opus-5-5": { entree: 4, sortie: 20 },
   "claude-sonnet-5-5": { entree: 2, sortie: 10 },
-  "claude-haiku-5-5": { entree: 0.1, sortie: 0.5 },
+  "claude-haiku-5-5": { entree: 0.1, sortie: 0.5 }, // jusqu'à 100 000 jetons d'entrée
 };
 const cout = (nom, entree, sortie) => {
   const t = TARIFS[nom];
@@ -32,7 +32,7 @@ export async function appelerAgent(agent, systeme, entree, schema, { modeleForce
   const m = modeleForce || modele(agent);
   const debut = Date.now();
   const res = m.fournisseur === "anthropic"
-    ? await appelerClaude(m.nom, systeme, entree, schema)
+    ? await appelerClaude(m.nom, systeme, entree, schema, m.effort)
     : await appelerGemini(m.nom, systeme, entree, schema);
   return {
     ...res,
@@ -44,20 +44,21 @@ export async function appelerAgent(agent, systeme, entree, schema, { modeleForce
   };
 }
 
-async function appelerClaude(nom, systeme, entree, schema) {
+async function appelerClaude(nom, systeme, entree, schema, effort = "medium") {
   if (!process.env.ANTHROPIC_API_KEY && !process.env.ANTHROPIC_AUTH_TOKEN) {
     throw new Error("ANTHROPIC_API_KEY manquante (secret GitHub ou fichier .env local).");
   }
   const client = new Anthropic();
+  // Repli côté serveur si un classifieur de sécurité refuse la requête
+  // (proposé pour Sonnet / Opus / Fable ; Haiku n'en a pas).
+  const repli = /^claude-(sonnet|opus|fable)-5/.test(nom) ? { betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" } : {};
   const r = await client.beta.messages.parse({
     model: nom,
     max_tokens: 16000,
-    // Repli côté serveur si un classifieur de sécurité refuse la requête.
-    betas: ["server-side-fallback-2026-07-01"],
-    fallbacks: "default",
+    ...repli,
     system: systeme,
     messages: [{ role: "user", content: entree }],
-    output_config: { effort: "high", format: betaZodOutputFormat(schema) },
+    output_config: { effort, format: betaZodOutputFormat(schema) },
   });
   if (r.stop_reason === "refusal") {
     throw new Error(`Refus du modèle (${r.stop_details?.category ?? "sans catégorie"}).`);

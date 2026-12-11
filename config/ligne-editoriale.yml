@@ -183,10 +183,18 @@ glossaire:
     definition: "Les données ouvertes sont des données publiques mises à disposition de tous, gratuitement et dans un format réutilisable."
 
 # Modèles utilisés par chaque agent (déclarés aussi sur la page À propos).
+# Choix par la sobriété (support, partie 12 : « le bon modèle pour la tâche ») :
+# - Gemini Flash (offre gratuite) pour briefer et rédiger : coût nul ;
+# - Claude Sonnet 5.5, effort moyen, pour contrôler : il faut du jugement pour
+#   vérifier chaque fait, mais pas le modèle le plus cher (2 $/10 $ par million de jetons) ;
+# - Claude Haiku 5.5, effort faible, pour le banc de citabilité : il joue « une IA qui
+#   répond à une question », 40 fois moins cher qu'Opus (0,10 $/0,50 $).
+# Une variable GitHub (GEMINI_MODEL, CLAUDE_MODEL) peut forcer un autre modèle sans toucher au code.
 modeles:
   briefeur: { fournisseur: google, modele_env: GEMINI_MODEL, defaut: "gemini-flash-latest" }
   redacteur: { fournisseur: google, modele_env: GEMINI_MODEL, defaut: "gemini-flash-latest" }
-  prequalificateur: { fournisseur: anthropic, modele_env: CLAUDE_MODEL, defaut: "claude-opus-5-5" }
+  prequalificateur: { fournisseur: anthropic, modele_env: CLAUDE_MODEL, defaut: "claude-sonnet-5-5", effort: medium }
+  banc_claude: { fournisseur: anthropic, modele_env: CLAUDE_BANC_MODEL, defaut: "claude-haiku-5-5", effort: low }
 
 # Versions de consignes en production (les tests rejouent chaque version).
 versions_consignes:

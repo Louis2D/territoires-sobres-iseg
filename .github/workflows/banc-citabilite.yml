@@ -25,7 +25,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL }}
+          CLAUDE_BANC_MODEL: ${{ vars.CLAUDE_BANC_MODEL }}
           VERSION: ${{ inputs.version }}
           ESSAIS: ${{ inputs.essais }}
         run: node pipeline/banc.mjs --version "$VERSION" --essais "$ESSAIS"
