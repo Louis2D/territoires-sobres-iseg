@@ -77,5 +77,7 @@ npm run build && npm run controles -- --site
 - Bandeau « Projet pédagogique ISEG » sur chaque page, page À propos (méthode, IA, équipe)
 - Une source en liste blanche pour chaque fait ; `[à sourcer]` interdit en publication
 - Aucune marque (contrôlée trois fois : consignes, contrôle automatique après rédaction, contrôle de la PR)
+- **Verrou de mise en ligne** (`pipeline/build-vercel.mjs`) : le build de production Vercel relance tous les contrôles (relecture humaine nommée, fiche de notes, sources, marques, noindex, bandeau). En cas d'échec, le déploiement est refusé et la version précédente reste en ligne, quel que soit l'auteur du commit. L'aperçu d'une PR se construit quand même, avec un avertissement, car il sert à la relecture.
+- Réglages du dépôt : GitHub Actions peut ouvrir les PR d'articles ; `main` est protégée contre la suppression et la réécriture d'historique. Une règle « PR obligatoire » n'a pas été retenue : sur un dépôt personnel, GitHub ne permet pas d'en exempter les commits automatiques du journal, et le verrou Vercel bloque déjà toute publication non conforme.
 - Robot de veille qui s'annonce honnêtement : un site qui le refuse est retiré de la veille, pas contourné
 - Mise hors ligne : supprimer le projet Vercel
