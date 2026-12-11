@@ -21,12 +21,17 @@ export async function briefer({ sujet, signal, sourcesCandidates, version }) {
 }
 
 // ---------------------------------------------------------------- rédacteur
-export async function rediger({ brief, sources, corrections, version }) {
+export async function rediger({ brief, sources, corrections, precedente, version }) {
   const c = consignes("redacteur", version);
+  // En révision, le rédacteur repart de sa version précédente : sans elle, il réécrivait tout
+  // et perdait au passage ce qui était déjà conforme (le tableau de l'article sur l'air, 11/12/2026).
   const entree = [
     `<brief>\n${YAML.stringify(brief)}</brief>`,
     baliserSources(sources),
-    corrections?.length ? `<corrections>\n${corrections.map((x, i) => `${i + 1}. ${x}`).join("\n")}\n</corrections>` : "",
+    precedente ? `<version_precedente>\n${articleEnTexte(precedente)}\n</version_precedente>` : "",
+    corrections?.length
+      ? `<corrections>\n${precedente ? "Pars de la version précédente : applique seulement les corrections ci-dessous et garde tout le reste à l'identique (structure, tableau, passages sourcés, FAQ).\n" : ""}${corrections.map((x, i) => `${i + 1}. ${x}`).join("\n")}\n</corrections>`
+      : "",
   ].filter(Boolean).join("\n\n");
   const r = await appelerAgent("redacteur", c.texte, entree, Article);
   return { ...r, version: c.version, entree };
@@ -126,5 +131,5 @@ export function verifierArticle(a, brief, sources) {
   const tableau = /^\|.*\|\s*$\n^\|?\s*:?-{3,}/m.test(texte);
   if (brief.format?.tableau && !tableau) reserves.push(`Tableau demandé par le brief absent : « ${brief.format.tableau} ». L'ajouter en Markdown, avec une phrase qui l'introduit.`);
 
-  return { mots, bloquants, alertes, reserves, sources_citees: cites };
+  return { mots, bloquants, alertes, reserves, tableau, sources_citees: cites };
 }

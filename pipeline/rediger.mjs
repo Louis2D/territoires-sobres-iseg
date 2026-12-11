@@ -54,7 +54,7 @@ let corrections = [];
 for (let tour = 0; tour <= MAX_REVISIONS; tour++) {
   const etiquette = tour === 0 ? "v1" : `v${tour + 1} (révision)`;
   console.log(`\n[${etiquette}] Rédaction…`);
-  const red = await rediger({ brief, sources: utilisables, corrections });
+  const red = await rediger({ brief, sources: utilisables, corrections, precedente: versions.at(-1)?.redaction.article });
   journaliser({ etape: "redaction", slug, tour, version_consignes: red.version, ...resumeAppel(red) });
   if (red.donnees.refus) {
     journaliser({ etape: "refus_redacteur", slug, motif: red.donnees.refus });
@@ -80,7 +80,8 @@ for (let tour = 0; tour <= MAX_REVISIONS; tour++) {
     prequalification: { consignes: pq.version, modele: pq.modele, jetons: pq.jetons, cout_usd: pq.cout_usd, reponse_brute: pq.brut, grille: pq.donnees, synthese: s },
   });
   if (s.decision === "PUBLIER") break;
-  corrections = [...verif.bloquants, ...(verif.reserves ?? []), ...pq.donnees.corrections, ...pq.donnees.bloquants.map((b) => `Bloquant ${b.type} : ${b.explication} (« ${b.extrait} »)`), ...verif.alertes.slice(0, 3)];
+  const aGarder = brief.format?.tableau && verif.tableau ? ["Garde le tableau tel quel (il répond à la demande du brief) ; corrige seulement une cellule signalée."] : [];
+  corrections = [...verif.bloquants, ...(verif.reserves ?? []), ...aGarder, ...pq.donnees.corrections, ...pq.donnees.bloquants.map((b) => `Bloquant ${b.type} : ${b.explication} (« ${b.extrait} »)`), ...verif.alertes.slice(0, 3)];
 }
 
 const finale = versions.at(-1);
