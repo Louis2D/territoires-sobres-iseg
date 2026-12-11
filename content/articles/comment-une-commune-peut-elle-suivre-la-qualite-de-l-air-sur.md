@@ -59,8 +59,8 @@ faq:
       l'AASQA de sa région.
   - question: Peut-on attribuer une baisse de l'indice à une action communale ?
     reponse: Pas avec ces seules données. L'indice est calculé à l'échelle de la
-      commune ou de l'intercommunalité [S1]. Il ne mesure pas la situation au
-      pied d'une rue [S1], et le calcul intègre des prévisions météorologiques
+      commune ou de l'intercommunalité [S1]. Il décrit une situation de fond,
+      éloignée des axes de trafic [S1], et le calcul intègre des prévisions météorologiques
       [S1].
 a_sourcer:
   - Coordonnées et couverture de l'AASQA régionale de la commune.
@@ -91,14 +91,14 @@ Il repose sur cinq polluants réglementés [S1] :
 - PM10 : particules fines de moins de 10 micromètres [S1].
 - PM2.5 : particules fines de moins de 2,5 micromètres [S1].
 - NO2 : dioxyde d'azote, un gaz [S1].
-- Ozone (O3) : gaz dont les concentrations montent pendant les vagues de chaleur [S4].
+- Ozone (O3) [S1].
 - SO2 : dioxyde de soufre, un gaz [S1].
 
 Pour chaque polluant, un sous-indice est calculé à partir de la concentration maximale relevée sur le territoire. Le qualificatif final est le plus négatif des cinq [S1]. Un arrêté du 10 juillet 2020 encadre cet indice [S1].
 
 ## Qui mesure la qualité de l'air en France et à quelle échelle ?
 
-Les AASQA sont l'expertise de référence de la surveillance de la qualité de l'air [S2]. Elles diffusent l'indice à l'échelle régionale [S1]. L'indice est calculé pour chaque commune, ou au maximum pour une intercommunalité [S1].
+Les AASQA sont les organismes de référence de la surveillance de la qualité de l'air [S2]. Elles diffusent l'indice à l'échelle régionale [S1]. L'indice est calculé pour chaque commune, ou au maximum pour une intercommunalité [S1].
 
 L'indice combine les mesures des stations de fond et une modélisation [S1]. Le Laboratoire central de surveillance de la qualité de l'air (LCSQA) coordonne techniquement le dispositif national. Il assure la fiabilité des mesures, comme l'exigent les directives européennes [S3].
 
@@ -106,19 +106,13 @@ Prev'Air, plateforme nationale de prévision gérée par l'INERIS, produit des p
 
 ## Comment consulter les données de sa commune au quotidien ?
 
-L'indice du jour et sa prévision pour le lendemain sont publiés chaque jour à 14 heures [S1]. Le site d'Atmo France indique aussi une mise à jour quotidienne à 14 heures [S2]. S1 précise que l'indice est accessible à l'échelle nationale ou près de chez soi [S1].
+L'indice du jour et sa prévision pour le lendemain sont publiés chaque jour à 14 heures [S1]. Le site d'Atmo France indique aussi une mise à jour quotidienne à 14 heures [S2]. Chaque AASQA diffuse l'indice sur son site à l'échelle régionale, et le site d'Atmo France permet de le consulter à l'échelle nationale ou près de chez soi [S1].
 
-### Une routine simple
-
-1. Consulter le site d'Atmo France ou celui de l'AASQA de sa région, après 14 heures [S1][S2].
-2. Noter le qualificatif du jour et celui du lendemain pour la commune [S1].
-3. Reporter ces valeurs dans un tableau mensuel.
-
-Cette routine permet de suivre les jours dégradés sans matériel de mesure.
+Ce suivi ne demande aucun matériel de mesure. La méthode en quatre étapes figure à la fin de l'article.
 
 ## Que signifie la prévision et quand consulter les alertes de pollution ?
 
-La prévision indique le qualificatif attendu pour le lendemain [S1]. Les prévisions nationales reposent sur des modèles de calcul [S4]. Ce ne sont donc pas des mesures [S4].
+La prévision indique le qualificatif attendu pour le lendemain [S1]. Les prévisions nationales reposent sur des modèles de calcul [S4]. Ce sont donc des estimations, pas des mesures.
 
 Vigilance atmosphérique permet de consulter en temps réel les épisodes de pollution déclarés et les procédures préfectorales en cours [S4]. Il n'existe pas de corrélation directe entre l'indice ATMO et les épisodes de pollution [S1].
 
@@ -128,7 +122,7 @@ Les sources ne fixent pas de fréquence de consultation des alertes. La commune 
 
 L'indice ne prend pas en compte les effets cocktails ni les polluants non réglementés, comme les particules ultrafines ou les pollens [S1]. Il décrit une situation de fond, éloignée des sources spécifiques comme les axes de trafic routier [S1].
 
-Il ne donne donc pas l'air au niveau d'une rue ou d'une adresse précise [S1]. Le calcul intègre des prévisions météorologiques [S1], si bien que le qualificatif d'un jour dépend aussi de la météo.
+Il ne reflète donc pas l'air d'une rue très circulée. Le calcul intègre des prévisions météorologiques [S1], si bien que le qualificatif d'un jour dépend aussi de la météo.
 
 Une tendance sur plusieurs semaines est plus parlante qu'un seul jour. Une variation ne peut pas être attribuée à une action communale sans analyse complémentaire.
 
@@ -136,14 +130,27 @@ Une tendance sur plusieurs semaines est plus parlante qu'un seul jour. Une varia
 
 ### Les quatre étapes
 
-1. Désigner une personne référente et fixer une routine quotidienne de consultation après 14 heures [S1][S2].
-2. Tenir un tableau mensuel des qualificatifs du jour et du lendemain pour la commune [S1].
+1. Désigner une personne référente qui consulte chaque jour, après 14 heures, le site d'Atmo France ou celui de l'AASQA de la région [S1][S2].
+2. Noter dans un tableau mensuel le qualificatif du jour et celui du lendemain pour la commune [S1].
 3. Faire valider la lecture des données par l'AASQA de sa région, expertise de référence [S2].
 4. Présenter au conseil municipal les données, leur source et leurs limites [S1].
+
+### Les indicateurs à retenir
+
+Le tableau suivant résume, pour chaque indicateur, sa source, sa fréquence de mise à jour et son usage en conseil municipal.
+
+| Indicateur | Source | Fréquence de mise à jour | Usage en conseil municipal |
+|---|---|---|---|
+| Indice ATMO du jour | AASQA régionale [S1] | Quotidienne, publiée à 14 h [S1] | Suivre l'état de fond de la commune |
+| Prévision du lendemain | AASQA régionale [S1] | Quotidienne, publiée à 14 h [S1] | Anticiper les journées dégradées |
+| Prévisions Prev'Air | Prev'Air [S4] | Quotidienne, jusqu'à J+5 [S4] | Repère national, non local |
+| Épisodes et procédures | Vigilance atmosphérique [S4] | Temps réel [S4] | Signaler les épisodes déclarés |
 
 ### Check-list pour le conseil municipal
 
 - Source des données : AASQA régionale, via Atmo France [S1][S2].
 - Échelle : commune ou intercommunalité [S1].
 - Limites : situation de fond, polluants non réglementés non pris en compte [S1].
+- Qualificatif écrit en toutes lettres, jamais seulement une couleur.
+- Distinction entre prévision et mesure [S4].
 - Alertes : consultation de Vigilance atmosphérique [S4].
