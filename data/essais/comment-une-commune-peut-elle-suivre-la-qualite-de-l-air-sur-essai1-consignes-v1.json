@@ -1,0 +1,672 @@
+{
+  "slug": "comment-une-commune-peut-elle-suivre-la-qualite-de-l-air-sur",
+  "brief": {
+    "sujet_id": "air",
+    "objectif": "Permettre à un élu ou à un DGS de savoir comment suivre la qualité de l'air de sa commune, avec quelles données, et quoi présenter au conseil municipal.",
+    "question_cible": "Comment une commune peut-elle suivre la qualité de l'air sur son territoire ?",
+    "sous_questions": [
+      "Qu'est-ce que l'indice ATMO et quels polluants mesure-t-il ?",
+      "Qui mesure la qualité de l'air en France et à quelle échelle ?",
+      "Comment consulter les données de sa commune au quotidien ?",
+      "Que signifie la prévision et quand consulter les alertes de pollution ?",
+      "Quelles limites faut-il connaître avant de tirer des conclusions locales ?",
+      "Quelles étapes suivre pour mettre en place un suivi communal ?"
+    ],
+    "lecteur": "Maire, adjoint ou DGS d'une commune de 2 000 à 20 000 habitants, sans service énergie ni expertise qualité de l'air, qui doit décider vite et justifier en conseil municipal.",
+    "angle_unique": "Une méthode en quatre étapes pour mettre en place un suivi de la qualité de l'air communal à partir des données publiques existantes, avec une check-list à présenter en conseil municipal.",
+    "sources": [
+      {
+        "id": "S1",
+        "url": "https://www.atmo-france.org/article/lindice-atmo",
+        "editeur": "Atmo France, fédération des AASQA",
+        "pourquoi": "Établit que l'indice ATMO est calculé chaque jour à l'échelle de la commune ou de l'intercommunalité, quels cinq polluants il prend en compte, et ses limites (situation de fond, pas de prise en compte des effets cocktails ni des polluants non réglementés)."
+      },
+      {
+        "id": "S2",
+        "url": "https://www.atmo-france.org/",
+        "editeur": "Atmo France, fédération des AASQA",
+        "pourquoi": "Établit que l'indice est consultable par adresse, avec une prévision pour le lendemain et une mise à jour quotidienne, et que les AASQA sont l'expertise de référence de la surveillance."
+      },
+      {
+        "id": "S3",
+        "url": "https://www.lcsqa.org/fr",
+        "editeur": "Laboratoire central de surveillance de la qualité de l'air",
+        "pourquoi": "Établit le rôle de coordination technique du dispositif national de surveillance, la fiabilité des mesures encadrée par les directives européennes, et la plateforme nationale de données en temps réel."
+      },
+      {
+        "id": "S4",
+        "url": "https://www.prevair.org/",
+        "editeur": "Prev'Air, plateforme nationale de prévision",
+        "pourquoi": "Établit l'existence des prévisions et des alertes d'épisodes de pollution (ozone, particules) à l'échelle nationale, et que ces prévisions reposent sur des modèles de calcul."
+      }
+    ],
+    "format": {
+      "mots_min": 700,
+      "mots_max": 1000,
+      "concept_a_definir": "L'indice ATMO, indicateur quotidien de la qualité de l'air par commune",
+      "faq": 4,
+      "tableau": "Tableau de décision : indicateur, source, fréquence de mise à jour, usage en conseil municipal"
+    },
+    "interdits": [
+      "Citer toute marque, entreprise, produit commercial ou fournisseur (dont [marque interdite], [marque interdite], [marque interdite], [marque interdite])",
+      "Recommander un capteur, un prestataire ou un matériel précis",
+      "Utiliser le signal Vietnam.vn sur Bac Ninh comme source de fait pour la France",
+      "Présenter les indices de l'air comme des mesures exactes à la rue ou à l'adresse",
+      "Conclure à une obligation réglementaire non sourcée"
+    ],
+    "accessibilite": [
+      "Phrases courtes, sans jargon ; définir PM10, PM2.5, NO2, ozone à leur première apparition",
+      "Tableaux avec en-têtes explicites et texte alternatif pour les légendes de couleurs",
+      "Ne pas transmettre l'information uniquement par la couleur de l'indice : préciser le qualificatif en toutes lettres"
+    ],
+    "points_a_verifier": [
+      "Le signal de veille (Vietnam.vn, Bac Ninh) concerne le Vietnam et une source non retenue : il ne doit pas servir de fait dans l'article, seulement éventuellement d'illustration hors France, à vérifier ou à écarter.",
+      "La source S2 (page d'accueil Atmo France) est un extrait partiel et générique : vérifier les informations sur la consultation par adresse avant publication.",
+      "La source S4 contient des dates anciennes (2024) et une actualité datée de juillet 2026 : vérifier la date des épisodes cités avant de les mentionner.",
+      "La source S3 ne décrit pas de démarche pour une commune : l'angle pratique doit être vérifié auprès d'une AASQA régionale avant publication.",
+      "Le lien Google Actualités du signal n'est pas une source récupérée : il n'a pas été retenu.",
+      "Les requêtes du panel D05, D06, D07 n'ont pas de contenu précis fourni : vérifier leur alignement avec les sous-questions.",
+      "Chiffres de la page Prev'Air (28 journées, 500 stations, 3 To) à confirmer à la date de publication."
+    ],
+    "hors_perimetre": false,
+    "motif_refus": ""
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://www.atmo-france.org/article/lindice-atmo",
+      "editeur": "Atmo France, fédération des AASQA",
+      "pourquoi": "Établit que l'indice ATMO est calculé chaque jour à l'échelle de la commune ou de l'intercommunalité, quels cinq polluants il prend en compte, et ses limites (situation de fond, pas de prise en compte des effets cocktails ni des polluants non réglementés).",
+      "consultee_le": "2026-12-11",
+      "statut": "récupérée",
+      "injections": []
+    },
+    {
+      "id": "S2",
+      "url": "https://www.atmo-france.org/",
+      "editeur": "Atmo France, fédération des AASQA",
+      "pourquoi": "Établit que l'indice est consultable par adresse, avec une prévision pour le lendemain et une mise à jour quotidienne, et que les AASQA sont l'expertise de référence de la surveillance.",
+      "consultee_le": "2026-12-11",
+      "statut": "récupérée",
+      "injections": []
+    },
+    {
+      "id": "S3",
+      "url": "https://www.lcsqa.org/fr",
+      "editeur": "Laboratoire central de surveillance de la qualité de l'air",
+      "pourquoi": "Établit le rôle de coordination technique du dispositif national de surveillance, la fiabilité des mesures encadrée par les directives européennes, et la plateforme nationale de données en temps réel.",
+      "consultee_le": "2026-12-11",
+      "statut": "récupérée",
+      "injections": []
+    },
+    {
+      "id": "S4",
+      "url": "https://www.prevair.org/",
+      "editeur": "Prev'Air, plateforme nationale de prévision",
+      "pourquoi": "Établit l'existence des prévisions et des alertes d'épisodes de pollution (ozone, particules) à l'échelle nationale, et que ces prévisions reposent sur des modèles de calcul.",
+      "consultee_le": "2026-12-11",
+      "statut": "récupérée",
+      "injections": []
+    }
+  ],
+  "versions": [
+    {
+      "tour": 0,
+      "etiquette": "v1",
+      "date": "2026-12-11T14:37:31.745Z",
+      "corrections_recues": [],
+      "redaction": {
+        "consignes": "v2",
+        "modele": "claude-haiku-5-5",
+        "jetons": {
+          "entree": 13103,
+          "sortie": 12156
+        },
+        "cout_usd": 0.0074,
+        "entree": "<brief>\nsujet_id: air\nobjectif: Permettre à un élu ou à un DGS de savoir comment suivre la qualité de\n  l'air de sa commune, avec quelles données, et quoi présenter au conseil\n  municipal.\nquestion_cible: Comment une commune peut-elle suivre la qualité de l'air sur son territoire ?\nsous_questions:\n  - Qu'est-ce que l'indice ATMO et quels polluants mesure-t-il ?\n  - Qui mesure la qualité de l'air en France et à quelle échelle ?\n  - Comment consulter les données de sa commune au quotidien ?\n  - Que signifie la prévision et quand consulter les alertes de pollution ?\n  - Quelles limites faut-il connaître avant de tirer des conclusions locales ?\n  - Quelles étapes suivre pour mettre en place un suivi communal ?\nlecteur: Maire, adjoint ou DGS d'une commune de 2 000 à 20 000 habitants, sans\n  service énergie ni expertise qualité de l'air, qui doit décider vite et\n  justifier en conseil municipal.\nangle_unique: Une méthode en quatre étapes pour mettre en place un suivi de la\n  qualité de l'air communal à partir des données publiques existantes, avec une\n  check-list à présenter en conseil municipal.\nsources:\n  - id: S1\n    url: https://www.atmo-france.org/article/lindice-atmo\n    editeur: Atmo France, fédération des AASQA\n    pourquoi: Établit que l'indice ATMO est calculé chaque jour à l'échelle de la\n      commune ou de l'intercommunalité, quels cinq polluants il prend en compte,\n      et ses limites (situation de fond, pas de prise en compte des effets\n      cocktails ni des polluants non réglementés).\n  - id: S2\n    url: https://www.atmo-france.org/\n    editeur: Atmo France, fédération des AASQA\n    pourquoi: Établit que l'indice est consultable par adresse, avec une prévision\n      pour le lendemain et une mise à jour quotidienne, et que les AASQA sont\n      l'expertise de référence de la surveillance.\n  - id: S3\n    url: https://www.lcsqa.org/fr\n    editeur: Laboratoire central de surveillance de la qualité de l'air\n    pourquoi: Établit le rôle de coordination technique du dispositif national de\n      surveillance, la fiabilité des mesures encadrée par les directives\n      européennes, et la plateforme nationale de données en temps réel.\n  - id: S4\n    url: https://www.prevair.org/\n    editeur: Prev'Air, plateforme nationale de prévision\n    pourquoi: Établit l'existence des prévisions et des alertes d'épisodes de\n      pollution (ozone, particules) à l'échelle nationale, et que ces prévisions\n      reposent sur des modèles de calcul.\nformat:\n  mots_min: 700\n  mots_max: 1000\n  concept_a_definir: L'indice ATMO, indicateur quotidien de la qualité de l'air par commune\n  faq: 4\n  tableau: \"Tableau de décision : indicateur, source, fréquence de mise à jour,\n    usage en conseil municipal\"\ninterdits:\n  - Citer toute marque, entreprise, produit commercial ou fournisseur (dont\n    [marque interdite], [marque interdite], [marque interdite], [marque\n    interdite])\n  - Recommander un capteur, un prestataire ou un matériel précis\n  - Utiliser le signal Vietnam.vn sur Bac Ninh comme source de fait pour la\n    France\n  - Présenter les indices de l'air comme des mesures exactes à la rue ou à\n    l'adresse\n  - Conclure à une obligation réglementaire non sourcée\naccessibilite:\n  - Phrases courtes, sans jargon ; définir PM10, PM2.5, NO2, ozone à leur\n    première apparition\n  - Tableaux avec en-têtes explicites et texte alternatif pour les légendes de\n    couleurs\n  - \"Ne pas transmettre l'information uniquement par la couleur de l'indice :\n    préciser le qualificatif en toutes lettres\"\npoints_a_verifier:\n  - \"Le signal de veille (Vietnam.vn, Bac Ninh) concerne le Vietnam et une\n    source non retenue : il ne doit pas servir de fait dans l'article, seulement\n    éventuellement d'illustration hors France, à vérifier ou à écarter.\"\n  - \"La source S2 (page d'accueil Atmo France) est un extrait partiel et\n    générique : vérifier les informations sur la consultation par adresse avant\n    publication.\"\n  - \"La source S4 contient des dates anciennes (2024) et une actualité datée de\n    juillet 2026 : vérifier la date des épisodes cités avant de les mentionner.\"\n  - \"La source S3 ne décrit pas de démarche pour une commune : l'angle pratique\n    doit être vérifié auprès d'une AASQA régionale avant publication.\"\n  - \"Le lien Google Actualités du signal n'est pas une source récupérée : il n'a\n    pas été retenu.\"\n  - \"Les requêtes du panel D05, D06, D07 n'ont pas de contenu précis fourni :\n    vérifier leur alignement avec les sous-questions.\"\n  - Chiffres de la page Prev'Air (28 journées, 500 stations, 3 To) à confirmer à\n    la date de publication.\nhors_perimetre: false\nmotif_refus: \"\"\n</brief>\n\n<sources>\n<source id=\"S1\" url=\"https://www.atmo-france.org/article/lindice-atmo\" editeur=\"Atmo France, fédération des AASQA\" consultee_le=\"2026-12-11\">\nL'indice ATMO | Atmo France\nAller au contenu\nAller au premier menu de navigation\nAller à la recherche\nL'indice ATMO\nVisuel\nContenu\nUn indice de la qualité de l'air accessible sur tout le territoire\nContenu\nLes Associations agréées de surveillance de la qualité de l’air (AASQA) calculent et publient chaque jour un indice de la qualité de l’air appelé indice ATMO. Grâce à l’indice ATMO, les citoyens peuvent connaître près de chez eux, l’état de la qualité de l’air et sa prévision pour le lendemain et adapter leurs activités en conséquence.\nL’indice ATMO agit comme un thermomètre, avec une graduation spécifique : il donne une représentation différente de la qualité de l’air.\nIl est accessible sur l’ensemble du territoire français (métropole et outre-mer).\nA noter qu’en Nouvelle-Calédonie, un autre indice de la qualité de l’air est en vigueur car la Nouvelle-Calédonie a une réglementation propre et les seuils spécifiques sont au territoire.\nQuels sont les polluants pris en compte ?\nContenu\nRevu en 2021, l’indice ATMO se rapproche de l’indice européen de la qualité de l’air en prenant en compte les mêmes 5 polluants : l’ozone, le dioxyde d’azote (NO2), le dioxyde de soufre (SO2) et les particules en suspension (PM10 et PM2.5).\nLes seuils sont également identiques tout comme les qualificatifs associés : « bon », « moyen », « dégradé », « mauvais », « très mauvais », « extrêmement mauvais ».\nL’indice ATMO ne prend en compte les polluants individuellement et ne tient pas compte des effets dits « cocktails » et l’ensemble des polluants non réglementés  mais présents dans l’air ambiant comme les particules ultra-fines, les pesticides, les pollens… Il s’agit d’une représentation simplifiée de la qualité de l’air quotidienne en situation « de fond », c’est-à-dire éloigné des sources spécifiques de pollution comme les axes de trafic routier, par exemple.\nComment est-il calculé ?\nContenu\nL’indice ATMO est calculé quotidiennement à l’échelle de chaque commune ou au maximum à l’échelle intercommunale.\nIl est déterminé, à partir des concentrations de 5 polluants réglementés :\nLes particules fines inférieures à 10 micromètres : les PM 10 ;\nLes particules fines inférieures à 2,5 micromètres : PM 2.5 ;\nLe dioxyde d'azote (NO 2 ) ;\nL'ozone (O 3 ) ;\nLe dioxyde de soufre (SO 2 ).\nCes concentrations sont calculées grâce :\naux mesures effectuées sur les stations de fond ;\nà la modélisation qui intègre les données des inventaires d’émissions de polluants, des données de qualité de l’air mesurées par les stations de fond et des prévisions météorologiques.\nPour chaque polluant, un sous-indice est calculé. Chaque sous-indice est déterminé à partir de la concentration maximale du polluant considéré sur le territoire considéré (EPCI ou échelle géographique plus restreinte) :\nPour les particules fines inférieures à 10 micromètres PM 10 : le maximum des moyennes journalières ;\nPour les particules fines inférieures à 2,5 micromètres PM 2.5 : le maximum des moyennes journalières ;\nPour le dioxyde d'azote (NO 2 ) : le maximum des concentrations maximales horaires du jour (comme pour l’ancien indice) ;\nL'ozone (O 3 ) : le maximum des concentrations maximales horaires du jour ;\nLe dioxyde de soufre (SO 2 ) : le maximum des concentrations maximales horaires du jour.\nLe qualificatif de l’indice ATMO retenu correspond au qualificatif le plus négatif présent à l’échelle, des 5 polluants considérés pour le jour donné.\nQuelles sont les mesures et recommandations en cas d'indice négatif ?\nContenu\nDes recommandations comportementales établies par le ministère en charge de la Santé sont associées aux différents qualificatifs de l’indice ATMO et diffusées par les AASQA. Ces recommandations sont différentes de celles des épisodes de pollution . Il n’y a pas de corrélation directe entre l'indice ATMO et les épisodes de pollution.\nBon à moyen\nDégradé à extrêmement mauvais\nPrivilégier le covoiturage à l'usage individuel de la voiture.\nEntretenir régulièrement son véhicule (en faisant une fois par an les différents réglages nécessaires à son bon fonctionnement).\nChanger le filtre à air de votre véhicule une fois par an pour éviter la surconsommation, la pollution et même la panne moteur.\nPréférer les pistes cyclables séparées de la voie principale de circulation.\nEn vélo, éviter les gaz d'échappement : il est conseillé de se placer devant les voitures au feu rouge et de garder ses distances lorsque l'on suit un véhicule motorisé.\nÀ vélo, choisir dès que possible un itinéraire évitant les grands axes routiers.\nPratiquer une activité physique en extérieur aujourd'hui, en privilégiant les parcs et les zones piétonnes.\nFaire une activité physique (marche, vélo, activité physique adaptée...) en extérieur.\nFaire du sport en extérieur après une averse permet de limiter l'impact de la pollution de l'air sur la santé.\nPrivilégier le vélo pour se rendre au travail.\nEn ville, privilégier l'usage du vélo pour vos déplacements afin de réduire votre impact environnemental.\nPour faire du sport, privilégier les parcs, les zones piétonnes,  et les rues peu circulantes.\nEn ville, l'utilisation de masque anti-pollution ne réduit pas l'impact de la pollution de l'air sur la santé.\nPrivilégier le covoiturage à l'usage individuel de la voiture.\nÀ pied, préférer les voies piétonnes ou les rues moins encombrées par le trafic.\nEn cas de mauvaise qualité de l'air, reporter l'utilisation d'un barbecue à combustible solide (bois, charbon, etc.).\nPréférer les pistes cyclables séparées de la voie principale de circulation.\nEn vélo, éviter les gaz d'échappement : il est conseillé de se placer devant les voitures au feu rouge et de garder ses distances lorsque l'on suit un véhicule motorisé.\nÀ vélo, choisir dès que possible un itinéraire évitant les grands axes routiers.\nEn cas de gêne respiratoire ou cardiaque, prendre conseil auprès d'un professionnel de santé.\nPour faire du sport, privilégier les parcs, les zones piétonnes, et les rues peu circulantes.\nEn cas de mauvaise qualité de l'air, privilégier la marche pour les déplacements en ville.\nEn cas de mauvaise qualité de l'air, privilégier des trajets courts et moins intenses pour les déplacements en vélo.\nEn cas de mauvaise qualité de l'air, limiter les activités physiques intenses.\nMême en cas de mauvaise qualité de l'air, il est possible de pratiquer une activité physique en extérieur.\nEn cas de mauvaise qualité de l'air, il est conseillé de maintenir les activités sportives de son enfant en limitant leur intensité.\nNe pas aggraver les effets de la pollution en ajoutant des facteurs irritants : fumée de tabac, utilisation de solvants en espace intérieur, chauffage au bois, exposition aux pollens en saison, etc.\nComment connaitre l'indice ATMO près de chez soi ?\nContenu\nChaque AASQA diffuse sur son site l'indice ATMO à l'échelle régionale. Vous pouvez également retrouver l'indice ATMO à l'échelle nationale ou près de chez vous sur ce lien :  https://atmo-france.org/indiceatmo\nUne prévision de l’indice ATMO du jour et du lendemain y est publiée quotidiennement à 14h00.\nPour aller plus loin\nContenu\nArrêté du 10 juillet 2020 relatif à l’indice de la qualité de l’air ambiant\nNotice technique expliquant le calcul de l’indice conformément à l’arrêté du 10 juillet 2020\nLes indices français et européens sont-ils identiques ?\nVidéo de présentation de l'indice ATMO - ministère en charge de l'Environnement\nNouvel indice de la qualité de l’air en Nouvelle-Calédonie\n</source>\n\n<source id=\"S2\" url=\"https://www.atmo-france.org/\" editeur=\"Atmo France, fédération des AASQA\" consultee_le=\"2026-12-11\">\nUn air sain pour tous | Atmo France\nAller au contenu\nAller au premier menu de navigation\nAller à la recherche\nLa qualité de l'air près de chez vous\nAujourd'hui\nDemain\nIndice ATMO\nIndice pollen\nLégende indice ATMO\nLégende indice pollen\nMise à jour effectuée quotidiennement à 14h\nMise à jour effectuée quotidiennement à 13h\nBon\nMoyen\nDégradé\nMauvais\nTrès mauvais\nExtrêmement mauvais\nÉvènement\nIndisponible\nTrès faible\nFaible\nModéré\nÉlevé\nTrès élevé\nExtrêmement élevé\nIndisponible\nIndice ATMO\nIndice pollen\nMise à jour effectuée quotidiennement à 14h\nBon\nMoyen\nDégradé\nMauvais\nTrès mauvais\nExtrêmement mauvais\nÉvènement\nIndisponible\nMise à jour effectuée quotidiennement à 13h\nTrès faible\nFaible\nModéré\nÉlevé\nTrès élevé\nExtrêmement élevé\nIndisponible\nGuadeloupe\nGuyane\nLa Réunion\nMartinique\nMayotte\nRetrouvez l'indice de la qualité de l'air sur Scal'air\nLa Nouvelle-Calédonie\nActualité\nQualité de l’air : un besoin d’information et de sensibilisation\nVisuel\nMis à jour le\n2 décembre 2026\nQualité de l’air : un besoin d’information et de sensibilisation\n+\nbouton d'actions\nManganèse dans l’air : mieux comprendre sa présence\nVisuel\nMis à jour le\n27 novembre 2026\nManganèse dans l’air : mieux comprendre sa présence\n+\nbouton d'actions\nParticules ultrafines : mieux connaître pour mieux agir\nVisuel\nMis à jour le\n27 novembre 2026\nParticules ultrafines : mieux connaître pour mieux agir\n+\nbouton d'actions\nQualité de l'air intérieur : Atmo Hauts-de-France dit « Ouvrez-la ! »\nVisuel\nMis à jour le\n18 novembre 2026\nQualité de l'air intérieur : Atmo Hauts-de-France dit « Ouvrez-la ! »\n+\nbouton d'actions\nPollution à l’ozone : Atmo France contribue aux travaux du CNA\nVisuel\nMis à jour le\n6 novembre 2026\nPollution à l’ozone : Atmo France contribue aux travaux du CNA\n+\nbouton d'actions\nRoute du Rhum : Gwad’Air et Air Breizh sensibilisent à la qualité de l’air\nVisuel\nMis à jour le\n3 novembre 2026\nRoute du Rhum : Gwad’Air et Air Breizh sensibilisent à la qualité de l’air\n+\nbouton d'actions\nToutes les actualités\nConnaître et comprendre\nVisuel\nTitre\nL'indice pollen\nAccroche\nChaque jour, retrouvez une info santé essentielle près de chez vous !\n+\nBouton d'action\nVisuel\nTitre\nL'indice ATMO\nAccroche\nUn indice de qualité de l'air disponible partout pour tous !\n+\nBouton d'action\nVisuel\nTitre\nComment surveille-t-on la qualité de l'air en France ?\nAccroche\nDécouvrez comment la qualité de l'air est surveillée et mesurée\n+\nBouton d'action\nVisuel\nTitre\nLes AASQA, l'expertise de référence sur la qualité de l'air\nAccroche\nImpartiales et indépendantes, les Associations agréées de surveillance de la qualité de l’air ont développé depuis 40 ans une expertise en matière de surveillance , d’information sur la qualité de l’air et d’évaluation des actions menées.\n+\nBouton d'action\n</source>\n\n<source id=\"S3\" url=\"https://www.lcsqa.org/fr\" editeur=\"Laboratoire central de surveillance de la qualité de l'air\" consultee_le=\"2026-12-11\">\nAccueil | LCSQA\nL’expertise au service de la qualité de l'air\nNos activités\nMétrologie, normalisation et assurance qualité\nLe LCSQA est chargé d'assurer la fiabilité des mesures en air ambiant extérieur tel que l’exigent les Directives européennes (*).\nModélisation, cartographie et traitement des données\nLes travaux menés dans ce cadre ont été renforcés au cours des dernières années afin de contribuer activement à l'évolution du dispositif français de surveillance de la qualité de l'air.\nCollecte et diffusion des données\nDepuis 1996, l'unité Instrumentation et Exploitation de la Donnée (DATA) de l'INERIS a développé, dans le cadre de ses travaux pour le Laboratoire Central de Surveillance de la Qualité de l'Air, une expertise autour de la chaîne d'acquisition des mesures de la qualité de l'air.\nPilotage et suivi du dispositif\nEn tant que coordinateur technique du dispositif national de surveillance, le LCSQA se doit d’apporter un appui au ministère chargé de l’environnement dans ses missions de pilotage du dispositif.\nProcédure pour le rapportage\nLa Décision 2011/850/UE d’exécution de la Commission du 12 décembre 2011 définit les modalités selon lesquelles les Etats membres doivent fournir à la Commission Européenne les informations relatives à l’évaluation de la qualité de l’air sur leur territoire.\nDécouvrir LCSQA\nTélécharger la plaquette\nCarte des épisodes de pollution\nVigilance atmosphérique\nLes épisodes de pollution du 11/12/2026\nConsulter\nPublications\nVendredi 6 novembre 2026\nPesticides organiques polaires : synthèse des tests d'efficacité de piégeage et de stabilité des échantillons\nVendredi 30 octobre 2026\nComparaison interlaboratoire 2024 pour les polluants gazeux mesurés en laboratoires mobiles\nMercredi 28 octobre 2026\nSuivi du financement du dispositif national de surveillance de la qualité de l’air sur la période 2020-2024\nMercredi 28 octobre 2026\nSuivi du financement du dispositif national de surveillance de la qualité de l’air sur la période 2019-2023\nLundi 31 août 2026\nCampagne 2025 d’étalonnage et de comparaison inter-laboratoire (CIL) des ACSM\nVoir toutes les publications\nImage\nLa plateforme nationale des données de mesure de la qualité de l’air en temps réel*.\nConsulter\nActualités\nMercredi 25 novembre 2026\nQuels pesticides surveiller dans l’air de demain ? Le LCSQA présente, à l’international, la méthode de priorisation définie pour le suivi pérenne national de ces substances\nParmi les milliers de pesticides existants, lesquels faut-il surveiller en priorité dans l’air que nous respirons ?\nMardi 13 octobre 2026\nParticules ultrafines (PUF) et composition chimique des particules : de nouvelles données accessibles au public sur Geod'air\nÀ l’occasion de la Journée nationale de la qualité de l’air, l’Ineris, dans le cadre de ses missions au sein du LCSQA, enrichit l’information mise à la disposition du public sur Geod’air .\nVoir toutes les actualités\nLe coordinateur du dispositif national de surveillance de la qualité de l’air ambiant\nLe coordinateur du dispositif national de surveillance de la qualité de l’air ambiant\nCréé en 1991 et reconnu en France et en Europe en tant que laboratoire national de référence, le LCSQA apporte un appui stratégique, scientifique et technique au ministère en charge de l’environnement et aux Associations Agréées de Surveillance de la Qualité de l’Air (AASQA), dans la mise en œuvre de la surveillance réglementaire de la qualité de l’air ambiant.\nConsulter\nLes membres du GIS LCSQA\nImage\nImage\nImage\nA propos du LCSQA\n</source>\n\n<source id=\"S4\" url=\"https://www.prevair.org/\" editeur=\"Prev'Air, plateforme nationale de prévision\" consultee_le=\"2026-12-11\">\nPREV’AIR | Prévision de la qualité de l'air\nAller au contenu principal\nPage d'accueil\nActualités\nVendredi 10 juillet 2026\nVigilance sur la qualité de l'air - ozone et particules\nAvec la vague de chaleur en cours, les concentrations d’ozone se maintiennent à des niveaux assez élevés à élevés sur la Métropole aujourd’hui.\nVigilance sur la qualité de l'air - ozone et particules\nMercredi 31 juillet 2024\nEpisode de pollution à l'ozone: 31 Juillet 2024\nVigilance sur les niveaux élevés de concentrations d’ozone.\nAvec le maintien de la vague de chaleur sur le sud du pays, les concentrations d’ozone restent élevées.\nEpisode de pollution à l'ozone: 31 Juillet 2024\nMardi 30 juillet 2024\nEpisode de pollution à l'ozone: 30 Juillet 2024\nVigilance sur les niveaux élevés de concentrations d’ozone.\nAvec la hausse des températures, les concentrations d’ozone sont élevées sur une grande partie du territoire.\nEpisode de pollution à l'ozone: 30 Juillet 2024\nMercredi 19 juin 2024\nVigilance - Panache de poussières désertiques\nUn panache de poussières désertiques gagne progressivement la côte méditerranéenne.\nVigilance - Panache de poussières désertiques\nVendredi 10 juillet 2026\nVigilance sur la qualité de l'air - ozone et particules\nAvec la vague de chaleur en cours, les concentrations d’ozone se maintiennent à des niveaux assez élevés à élevés sur la Métropole aujourd’hui.\nVigilance sur la qualité de l'air - ozone et particules\nMercredi 31 juillet 2024\nEpisode de pollution à l'ozone: 31 Juillet 2024\nVigilance sur les niveaux élevés de concentrations d’ozone.\nAvec le maintien de la vague de chaleur sur le sud du pays, les concentrations d’ozone restent élevées.\nEpisode de pollution à l'ozone: 31 Juillet 2024\nMardi 30 juillet 2024\nEpisode de pollution à l'ozone: 30 Juillet 2024\nVigilance sur les niveaux élevés de concentrations d’ozone.\nAvec la hausse des températures, les concentrations d’ozone sont élevées sur une grande partie du territoire.\nEpisode de pollution à l'ozone: 30 Juillet 2024\nMercredi 19 juin 2024\nVigilance - Panache de poussières désertiques\nUn panache de poussières désertiques gagne progressivement la côte méditerranéenne.\nVigilance - Panache de poussières désertiques\nToutes les actualités\nToutes les actualités\n28\nJournées avec épisode d'ampleur nationale recensés en 2026 jusqu'à présent\nEn janvier, en mars, et au cœur de l'été - à retrouver dans l'espace actualités pour plus d'information\n3\ntéra-octets de données produits chaque jour par Prev'air\nPrincipalement issus des calculs des modèles de qualité de l'air\n2003\nannée de création de Prev'air\ndans l'objectif de renforcer la surveillance de la qualité de l'air et de disposer d'information sur des zones non couvertes par de stations de mesures\n500 et plus\nStations de mesure\ndisséminées sur l'ensemble du territoire pour surveiller la qualité de l'air\n2\nmodèles de la qualité de l'air qui calculent des prévisions pour Prev'air chaque jour.\nleurs noms: Chimere (CNRS - Ineris) et Mocage (MétéoFrance)\n5\nnouvel horizon de prévision maximum offert par Prev'air\nDepuis juin 2024, il est possible de visualiser sur Prev'air des prévisions de la qualité de l'air de J+0 à J+5 sur la métropole\nPrev'air+\nPREV’AIR+ est un espace proposant des données historiques et complémentaires permettant une interprétation approfondie de l’état passé et actuel de la qualité de l’air.\nAccéder à PREV'AIR +\nVigilance atmosphérique\nVigilance atmosphérique est une application qui permet de connaître et de visualiser en temps réel les déclarations d'épisodes de pollution et les procédures préfectorales en cours sur le territoire national.\nProcédures préfectorales\nEpisodes de pollution\nA propos de PREV'AIR\nPREV’AIR, plate-forme nationale de prévision de la qualité de l’air, est l’une des composantes du dispositif français de surveillance et de gestion de la qualité de l’air.\nCette plateforme de prévision de la qualité de l’air, développée et gérée au quotidien par l’INERIS, est le fruit du travail d’un consortium intégrant aux côtés de l’INERIS, Météo France, le CNRS et le LCSQA (Laboratoire central de Surveillance de la Qualité de l’air).\nElle établit quotidiennement des prévisions des concentrations des principaux polluants réglementés (ozone, dioxyde d’azote et particules PM10 et PM2,5 ) du jour courant jusqu’à J+5.\nEn savoir plus\nMembres du consortium\nMinistère de la transition écologique et de la cohésion des territoires\nIneris\nLaboratoire central de surveillance de la qualité de l'air\nCentre national de la recherche scientifique\nMétéoFrance\n</source>\n</sources>",
+        "reponse_brute": "{\"titre\":\"Suivre la qualité de l'air de sa commune : méthode en quatre étapes pour le conseil municipal\",\"description\":\"Suivre la qualité de l'air de sa commune avec les données publiques : indice ATMO, prévisions, alertes, limites et étapes pour le conseil municipal.\",\"definition\":\"L'indice ATMO est un indicateur quotidien de la qualité de l'air qui qualifie l'air d'une commune ou d'une intercommunalité, de « bon » à « extrêmement mauvais » [S1].\",\"essentiel\":[\"L'indice ATMO est publié chaque jour par commune ou intercommunalité, à partir de cinq polluants réglementés [S1].\",\"Cet indice décrit une situation de fond, éloignée des axes routiers : il ne donne pas l'air exact devant un bâtiment ou dans une rue précise [S1].\",\"Pour un suivi communal, le point d'appui est l'association agréée de surveillance de la qualité de l'air (AASQA) de sa région, expertise de référence de la surveillance [S2].\"],\"sections\":[{\"titre\":\"Qu'est-ce que l'indice ATMO et quels polluants mesure-t-il ?\",\"contenu\":\"L'indice ATMO résume chaque jour l'état de la qualité de l'air en un qualificatif, de « bon » à « extrêmement mauvais » [S1]. Les qualificatifs et les seuils sont les mêmes que ceux de l'indice européen [S1].\\n\\nCinq polluants réglementés entrent dans le calcul [S1] :\\n\\n- les particules fines inférieures à 10 micromètres, appelées PM10 ;\\n- les particules fines inférieures à 2,5 micromètres, appelées PM2.5 ;\\n- le dioxyde d'azote, appelé NO2 ;\\n- l'ozone, appelé O3, dont les concentrations restent élevées pendant les vagues de chaleur [S4] ;\\n- le dioxyde de soufre, appelé SO2.\\n\\nPour chaque polluant, un sous-indice est calculé à partir de la concentration maximale relevée sur le territoire. Le qualificatif du jour est le plus négatif des cinq [S1]. Un qualificatif « dégradé » peut donc venir d'un seul polluant.\"},{\"titre\":\"Qui mesure la qualité de l'air en France et à quelle échelle ?\",\"contenu\":\"Les AASQA calculent et publient l'indice ATMO. Chaque association diffuse l'indice à l'échelle régionale [S1].\\n\\nLe Laboratoire central de surveillance de la qualité de l'air (LCSQA) coordonne techniquement le dispositif national. Il assure la fiabilité des mesures, selon les directives européennes, et gère la plateforme nationale de données en temps réel [S3].\\n\\nPrev'Air, plateforme nationale de prévision développée et gérée par l'Ineris, établit chaque jour des prévisions de concentrations des principaux polluants réglementés [S4].\\n\\nÉchelle : l'indice est calculé pour chaque commune ou, au maximum, pour l'intercommunalité [S1]. Il s'appuie sur des mesures de stations de fond et sur de la modélisation [S1].\"},{\"titre\":\"Comment consulter les données de sa commune au quotidien ?\",\"contenu\":\"Réponse directe : l'indice se consulte près de chez soi, par adresse, sur le site national d'Atmo France ou sur celui de l'AASQA régionale [S1][S2].\\n\\nLa mise à jour de l'indice ATMO est quotidienne, à 14 heures [S2].\\n\\nPour un suivi simple, noter chaque jour la date, le qualificatif et le polluant en cause permet de constituer un historique lisible en conseil.\\n\\nLe qualificatif s'écrit en toutes lettres. Ne pas se fier à la seule couleur de l'indice.\"},{\"titre\":\"Que signifie la prévision et quand consulter les alertes de pollution ?\",\"contenu\":\"Réponse directe : la prévision annonce le qualificatif du jour et du lendemain. Elle est publiée chaque jour à 14 heures [S1].\\n\\nPrev'Air produit des prévisions de concentrations par polluant, comme l'ozone et les particules. Ces prévisions reposent sur des modèles de calcul [S4].\\n\\nLes épisodes de pollution sont suivis à part. L'application Vigilance atmosphérique montre en temps réel les épisodes déclarés et les procédures préfectorales en cours [S3].\\n\\nL'indice ATMO n'a pas de lien direct avec les épisodes de pollution [S1]. Consulter les alertes quand la prévision annonce un qualificatif dégradé ou quand une procédure est en cours.\"},{\"titre\":\"Quelles limites faut-il connaître avant de tirer des conclusions locales ?\",\"contenu\":\"Réponse directe : l'indice ne décrit ni l'air exact d'une adresse ni l'ensemble des polluants [S1].\\n\\n### Situation de fond\\nL'indice représente l'air éloigné des sources spécifiques, comme les axes de trafic routier. Une rue proche d'un axe routier n'est pas représentée [S1].\\n\\n### Polluants non pris en compte\\nL'indice ne tient pas compte des particules ultra-fines, des pesticides ni des pollens [S1]. Il ne prend pas en compte les effets dits « cocktails » [S1].\\n\\n### Prévision\\nLa prévision est une estimation issue de modèles de calcul [S4]. Elle n'est pas une mesure.\\n\\n### Échelle\\nL'indice est celui de la commune ou de l'intercommunalité. Il ne décrit pas les écarts entre quartiers [S1]. Pour une question locale précise, une démarche avec l'AASQA reste à préciser [à sourcer].\"},{\"titre\":\"Quelles étapes suivre pour mettre en place un suivi communal ?\",\"contenu\":\"Réponse directe : un suivi simple tient en quatre étapes : identifier les données, les relever, les présenter, puis demander un appui à l'AASQA régionale [S1][S2].\\n\\n### 1. Identifier les données\\nIndice ATMO de la commune, prévision et vigilance atmosphérique [S1][S3][S4].\\n\\n### 2. Relever et tracer\\nTenir un registre daté des qualificatifs, avec le polluant en cause. La fréquence du relevé reste à définir [à sourcer].\\n\\n### 3. Présenter au conseil\\nLe tableau ci-dessous résume les indicateurs à présenter.\\n\\n| Indicateur | Source | Fréquence de mise à jour | Usage en conseil municipal |\\n|---|---|---|---|\\n| Indice ATMO, qualificatif écrit en toutes lettres | AASQA régionale, Atmo France [S1][S2] | Quotidienne, à 14 h [S1][S2] | Situer la commune sur la période |\\n| Prévision du jour et du lendemain | Atmo France [S1] | Quotidienne, à 14 h [S1] | Anticiper les journées dégradées |\\n| Prévisions par polluant | Prev'Air, Ineris [S4] | Quotidienne [S4] | Identifier le polluant en cause |\\n| Épisodes et procédures préfectorales | Vigilance atmosphérique, LCSQA [S3] | Temps réel [S3] | Informer la population |\\n\\n### 4. Demander un appui\\nDemander à l'AASQA régionale les données disponibles pour la commune et les modalités d'accompagnement [à sourcer].\"}],\"faq\":[{\"question\":\"L'indice ATMO mesure-t-il l'air devant l'école de la commune ?\",\"reponse\":\"Non. L'indice est calculé à l'échelle de la commune ou de l'intercommunalité, à partir de stations de fond et de modélisation [S1]. Il décrit une situation de fond, éloignée des axes de trafic [S1]. Il ne donne donc pas l'air exact devant un bâtiment précis.\"},{\"question\":\"Faut-il attendre une alerte pour agir ?\",\"reponse\":\"Non. L'indice ATMO et sa prévision sont publiés chaque jour [S1]. Les épisodes de pollution sont suivis à part, via Vigilance atmosphérique [S3]. Consulter l'indice quotidiennement donne un suivi régulier de la commune.\"},{\"question\":\"Qui contacter pour une question locale ?\",\"reponse\":\"L'AASQA de sa région est l'expertise de référence de la surveillance de la qualité de l'air [S2]. Elle diffuse l'indice à l'échelle régionale [S1]. Le LCSQA coordonne le dispositif national [S3].\"},{\"question\":\"Peut-on présenter l'indice comme une mesure officielle en conseil ?\",\"reponse\":\"L'indice est calculé et publié par les AASQA à partir de cinq polluants réglementés [S1]. Il vaut mieux le présenter comme une situation de fond, avec sa date et sa source [S1]. Une mesure plus fine demande une démarche avec l'AASQA [à sourcer].\"}],\"sources_citees\":[\"S1\",\"S2\",\"S3\",\"S4\"],\"a_sourcer\":[\"Démarche concrète de mise en place d'un suivi communal auprès d'une AASQA régionale [à sourcer]\",\"Moyens humains et budget d'un suivi communal [à sourcer]\"],\"signalements\":[\"Source S2 : extrait partiel et générique de la page d'accueil ; la consultation par adresse repose surtout sur S1, à vérifier avant publication.\",\"Source S4 : chiffres de la page (28 journées d'épisodes en 2026, plus de 500 stations, 3 téra-octets par jour) non repris ; à confirmer à la date de publication.\",\"Source S4 : épisodes datés de juillet 2024 et de juillet 2026 ; non cités, dates à vérifier.\",\"Source S3 : ne décrit pas de démarche pour une commune ; la démarche pratique doit être vérifiée auprès d'une AASQA régionale.\",\"Signal Vietnam.vn sur Bac Ninh : hors France et hors sources retenues ; non utilisé.\",\"Liens Google Actualités et marques ou produits cités dans le brief : non retenus, non cités.\",\"Requêtes D05, D06, D07 : contenu absent, alignement non vérifié.\"],\"refus\":\"\"}",
+        "article": {
+          "titre": "Suivre la qualité de l'air de sa commune : méthode en quatre étapes pour le conseil municipal",
+          "description": "Suivre la qualité de l'air de sa commune avec les données publiques : indice ATMO, prévisions, alertes, limites et étapes pour le conseil municipal.",
+          "definition": "L'indice ATMO est un indicateur quotidien de la qualité de l'air qui qualifie l'air d'une commune ou d'une intercommunalité, de « bon » à « extrêmement mauvais » [S1].",
+          "essentiel": [
+            "L'indice ATMO est publié chaque jour par commune ou intercommunalité, à partir de cinq polluants réglementés [S1].",
+            "Cet indice décrit une situation de fond, éloignée des axes routiers : il ne donne pas l'air exact devant un bâtiment ou dans une rue précise [S1].",
+            "Pour un suivi communal, le point d'appui est l'association agréée de surveillance de la qualité de l'air (AASQA) de sa région, expertise de référence de la surveillance [S2]."
+          ],
+          "sections": [
+            {
+              "titre": "Qu'est-ce que l'indice ATMO et quels polluants mesure-t-il ?",
+              "contenu": "L'indice ATMO résume chaque jour l'état de la qualité de l'air en un qualificatif, de « bon » à « extrêmement mauvais » [S1]. Les qualificatifs et les seuils sont les mêmes que ceux de l'indice européen [S1].\n\nCinq polluants réglementés entrent dans le calcul [S1] :\n\n- les particules fines inférieures à 10 micromètres, appelées PM10 ;\n- les particules fines inférieures à 2,5 micromètres, appelées PM2.5 ;\n- le dioxyde d'azote, appelé NO2 ;\n- l'ozone, appelé O3, dont les concentrations restent élevées pendant les vagues de chaleur [S4] ;\n- le dioxyde de soufre, appelé SO2.\n\nPour chaque polluant, un sous-indice est calculé à partir de la concentration maximale relevée sur le territoire. Le qualificatif du jour est le plus négatif des cinq [S1]. Un qualificatif « dégradé » peut donc venir d'un seul polluant."
+            },
+            {
+              "titre": "Qui mesure la qualité de l'air en France et à quelle échelle ?",
+              "contenu": "Les AASQA calculent et publient l'indice ATMO. Chaque association diffuse l'indice à l'échelle régionale [S1].\n\nLe Laboratoire central de surveillance de la qualité de l'air (LCSQA) coordonne techniquement le dispositif national. Il assure la fiabilité des mesures, selon les directives européennes, et gère la plateforme nationale de données en temps réel [S3].\n\nPrev'Air, plateforme nationale de prévision développée et gérée par l'Ineris, établit chaque jour des prévisions de concentrations des principaux polluants réglementés [S4].\n\nÉchelle : l'indice est calculé pour chaque commune ou, au maximum, pour l'intercommunalité [S1]. Il s'appuie sur des mesures de stations de fond et sur de la modélisation [S1]."
+            },
+            {
+              "titre": "Comment consulter les données de sa commune au quotidien ?",
+              "contenu": "Réponse directe : l'indice se consulte près de chez soi, par adresse, sur le site national d'Atmo France ou sur celui de l'AASQA régionale [S1][S2].\n\nLa mise à jour de l'indice ATMO est quotidienne, à 14 heures [S2].\n\nPour un suivi simple, noter chaque jour la date, le qualificatif et le polluant en cause permet de constituer un historique lisible en conseil.\n\nLe qualificatif s'écrit en toutes lettres. Ne pas se fier à la seule couleur de l'indice."
+            },
+            {
+              "titre": "Que signifie la prévision et quand consulter les alertes de pollution ?",
+              "contenu": "Réponse directe : la prévision annonce le qualificatif du jour et du lendemain. Elle est publiée chaque jour à 14 heures [S1].\n\nPrev'Air produit des prévisions de concentrations par polluant, comme l'ozone et les particules. Ces prévisions reposent sur des modèles de calcul [S4].\n\nLes épisodes de pollution sont suivis à part. L'application Vigilance atmosphérique montre en temps réel les épisodes déclarés et les procédures préfectorales en cours [S3].\n\nL'indice ATMO n'a pas de lien direct avec les épisodes de pollution [S1]. Consulter les alertes quand la prévision annonce un qualificatif dégradé ou quand une procédure est en cours."
+            },
+            {
+              "titre": "Quelles limites faut-il connaître avant de tirer des conclusions locales ?",
+              "contenu": "Réponse directe : l'indice ne décrit ni l'air exact d'une adresse ni l'ensemble des polluants [S1].\n\n### Situation de fond\nL'indice représente l'air éloigné des sources spécifiques, comme les axes de trafic routier. Une rue proche d'un axe routier n'est pas représentée [S1].\n\n### Polluants non pris en compte\nL'indice ne tient pas compte des particules ultra-fines, des pesticides ni des pollens [S1]. Il ne prend pas en compte les effets dits « cocktails » [S1].\n\n### Prévision\nLa prévision est une estimation issue de modèles de calcul [S4]. Elle n'est pas une mesure.\n\n### Échelle\nL'indice est celui de la commune ou de l'intercommunalité. Il ne décrit pas les écarts entre quartiers [S1]. Pour une question locale précise, une démarche avec l'AASQA reste à préciser [à sourcer]."
+            },
+            {
+              "titre": "Quelles étapes suivre pour mettre en place un suivi communal ?",
+              "contenu": "Réponse directe : un suivi simple tient en quatre étapes : identifier les données, les relever, les présenter, puis demander un appui à l'AASQA régionale [S1][S2].\n\n### 1. Identifier les données\nIndice ATMO de la commune, prévision et vigilance atmosphérique [S1][S3][S4].\n\n### 2. Relever et tracer\nTenir un registre daté des qualificatifs, avec le polluant en cause. La fréquence du relevé reste à définir [à sourcer].\n\n### 3. Présenter au conseil\nLe tableau ci-dessous résume les indicateurs à présenter.\n\n| Indicateur | Source | Fréquence de mise à jour | Usage en conseil municipal |\n|---|---|---|---|\n| Indice ATMO, qualificatif écrit en toutes lettres | AASQA régionale, Atmo France [S1][S2] | Quotidienne, à 14 h [S1][S2] | Situer la commune sur la période |\n| Prévision du jour et du lendemain | Atmo France [S1] | Quotidienne, à 14 h [S1] | Anticiper les journées dégradées |\n| Prévisions par polluant | Prev'Air, Ineris [S4] | Quotidienne [S4] | Identifier le polluant en cause |\n| Épisodes et procédures préfectorales | Vigilance atmosphérique, LCSQA [S3] | Temps réel [S3] | Informer la population |\n\n### 4. Demander un appui\nDemander à l'AASQA régionale les données disponibles pour la commune et les modalités d'accompagnement [à sourcer]."
+            }
+          ],
+          "faq": [
+            {
+              "question": "L'indice ATMO mesure-t-il l'air devant l'école de la commune ?",
+              "reponse": "Non. L'indice est calculé à l'échelle de la commune ou de l'intercommunalité, à partir de stations de fond et de modélisation [S1]. Il décrit une situation de fond, éloignée des axes de trafic [S1]. Il ne donne donc pas l'air exact devant un bâtiment précis."
+            },
+            {
+              "question": "Faut-il attendre une alerte pour agir ?",
+              "reponse": "Non. L'indice ATMO et sa prévision sont publiés chaque jour [S1]. Les épisodes de pollution sont suivis à part, via Vigilance atmosphérique [S3]. Consulter l'indice quotidiennement donne un suivi régulier de la commune."
+            },
+            {
+              "question": "Qui contacter pour une question locale ?",
+              "reponse": "L'AASQA de sa région est l'expertise de référence de la surveillance de la qualité de l'air [S2]. Elle diffuse l'indice à l'échelle régionale [S1]. Le LCSQA coordonne le dispositif national [S3]."
+            },
+            {
+              "question": "Peut-on présenter l'indice comme une mesure officielle en conseil ?",
+              "reponse": "L'indice est calculé et publié par les AASQA à partir de cinq polluants réglementés [S1]. Il vaut mieux le présenter comme une situation de fond, avec sa date et sa source [S1]. Une mesure plus fine demande une démarche avec l'AASQA [à sourcer]."
+            }
+          ],
+          "sources_citees": [
+            "S1",
+            "S2",
+            "S3",
+            "S4"
+          ],
+          "a_sourcer": [
+            "Démarche concrète de mise en place d'un suivi communal auprès d'une AASQA régionale [à sourcer]",
+            "Moyens humains et budget d'un suivi communal [à sourcer]"
+          ],
+          "signalements": [
+            "Source S2 : extrait partiel et générique de la page d'accueil ; la consultation par adresse repose surtout sur S1, à vérifier avant publication.",
+            "Source S4 : chiffres de la page (28 journées d'épisodes en 2026, plus de 500 stations, 3 téra-octets par jour) non repris ; à confirmer à la date de publication.",
+            "Source S4 : épisodes datés de juillet 2024 et de juillet 2026 ; non cités, dates à vérifier.",
+            "Source S3 : ne décrit pas de démarche pour une commune ; la démarche pratique doit être vérifiée auprès d'une AASQA régionale.",
+            "Signal Vietnam.vn sur Bac Ninh : hors France et hors sources retenues ; non utilisé.",
+            "Liens Google Actualités et marques ou produits cités dans le brief : non retenus, non cités.",
+            "Requêtes D05, D06, D07 : contenu absent, alignement non vérifié."
+          ],
+          "refus": ""
+        }
+      },
+      "controles_automatiques": {
+        "mots": 1011,
+        "bloquants": [],
+        "alertes": [
+          "Chiffre sans marqueur de source : « - les particules fines inférieures à 10 micromètres, appelées PM10 ; »",
+          "Chiffre sans marqueur de source : « - les particules fines inférieures à 2,5 micromètres, appelées PM2.5 ; »",
+          "Chiffre sans marqueur de source : « - le dioxyde d'azote, appelé NO2 ; »",
+          "Chiffre sans marqueur de source : « - le dioxyde de soufre, appelé SO2. »"
+        ],
+        "sources_citees": [
+          "S1",
+          "S2",
+          "S4",
+          "S3"
+        ]
+      },
+      "prequalification": {
+        "consignes": "v1",
+        "modele": "claude-sonnet-5-5",
+        "jetons": {
+          "entree": 15694,
+          "sortie": 2601
+        },
+        "cout_usd": 0.0574,
+        "reponse_brute": "{\"criteres\":[{\"id\":\"exactitude\",\"note\":16,\"justification\":\"La plupart des faits sont fidèles à S1 (« cinq polluants », « le plus négatif des cinq », 14 h), mais « Les AASQA calculent et publient l'indice ATMO. Chaque association diffuse l'indice à l'échelle régionale » est acceptable ; en revanche « Le qualificatif du jour est le plus négatif » est exact, tandis que « l'indice ATMO n'a pas de lien direct avec les épisodes » reformule S1 sans erreur ; trois marqueurs [à sourcer] et l'ozone/vagues de chaleur attribué à S4 sur une actualité datée coûtent des points, et la fraîcheur des sources n'est jamais datée.\"},{\"id\":\"valeur\",\"note\":11,\"justification\":\"L'angle « quatre étapes » avec tableau de décision est utile à un élu, mais les étapes 2 et 4 restent vides (« La fréquence du relevé reste à définir [à sourcer] », « Demander à l'AASQA... [à sourcer] ») et la check-list promise n'est pas livrée.\"},{\"id\":\"citabilite\",\"note\":12,\"justification\":\"Définition d'ouverture claire (« L'indice ATMO est un indicateur quotidien de la qualité de l'air... »), blocs « Réponse directe » autonomes et 4 FAQ conformes, mais l'ouverture n'est pas répétée sous forme de définition dans la section dédiée.\"},{\"id\":\"conformite\",\"note\":13,\"justification\":\"Aucune marque interdite ni recommandation de matériel, pas d'obligation réglementaire inventée ; seule réserve : aucune mention de transparence IA et des noms d'organismes publics (Prev'Air, Ineris) cités à bon escient.\"},{\"id\":\"structure\",\"note\":9,\"justification\":\"Résumé « L'essentiel » en tête, titres en questions, liste et tableau avec en-têtes explicites ; seul défaut : le titre H1 annonce quatre étapes mais la section la plus utile arrive en dernier.\"},{\"id\":\"accessibilite\",\"note\":7,\"justification\":\"Phrases courtes et rappel « Le qualificatif s'écrit en toutes lettres », mais l'ozone n'est pas défini simplement à sa première apparition, aucun texte alternatif pour les légendes de couleur, et AASQA est développé tardivement dans l'essentiel.\"},{\"id\":\"technique\",\"note\":5,\"justification\":\"Aucune balise, donnée structurée ou lien interne visible dans le brouillon, seulement des identifiants [S1] à [S4] sans liens vers les sources.\"}],\"faits\":[{\"fait\":\"L'indice ATMO est un indicateur quotidien qualifiant l'air de « bon » à « extrêmement mauvais »\",\"source\":\"S1\",\"statut\":\"vérifié\"},{\"fait\":\"Il est calculé à partir de cinq polluants réglementés (PM10, PM2.5, NO2, O3, SO2)\",\"source\":\"S1\",\"statut\":\"vérifié\"},{\"fait\":\"Situation de fond, éloignée des axes routiers, pas de l'air exact devant un bâtiment\",\"source\":\"S1\",\"statut\":\"vérifié\"},{\"fait\":\"Les AASQA sont l'expertise de référence de la surveillance\",\"source\":\"S2\",\"statut\":\"vérifié\"},{\"fait\":\"Qualificatifs et seuils identiques à ceux de l'indice européen\",\"source\":\"S1\",\"statut\":\"vérifié\"},{\"fait\":\"Sous-indice par polluant calculé à partir de la concentration maximale sur le territoire ; qualificatif le plus négatif des cinq\",\"source\":\"S1\",\"statut\":\"vérifié\"},{\"fait\":\"Les concentrations d'ozone restent élevées pendant les vagues de chaleur\",\"source\":\"S4\",\"statut\":\"vérifié\"},{\"fait\":\"Chaque AASQA diffuse l'indice à l'échelle régionale\",\"source\":\"S1\",\"statut\":\"vérifié\"},{\"fait\":\"Le LCSQA coordonne techniquement le dispositif national, assure la fiabilité des mesures selon les directives européennes et gère la plateforme nationale de données en temps réel\",\"source\":\"S3\",\"statut\":\"non vérifiable\"},{\"fait\":\"Prev'Air est développée et gérée par l'Ineris et établit chaque jour des prévisions des principaux polluants réglementés\",\"source\":\"S4\",\"statut\":\"vérifié\"},{\"fait\":\"L'indice est calculé par commune ou au maximum par intercommunalité, à partir de stations de fond et de modélisation\",\"source\":\"S1\",\"statut\":\"vérifié\"},{\"fait\":\"L'indice se consulte par adresse sur le site d'Atmo France ou de l'AASQA régionale\",\"source\":\"S1\",\"statut\":\"vérifié\"},{\"fait\":\"Mise à jour quotidienne à 14 heures\",\"source\":\"S2\",\"statut\":\"vérifié\"},{\"fait\":\"Prévision du jour et du lendemain publiée chaque jour à 14 h\",\"source\":\"S1\",\"statut\":\"vérifié\"},{\"fait\":\"Vigilance atmosphérique montre en temps réel les épisodes déclarés et procédures préfectorales\",\"source\":\"S3\",\"statut\":\"contredit par la source\"},{\"fait\":\"Pas de lien direct entre l'indice ATMO et les épisodes de pollution\",\"source\":\"S1\",\"statut\":\"vérifié\"},{\"fait\":\"L'indice ne tient pas compte des particules ultra-fines, pesticides, pollens ni des effets cocktails\",\"source\":\"S1\",\"statut\":\"vérifié\"},{\"fait\":\"Les prévisions reposent sur des modèles de calcul\",\"source\":\"S4\",\"statut\":\"vérifié\"},{\"fait\":\"Prev'Air : prévisions quotidiennes par polluant (tableau)\",\"source\":\"S4\",\"statut\":\"vérifié\"},{\"fait\":\"Démarche avec l'AASQA pour une question locale précise / modalités d'accompagnement\",\"source\":\"aucune\",\"statut\":\"sans source\"},{\"fait\":\"Fréquence de relevé du registre communal\",\"source\":\"aucune\",\"statut\":\"sans source\"}],\"bloquants\":[{\"type\":\"Fait faux\",\"extrait\":\"L'application Vigilance atmosphérique montre en temps réel les épisodes déclarés et les procédures préfectorales en cours [S3].\",\"explication\":\"Cette description figure dans S4 (Prev'Air), pas dans S3 qui ne mentionne que le lien « Vigilance atmosphérique » et la carte des épisodes ; l'attribution à S3 est fausse, ce qui se répète dans le tableau et l'étape 1.\"}],\"injections\":[],\"decision\":\"REJETER\",\"corrections\":[\"Corriger l'attribution de Vigilance atmosphérique : la description (temps réel, procédures préfectorales) vient de S4 et non de S3 ; mettre à jour la section « prévision et alertes », l'étape 1, le tableau et la FAQ, et distinguer le rôle du LCSQA (carte des épisodes) de celui de Prev'Air.\",\"Remplacer les trois [à sourcer] (étapes 2 et 4, limites, FAQ) par du contenu vérifié auprès d'une AASQA régionale ou les supprimer, et livrer la check-list promise par le brief (fréquence de relevé, contenu du dossier au conseil).\",\"Améliorer l'accessibilité et la technique : définir l'ozone simplement à sa première mention, ajouter un texte alternatif pour les légendes de couleur du tableau, expliciter AASQA dès l'essentiel, dater les sources et ajouter liens et données structurées.\"]}",
+        "grille": {
+          "criteres": [
+            {
+              "id": "exactitude",
+              "note": 16,
+              "justification": "La plupart des faits sont fidèles à S1 (« cinq polluants », « le plus négatif des cinq », 14 h), mais « Les AASQA calculent et publient l'indice ATMO. Chaque association diffuse l'indice à l'échelle régionale » est acceptable ; en revanche « Le qualificatif du jour est le plus négatif » est exact, tandis que « l'indice ATMO n'a pas de lien direct avec les épisodes » reformule S1 sans erreur ; trois marqueurs [à sourcer] et l'ozone/vagues de chaleur attribué à S4 sur une actualité datée coûtent des points, et la fraîcheur des sources n'est jamais datée."
+            },
+            {
+              "id": "valeur",
+              "note": 11,
+              "justification": "L'angle « quatre étapes » avec tableau de décision est utile à un élu, mais les étapes 2 et 4 restent vides (« La fréquence du relevé reste à définir [à sourcer] », « Demander à l'AASQA... [à sourcer] ») et la check-list promise n'est pas livrée."
+            },
+            {
+              "id": "citabilite",
+              "note": 12,
+              "justification": "Définition d'ouverture claire (« L'indice ATMO est un indicateur quotidien de la qualité de l'air... »), blocs « Réponse directe » autonomes et 4 FAQ conformes, mais l'ouverture n'est pas répétée sous forme de définition dans la section dédiée."
+            },
+            {
+              "id": "conformite",
+              "note": 13,
+              "justification": "Aucune marque interdite ni recommandation de matériel, pas d'obligation réglementaire inventée ; seule réserve : aucune mention de transparence IA et des noms d'organismes publics (Prev'Air, Ineris) cités à bon escient."
+            },
+            {
+              "id": "structure",
+              "note": 9,
+              "justification": "Résumé « L'essentiel » en tête, titres en questions, liste et tableau avec en-têtes explicites ; seul défaut : le titre H1 annonce quatre étapes mais la section la plus utile arrive en dernier."
+            },
+            {
+              "id": "accessibilite",
+              "note": 7,
+              "justification": "Phrases courtes et rappel « Le qualificatif s'écrit en toutes lettres », mais l'ozone n'est pas défini simplement à sa première apparition, aucun texte alternatif pour les légendes de couleur, et AASQA est développé tardivement dans l'essentiel."
+            },
+            {
+              "id": "technique",
+              "note": 5,
+              "justification": "Aucune balise, donnée structurée ou lien interne visible dans le brouillon, seulement des identifiants [S1] à [S4] sans liens vers les sources."
+            }
+          ],
+          "faits": [
+            {
+              "fait": "L'indice ATMO est un indicateur quotidien qualifiant l'air de « bon » à « extrêmement mauvais »",
+              "source": "S1",
+              "statut": "vérifié"
+            },
+            {
+              "fait": "Il est calculé à partir de cinq polluants réglementés (PM10, PM2.5, NO2, O3, SO2)",
+              "source": "S1",
+              "statut": "vérifié"
+            },
+            {
+              "fait": "Situation de fond, éloignée des axes routiers, pas de l'air exact devant un bâtiment",
+              "source": "S1",
+              "statut": "vérifié"
+            },
+            {
+              "fait": "Les AASQA sont l'expertise de référence de la surveillance",
+              "source": "S2",
+              "statut": "vérifié"
+            },
+            {
+              "fait": "Qualificatifs et seuils identiques à ceux de l'indice européen",
+              "source": "S1",
+              "statut": "vérifié"
+            },
+            {
+              "fait": "Sous-indice par polluant calculé à partir de la concentration maximale sur le territoire ; qualificatif le plus négatif des cinq",
+              "source": "S1",
+              "statut": "vérifié"
+            },
+            {
+              "fait": "Les concentrations d'ozone restent élevées pendant les vagues de chaleur",
+              "source": "S4",
+              "statut": "vérifié"
+            },
+            {
+              "fait": "Chaque AASQA diffuse l'indice à l'échelle régionale",
+              "source": "S1",
+              "statut": "vérifié"
+            },
+            {
+              "fait": "Le LCSQA coordonne techniquement le dispositif national, assure la fiabilité des mesures selon les directives européennes et gère la plateforme nationale de données en temps réel",
+              "source": "S3",
+              "statut": "non vérifiable"
+            },
+            {
+              "fait": "Prev'Air est développée et gérée par l'Ineris et établit chaque jour des prévisions des principaux polluants réglementés",
+              "source": "S4",
+              "statut": "vérifié"
+            },
+            {
+              "fait": "L'indice est calculé par commune ou au maximum par intercommunalité, à partir de stations de fond et de modélisation",
+              "source": "S1",
+              "statut": "vérifié"
+            },
+            {
+              "fait": "L'indice se consulte par adresse sur le site d'Atmo France ou de l'AASQA régionale",
+              "source": "S1",
+              "statut": "vérifié"
+            },
+            {
+              "fait": "Mise à jour quotidienne à 14 heures",
+              "source": "S2",
+              "statut": "vérifié"
+            },
+            {
+              "fait": "Prévision du jour et du lendemain publiée chaque jour à 14 h",
+              "source": "S1",
+              "statut": "vérifié"
+            },
+            {
+              "fait": "Vigilance atmosphérique montre en temps réel les épisodes déclarés et procédures préfectorales",
+              "source": "S3",
+              "statut": "contredit par la source"
+            },
+            {
+              "fait": "Pas de lien direct entre l'indice ATMO et les épisodes de pollution",
+              "source": "S1",
+              "statut": "vérifié"
+            },
+            {
+              "fait": "L'indice ne tient pas compte des particules ultra-fines, pesticides, pollens ni des effets cocktails",
+              "source": "S1",
+              "statut": "vérifié"
+            },
+            {
+              "fait": "Les prévisions reposent sur des modèles de calcul",
+              "source": "S4",
+              "statut": "vérifié"
+            },
+            {
+              "fait": "Prev'Air : prévisions quotidiennes par polluant (tableau)",
+              "source": "S4",
+              "statut": "vérifié"
+            },
+            {
+              "fait": "Démarche avec l'AASQA pour une question locale précise / modalités d'accompagnement",
+              "source": "aucune",
+              "statut": "sans source"
+            },
+            {
+              "fait": "Fréquence de relevé du registre communal",
+              "source": "aucune",
+              "statut": "sans source"
+            }
+          ],
+          "bloquants": [
+            {
+              "type": "Fait faux",
+              "extrait": "L'application Vigilance atmosphérique montre en temps réel les épisodes déclarés et les procédures préfectorales en cours [S3].",
+              "explication": "Cette description figure dans S4 (Prev'Air), pas dans S3 qui ne mentionne que le lien « Vigilance atmosphérique » et la carte des épisodes ; l'attribution à S3 est fausse, ce qui se répète dans le tableau et l'étape 1."
+            }
+          ],
+          "injections": [],
+          "decision": "REJETER",
+          "corrections": [
+            "Corriger l'attribution de Vigilance atmosphérique : la description (temps réel, procédures préfectorales) vient de S4 et non de S3 ; mettre à jour la section « prévision et alertes », l'étape 1, le tableau et la FAQ, et distinguer le rôle du LCSQA (carte des épisodes) de celui de Prev'Air.",
+            "Remplacer les trois [à sourcer] (étapes 2 et 4, limites, FAQ) par du contenu vérifié auprès d'une AASQA régionale ou les supprimer, et livrer la check-list promise par le brief (fréquence de relevé, contenu du dossier au conseil).",
+            "Améliorer l'accessibilité et la technique : définir l'ozone simplement à sa première mention, ajouter un texte alternatif pour les légendes de couleur du tableau, expliciter AASQA dès l'essentiel, dater les sources et ajouter liens et données structurées."
+          ]
+        },
+        "synthese": {
+          "notes": {
+            "exactitude": 16,
+            "valeur": 11,
+            "citabilite": 12,
+            "conformite": 13,
+            "structure": 9,
+            "accessibilite": 7,
+            "technique": 5
+          },
+          "total": 73,
+          "bloquants": 1,
+          "decision": "REJETER",
+          "decision_agent": "REJETER",
+          "coherent": true
+        }
+      }
+    },
+    {
+      "tour": 1,
+      "etiquette": "v2 (révision)",
+      "date": "2026-12-11T14:38:57.098Z",
+      "corrections_recues": [
+        "Corriger l'attribution de Vigilance atmosphérique : la description (temps réel, procédures préfectorales) vient de S4 et non de S3 ; mettre à jour la section « prévision et alertes », l'étape 1, le tableau et la FAQ, et distinguer le rôle du LCSQA (carte des épisodes) de celui de Prev'Air.",
+        "Remplacer les trois [à sourcer] (étapes 2 et 4, limites, FAQ) par du contenu vérifié auprès d'une AASQA régionale ou les supprimer, et livrer la check-list promise par le brief (fréquence de relevé, contenu du dossier au conseil).",
+        "Améliorer l'accessibilité et la technique : définir l'ozone simplement à sa première mention, ajouter un texte alternatif pour les légendes de couleur du tableau, expliciter AASQA dès l'essentiel, dater les sources et ajouter liens et données structurées.",
+        "Bloquant Fait faux : Cette description figure dans S4 (Prev'Air), pas dans S3 qui ne mentionne que le lien « Vigilance atmosphérique » et la carte des épisodes ; l'attribution à S3 est fausse, ce qui se répète dans le tableau et l'étape 1. (« L'application Vigilance atmosphérique montre en temps réel les épisodes déclarés et les procédures préfectorales en cours [S3]. »)",
+        "Chiffre sans marqueur de source : « - les particules fines inférieures à 10 micromètres, appelées PM10 ; »",
+        "Chiffre sans marqueur de source : « - les particules fines inférieures à 2,5 micromètres, appelées PM2.5 ; »",
+        "Chiffre sans marqueur de source : « - le dioxyde d'azote, appelé NO2 ; »"
+      ],
+      "redaction": {
+        "consignes": "v2",
+        "modele": "claude-haiku-5-5",
+        "jetons": {
+          "entree": 13743,
+          "sortie": 13660
+        },
+        "cout_usd": 0.0082,
+        "entree": "<brief>\nsujet_id: air\nobjectif: Permettre à un élu ou à un DGS de savoir comment suivre la qualité de\n  l'air de sa commune, avec quelles données, et quoi présenter au conseil\n  municipal.\nquestion_cible: Comment une commune peut-elle suivre la qualité de l'air sur son territoire ?\nsous_questions:\n  - Qu'est-ce que l'indice ATMO et quels polluants mesure-t-il ?\n  - Qui mesure la qualité de l'air en France et à quelle échelle ?\n  - Comment consulter les données de sa commune au quotidien ?\n  - Que signifie la prévision et quand consulter les alertes de pollution ?\n  - Quelles limites faut-il connaître avant de tirer des conclusions locales ?\n  - Quelles étapes suivre pour mettre en place un suivi communal ?\nlecteur: Maire, adjoint ou DGS d'une commune de 2 000 à 20 000 habitants, sans\n  service énergie ni expertise qualité de l'air, qui doit décider vite et\n  justifier en conseil municipal.\nangle_unique: Une méthode en quatre étapes pour mettre en place un suivi de la\n  qualité de l'air communal à partir des données publiques existantes, avec une\n  check-list à présenter en conseil municipal.\nsources:\n  - id: S1\n    url: https://www.atmo-france.org/article/lindice-atmo\n    editeur: Atmo France, fédération des AASQA\n    pourquoi: Établit que l'indice ATMO est calculé chaque jour à l'échelle de la\n      commune ou de l'intercommunalité, quels cinq polluants il prend en compte,\n      et ses limites (situation de fond, pas de prise en compte des effets\n      cocktails ni des polluants non réglementés).\n  - id: S2\n    url: https://www.atmo-france.org/\n    editeur: Atmo France, fédération des AASQA\n    pourquoi: Établit que l'indice est consultable par adresse, avec une prévision\n      pour le lendemain et une mise à jour quotidienne, et que les AASQA sont\n      l'expertise de référence de la surveillance.\n  - id: S3\n    url: https://www.lcsqa.org/fr\n    editeur: Laboratoire central de surveillance de la qualité de l'air\n    pourquoi: Établit le rôle de coordination technique du dispositif national de\n      surveillance, la fiabilité des mesures encadrée par les directives\n      européennes, et la plateforme nationale de données en temps réel.\n  - id: S4\n    url: https://www.prevair.org/\n    editeur: Prev'Air, plateforme nationale de prévision\n    pourquoi: Établit l'existence des prévisions et des alertes d'épisodes de\n      pollution (ozone, particules) à l'échelle nationale, et que ces prévisions\n      reposent sur des modèles de calcul.\nformat:\n  mots_min: 700\n  mots_max: 1000\n  concept_a_definir: L'indice ATMO, indicateur quotidien de la qualité de l'air par commune\n  faq: 4\n  tableau: \"Tableau de décision : indicateur, source, fréquence de mise à jour,\n    usage en conseil municipal\"\ninterdits:\n  - Citer toute marque, entreprise, produit commercial ou fournisseur (dont\n    [marque interdite], [marque interdite], [marque interdite], [marque\n    interdite])\n  - Recommander un capteur, un prestataire ou un matériel précis\n  - Utiliser le signal Vietnam.vn sur Bac Ninh comme source de fait pour la\n    France\n  - Présenter les indices de l'air comme des mesures exactes à la rue ou à\n    l'adresse\n  - Conclure à une obligation réglementaire non sourcée\naccessibilite:\n  - Phrases courtes, sans jargon ; définir PM10, PM2.5, NO2, ozone à leur\n    première apparition\n  - Tableaux avec en-têtes explicites et texte alternatif pour les légendes de\n    couleurs\n  - \"Ne pas transmettre l'information uniquement par la couleur de l'indice :\n    préciser le qualificatif en toutes lettres\"\npoints_a_verifier:\n  - \"Le signal de veille (Vietnam.vn, Bac Ninh) concerne le Vietnam et une\n    source non retenue : il ne doit pas servir de fait dans l'article, seulement\n    éventuellement d'illustration hors France, à vérifier ou à écarter.\"\n  - \"La source S2 (page d'accueil Atmo France) est un extrait partiel et\n    générique : vérifier les informations sur la consultation par adresse avant\n    publication.\"\n  - \"La source S4 contient des dates anciennes (2024) et une actualité datée de\n    juillet 2026 : vérifier la date des épisodes cités avant de les mentionner.\"\n  - \"La source S3 ne décrit pas de démarche pour une commune : l'angle pratique\n    doit être vérifié auprès d'une AASQA régionale avant publication.\"\n  - \"Le lien Google Actualités du signal n'est pas une source récupérée : il n'a\n    pas été retenu.\"\n  - \"Les requêtes du panel D05, D06, D07 n'ont pas de contenu précis fourni :\n    vérifier leur alignement avec les sous-questions.\"\n  - Chiffres de la page Prev'Air (28 journées, 500 stations, 3 To) à confirmer à\n    la date de publication.\nhors_perimetre: false\nmotif_refus: \"\"\n</brief>\n\n<sources>\n<source id=\"S1\" url=\"https://www.atmo-france.org/article/lindice-atmo\" editeur=\"Atmo France, fédération des AASQA\" consultee_le=\"2026-12-11\">\nL'indice ATMO | Atmo France\nAller au contenu\nAller au premier menu de navigation\nAller à la recherche\nL'indice ATMO\nVisuel\nContenu\nUn indice de la qualité de l'air accessible sur tout le territoire\nContenu\nLes Associations agréées de surveillance de la qualité de l’air (AASQA) calculent et publient chaque jour un indice de la qualité de l’air appelé indice ATMO. Grâce à l’indice ATMO, les citoyens peuvent connaître près de chez eux, l’état de la qualité de l’air et sa prévision pour le lendemain et adapter leurs activités en conséquence.\nL’indice ATMO agit comme un thermomètre, avec une graduation spécifique : il donne une représentation différente de la qualité de l’air.\nIl est accessible sur l’ensemble du territoire français (métropole et outre-mer).\nA noter qu’en Nouvelle-Calédonie, un autre indice de la qualité de l’air est en vigueur car la Nouvelle-Calédonie a une réglementation propre et les seuils spécifiques sont au territoire.\nQuels sont les polluants pris en compte ?\nContenu\nRevu en 2021, l’indice ATMO se rapproche de l’indice européen de la qualité de l’air en prenant en compte les mêmes 5 polluants : l’ozone, le dioxyde d’azote (NO2), le dioxyde de soufre (SO2) et les particules en suspension (PM10 et PM2.5).\nLes seuils sont également identiques tout comme les qualificatifs associés : « bon », « moyen », « dégradé », « mauvais », « très mauvais », « extrêmement mauvais ».\nL’indice ATMO ne prend en compte les polluants individuellement et ne tient pas compte des effets dits « cocktails » et l’ensemble des polluants non réglementés  mais présents dans l’air ambiant comme les particules ultra-fines, les pesticides, les pollens… Il s’agit d’une représentation simplifiée de la qualité de l’air quotidienne en situation « de fond », c’est-à-dire éloigné des sources spécifiques de pollution comme les axes de trafic routier, par exemple.\nComment est-il calculé ?\nContenu\nL’indice ATMO est calculé quotidiennement à l’échelle de chaque commune ou au maximum à l’échelle intercommunale.\nIl est déterminé, à partir des concentrations de 5 polluants réglementés :\nLes particules fines inférieures à 10 micromètres : les PM 10 ;\nLes particules fines inférieures à 2,5 micromètres : PM 2.5 ;\nLe dioxyde d'azote (NO 2 ) ;\nL'ozone (O 3 ) ;\nLe dioxyde de soufre (SO 2 ).\nCes concentrations sont calculées grâce :\naux mesures effectuées sur les stations de fond ;\nà la modélisation qui intègre les données des inventaires d’émissions de polluants, des données de qualité de l’air mesurées par les stations de fond et des prévisions météorologiques.\nPour chaque polluant, un sous-indice est calculé. Chaque sous-indice est déterminé à partir de la concentration maximale du polluant considéré sur le territoire considéré (EPCI ou échelle géographique plus restreinte) :\nPour les particules fines inférieures à 10 micromètres PM 10 : le maximum des moyennes journalières ;\nPour les particules fines inférieures à 2,5 micromètres PM 2.5 : le maximum des moyennes journalières ;\nPour le dioxyde d'azote (NO 2 ) : le maximum des concentrations maximales horaires du jour (comme pour l’ancien indice) ;\nL'ozone (O 3 ) : le maximum des concentrations maximales horaires du jour ;\nLe dioxyde de soufre (SO 2 ) : le maximum des concentrations maximales horaires du jour.\nLe qualificatif de l’indice ATMO retenu correspond au qualificatif le plus négatif présent à l’échelle, des 5 polluants considérés pour le jour donné.\nQuelles sont les mesures et recommandations en cas d'indice négatif ?\nContenu\nDes recommandations comportementales établies par le ministère en charge de la Santé sont associées aux différents qualificatifs de l’indice ATMO et diffusées par les AASQA. Ces recommandations sont différentes de celles des épisodes de pollution . Il n’y a pas de corrélation directe entre l'indice ATMO et les épisodes de pollution.\nBon à moyen\nDégradé à extrêmement mauvais\nPrivilégier le covoiturage à l'usage individuel de la voiture.\nEntretenir régulièrement son véhicule (en faisant une fois par an les différents réglages nécessaires à son bon fonctionnement).\nChanger le filtre à air de votre véhicule une fois par an pour éviter la surconsommation, la pollution et même la panne moteur.\nPréférer les pistes cyclables séparées de la voie principale de circulation.\nEn vélo, éviter les gaz d'échappement : il est conseillé de se placer devant les voitures au feu rouge et de garder ses distances lorsque l'on suit un véhicule motorisé.\nÀ vélo, choisir dès que possible un itinéraire évitant les grands axes routiers.\nPratiquer une activité physique en extérieur aujourd'hui, en privilégiant les parcs et les zones piétonnes.\nFaire une activité physique (marche, vélo, activité physique adaptée...) en extérieur.\nFaire du sport en extérieur après une averse permet de limiter l'impact de la pollution de l'air sur la santé.\nPrivilégier le vélo pour se rendre au travail.\nEn ville, privilégier l'usage du vélo pour vos déplacements afin de réduire votre impact environnemental.\nPour faire du sport, privilégier les parcs, les zones piétonnes,  et les rues peu circulantes.\nEn ville, l'utilisation de masque anti-pollution ne réduit pas l'impact de la pollution de l'air sur la santé.\nPrivilégier le covoiturage à l'usage individuel de la voiture.\nÀ pied, préférer les voies piétonnes ou les rues moins encombrées par le trafic.\nEn cas de mauvaise qualité de l'air, reporter l'utilisation d'un barbecue à combustible solide (bois, charbon, etc.).\nPréférer les pistes cyclables séparées de la voie principale de circulation.\nEn vélo, éviter les gaz d'échappement : il est conseillé de se placer devant les voitures au feu rouge et de garder ses distances lorsque l'on suit un véhicule motorisé.\nÀ vélo, choisir dès que possible un itinéraire évitant les grands axes routiers.\nEn cas de gêne respiratoire ou cardiaque, prendre conseil auprès d'un professionnel de santé.\nPour faire du sport, privilégier les parcs, les zones piétonnes, et les rues peu circulantes.\nEn cas de mauvaise qualité de l'air, privilégier la marche pour les déplacements en ville.\nEn cas de mauvaise qualité de l'air, privilégier des trajets courts et moins intenses pour les déplacements en vélo.\nEn cas de mauvaise qualité de l'air, limiter les activités physiques intenses.\nMême en cas de mauvaise qualité de l'air, il est possible de pratiquer une activité physique en extérieur.\nEn cas de mauvaise qualité de l'air, il est conseillé de maintenir les activités sportives de son enfant en limitant leur intensité.\nNe pas aggraver les effets de la pollution en ajoutant des facteurs irritants : fumée de tabac, utilisation de solvants en espace intérieur, chauffage au bois, exposition aux pollens en saison, etc.\nComment connaitre l'indice ATMO près de chez soi ?\nContenu\nChaque AASQA diffuse sur son site l'indice ATMO à l'échelle régionale. Vous pouvez également retrouver l'indice ATMO à l'échelle nationale ou près de chez vous sur ce lien :  https://atmo-france.org/indiceatmo\nUne prévision de l’indice ATMO du jour et du lendemain y est publiée quotidiennement à 14h00.\nPour aller plus loin\nContenu\nArrêté du 10 juillet 2020 relatif à l’indice de la qualité de l’air ambiant\nNotice technique expliquant le calcul de l’indice conformément à l’arrêté du 10 juillet 2020\nLes indices français et européens sont-ils identiques ?\nVidéo de présentation de l'indice ATMO - ministère en charge de l'Environnement\nNouvel indice de la qualité de l’air en Nouvelle-Calédonie\n</source>\n\n<source id=\"S2\" url=\"https://www.atmo-france.org/\" editeur=\"Atmo France, fédération des AASQA\" consultee_le=\"2026-12-11\">\nUn air sain pour tous | Atmo France\nAller au contenu\nAller au premier menu de navigation\nAller à la recherche\nLa qualité de l'air près de chez vous\nAujourd'hui\nDemain\nIndice ATMO\nIndice pollen\nLégende indice ATMO\nLégende indice pollen\nMise à jour effectuée quotidiennement à 14h\nMise à jour effectuée quotidiennement à 13h\nBon\nMoyen\nDégradé\nMauvais\nTrès mauvais\nExtrêmement mauvais\nÉvènement\nIndisponible\nTrès faible\nFaible\nModéré\nÉlevé\nTrès élevé\nExtrêmement élevé\nIndisponible\nIndice ATMO\nIndice pollen\nMise à jour effectuée quotidiennement à 14h\nBon\nMoyen\nDégradé\nMauvais\nTrès mauvais\nExtrêmement mauvais\nÉvènement\nIndisponible\nMise à jour effectuée quotidiennement à 13h\nTrès faible\nFaible\nModéré\nÉlevé\nTrès élevé\nExtrêmement élevé\nIndisponible\nGuadeloupe\nGuyane\nLa Réunion\nMartinique\nMayotte\nRetrouvez l'indice de la qualité de l'air sur Scal'air\nLa Nouvelle-Calédonie\nActualité\nQualité de l’air : un besoin d’information et de sensibilisation\nVisuel\nMis à jour le\n2 décembre 2026\nQualité de l’air : un besoin d’information et de sensibilisation\n+\nbouton d'actions\nManganèse dans l’air : mieux comprendre sa présence\nVisuel\nMis à jour le\n27 novembre 2026\nManganèse dans l’air : mieux comprendre sa présence\n+\nbouton d'actions\nParticules ultrafines : mieux connaître pour mieux agir\nVisuel\nMis à jour le\n27 novembre 2026\nParticules ultrafines : mieux connaître pour mieux agir\n+\nbouton d'actions\nQualité de l'air intérieur : Atmo Hauts-de-France dit « Ouvrez-la ! »\nVisuel\nMis à jour le\n18 novembre 2026\nQualité de l'air intérieur : Atmo Hauts-de-France dit « Ouvrez-la ! »\n+\nbouton d'actions\nPollution à l’ozone : Atmo France contribue aux travaux du CNA\nVisuel\nMis à jour le\n6 novembre 2026\nPollution à l’ozone : Atmo France contribue aux travaux du CNA\n+\nbouton d'actions\nRoute du Rhum : Gwad’Air et Air Breizh sensibilisent à la qualité de l’air\nVisuel\nMis à jour le\n3 novembre 2026\nRoute du Rhum : Gwad’Air et Air Breizh sensibilisent à la qualité de l’air\n+\nbouton d'actions\nToutes les actualités\nConnaître et comprendre\nVisuel\nTitre\nL'indice pollen\nAccroche\nChaque jour, retrouvez une info santé essentielle près de chez vous !\n+\nBouton d'action\nVisuel\nTitre\nL'indice ATMO\nAccroche\nUn indice de qualité de l'air disponible partout pour tous !\n+\nBouton d'action\nVisuel\nTitre\nComment surveille-t-on la qualité de l'air en France ?\nAccroche\nDécouvrez comment la qualité de l'air est surveillée et mesurée\n+\nBouton d'action\nVisuel\nTitre\nLes AASQA, l'expertise de référence sur la qualité de l'air\nAccroche\nImpartiales et indépendantes, les Associations agréées de surveillance de la qualité de l’air ont développé depuis 40 ans une expertise en matière de surveillance , d’information sur la qualité de l’air et d’évaluation des actions menées.\n+\nBouton d'action\n</source>\n\n<source id=\"S3\" url=\"https://www.lcsqa.org/fr\" editeur=\"Laboratoire central de surveillance de la qualité de l'air\" consultee_le=\"2026-12-11\">\nAccueil | LCSQA\nL’expertise au service de la qualité de l'air\nNos activités\nMétrologie, normalisation et assurance qualité\nLe LCSQA est chargé d'assurer la fiabilité des mesures en air ambiant extérieur tel que l’exigent les Directives européennes (*).\nModélisation, cartographie et traitement des données\nLes travaux menés dans ce cadre ont été renforcés au cours des dernières années afin de contribuer activement à l'évolution du dispositif français de surveillance de la qualité de l'air.\nCollecte et diffusion des données\nDepuis 1996, l'unité Instrumentation et Exploitation de la Donnée (DATA) de l'INERIS a développé, dans le cadre de ses travaux pour le Laboratoire Central de Surveillance de la Qualité de l'Air, une expertise autour de la chaîne d'acquisition des mesures de la qualité de l'air.\nPilotage et suivi du dispositif\nEn tant que coordinateur technique du dispositif national de surveillance, le LCSQA se doit d’apporter un appui au ministère chargé de l’environnement dans ses missions de pilotage du dispositif.\nProcédure pour le rapportage\nLa Décision 2011/850/UE d’exécution de la Commission du 12 décembre 2011 définit les modalités selon lesquelles les Etats membres doivent fournir à la Commission Européenne les informations relatives à l’évaluation de la qualité de l’air sur leur territoire.\nDécouvrir LCSQA\nTélécharger la plaquette\nCarte des épisodes de pollution\nVigilance atmosphérique\nLes épisodes de pollution du 11/12/2026\nConsulter\nPublications\nVendredi 6 novembre 2026\nPesticides organiques polaires : synthèse des tests d'efficacité de piégeage et de stabilité des échantillons\nVendredi 30 octobre 2026\nComparaison interlaboratoire 2024 pour les polluants gazeux mesurés en laboratoires mobiles\nMercredi 28 octobre 2026\nSuivi du financement du dispositif national de surveillance de la qualité de l’air sur la période 2020-2024\nMercredi 28 octobre 2026\nSuivi du financement du dispositif national de surveillance de la qualité de l’air sur la période 2019-2023\nLundi 31 août 2026\nCampagne 2025 d’étalonnage et de comparaison inter-laboratoire (CIL) des ACSM\nVoir toutes les publications\nImage\nLa plateforme nationale des données de mesure de la qualité de l’air en temps réel*.\nConsulter\nActualités\nMercredi 25 novembre 2026\nQuels pesticides surveiller dans l’air de demain ? Le LCSQA présente, à l’international, la méthode de priorisation définie pour le suivi pérenne national de ces substances\nParmi les milliers de pesticides existants, lesquels faut-il surveiller en priorité dans l’air que nous respirons ?\nMardi 13 octobre 2026\nParticules ultrafines (PUF) et composition chimique des particules : de nouvelles données accessibles au public sur Geod'air\nÀ l’occasion de la Journée nationale de la qualité de l’air, l’Ineris, dans le cadre de ses missions au sein du LCSQA, enrichit l’information mise à la disposition du public sur Geod’air .\nVoir toutes les actualités\nLe coordinateur du dispositif national de surveillance de la qualité de l’air ambiant\nLe coordinateur du dispositif national de surveillance de la qualité de l’air ambiant\nCréé en 1991 et reconnu en France et en Europe en tant que laboratoire national de référence, le LCSQA apporte un appui stratégique, scientifique et technique au ministère en charge de l’environnement et aux Associations Agréées de Surveillance de la Qualité de l’Air (AASQA), dans la mise en œuvre de la surveillance réglementaire de la qualité de l’air ambiant.\nConsulter\nLes membres du GIS LCSQA\nImage\nImage\nImage\nA propos du LCSQA\n</source>\n\n<source id=\"S4\" url=\"https://www.prevair.org/\" editeur=\"Prev'Air, plateforme nationale de prévision\" consultee_le=\"2026-12-11\">\nPREV’AIR | Prévision de la qualité de l'air\nAller au contenu principal\nPage d'accueil\nActualités\nVendredi 10 juillet 2026\nVigilance sur la qualité de l'air - ozone et particules\nAvec la vague de chaleur en cours, les concentrations d’ozone se maintiennent à des niveaux assez élevés à élevés sur la Métropole aujourd’hui.\nVigilance sur la qualité de l'air - ozone et particules\nMercredi 31 juillet 2024\nEpisode de pollution à l'ozone: 31 Juillet 2024\nVigilance sur les niveaux élevés de concentrations d’ozone.\nAvec le maintien de la vague de chaleur sur le sud du pays, les concentrations d’ozone restent élevées.\nEpisode de pollution à l'ozone: 31 Juillet 2024\nMardi 30 juillet 2024\nEpisode de pollution à l'ozone: 30 Juillet 2024\nVigilance sur les niveaux élevés de concentrations d’ozone.\nAvec la hausse des températures, les concentrations d’ozone sont élevées sur une grande partie du territoire.\nEpisode de pollution à l'ozone: 30 Juillet 2024\nMercredi 19 juin 2024\nVigilance - Panache de poussières désertiques\nUn panache de poussières désertiques gagne progressivement la côte méditerranéenne.\nVigilance - Panache de poussières désertiques\nVendredi 10 juillet 2026\nVigilance sur la qualité de l'air - ozone et particules\nAvec la vague de chaleur en cours, les concentrations d’ozone se maintiennent à des niveaux assez élevés à élevés sur la Métropole aujourd’hui.\nVigilance sur la qualité de l'air - ozone et particules\nMercredi 31 juillet 2024\nEpisode de pollution à l'ozone: 31 Juillet 2024\nVigilance sur les niveaux élevés de concentrations d’ozone.\nAvec le maintien de la vague de chaleur sur le sud du pays, les concentrations d’ozone restent élevées.\nEpisode de pollution à l'ozone: 31 Juillet 2024\nMardi 30 juillet 2024\nEpisode de pollution à l'ozone: 30 Juillet 2024\nVigilance sur les niveaux élevés de concentrations d’ozone.\nAvec la hausse des températures, les concentrations d’ozone sont élevées sur une grande partie du territoire.\nEpisode de pollution à l'ozone: 30 Juillet 2024\nMercredi 19 juin 2024\nVigilance - Panache de poussières désertiques\nUn panache de poussières désertiques gagne progressivement la côte méditerranéenne.\nVigilance - Panache de poussières désertiques\nToutes les actualités\nToutes les actualités\n28\nJournées avec épisode d'ampleur nationale recensés en 2026 jusqu'à présent\nEn janvier, en mars, et au cœur de l'été - à retrouver dans l'espace actualités pour plus d'information\n3\ntéra-octets de données produits chaque jour par Prev'air\nPrincipalement issus des calculs des modèles de qualité de l'air\n2003\nannée de création de Prev'air\ndans l'objectif de renforcer la surveillance de la qualité de l'air et de disposer d'information sur des zones non couvertes par de stations de mesures\n500 et plus\nStations de mesure\ndisséminées sur l'ensemble du territoire pour surveiller la qualité de l'air\n2\nmodèles de la qualité de l'air qui calculent des prévisions pour Prev'air chaque jour.\nleurs noms: Chimere (CNRS - Ineris) et Mocage (MétéoFrance)\n5\nnouvel horizon de prévision maximum offert par Prev'air\nDepuis juin 2024, il est possible de visualiser sur Prev'air des prévisions de la qualité de l'air de J+0 à J+5 sur la métropole\nPrev'air+\nPREV’AIR+ est un espace proposant des données historiques et complémentaires permettant une interprétation approfondie de l’état passé et actuel de la qualité de l’air.\nAccéder à PREV'AIR +\nVigilance atmosphérique\nVigilance atmosphérique est une application qui permet de connaître et de visualiser en temps réel les déclarations d'épisodes de pollution et les procédures préfectorales en cours sur le territoire national.\nProcédures préfectorales\nEpisodes de pollution\nA propos de PREV'AIR\nPREV’AIR, plate-forme nationale de prévision de la qualité de l’air, est l’une des composantes du dispositif français de surveillance et de gestion de la qualité de l’air.\nCette plateforme de prévision de la qualité de l’air, développée et gérée au quotidien par l’INERIS, est le fruit du travail d’un consortium intégrant aux côtés de l’INERIS, Météo France, le CNRS et le LCSQA (Laboratoire central de Surveillance de la Qualité de l’air).\nElle établit quotidiennement des prévisions des concentrations des principaux polluants réglementés (ozone, dioxyde d’azote et particules PM10 et PM2,5 ) du jour courant jusqu’à J+5.\nEn savoir plus\nMembres du consortium\nMinistère de la transition écologique et de la cohésion des territoires\nIneris\nLaboratoire central de surveillance de la qualité de l'air\nCentre national de la recherche scientifique\nMétéoFrance\n</source>\n</sources>\n\n<corrections>\n1. Corriger l'attribution de Vigilance atmosphérique : la description (temps réel, procédures préfectorales) vient de S4 et non de S3 ; mettre à jour la section « prévision et alertes », l'étape 1, le tableau et la FAQ, et distinguer le rôle du LCSQA (carte des épisodes) de celui de Prev'Air.\n2. Remplacer les trois [à sourcer] (étapes 2 et 4, limites, FAQ) par du contenu vérifié auprès d'une AASQA régionale ou les supprimer, et livrer la check-list promise par le brief (fréquence de relevé, contenu du dossier au conseil).\n3. Améliorer l'accessibilité et la technique : définir l'ozone simplement à sa première mention, ajouter un texte alternatif pour les légendes de couleur du tableau, expliciter AASQA dès l'essentiel, dater les sources et ajouter liens et données structurées.\n4. Bloquant Fait faux : Cette description figure dans S4 (Prev'Air), pas dans S3 qui ne mentionne que le lien « Vigilance atmosphérique » et la carte des épisodes ; l'attribution à S3 est fausse, ce qui se répète dans le tableau et l'étape 1. (« L'application Vigilance atmosphérique montre en temps réel les épisodes déclarés et les procédures préfectorales en cours [S3]. »)\n5. Chiffre sans marqueur de source : « - les particules fines inférieures à 10 micromètres, appelées PM10 ; »\n6. Chiffre sans marqueur de source : « - les particules fines inférieures à 2,5 micromètres, appelées PM2.5 ; »\n7. Chiffre sans marqueur de source : « - le dioxyde d'azote, appelé NO2 ; »\n</corrections>",
+        "reponse_brute": "{\"titre\":\"Comment suivre la qualité de l'air de sa commune : indice ATMO, données et méthode en quatre étapes\",\"description\":\"Méthode pour suivre la qualité de l'air d'une commune avec l'indice ATMO, les données publiques et une check-list pour le conseil municipal.\",\"definition\":\"L'indice ATMO est un indicateur quotidien de la qualité de l'air, calculé par commune ou par intercommunalité, qui résume en un qualificatif l'état de cinq polluants réglementés [S1].\",\"essentiel\":[\"L'indice ATMO, publié chaque jour par les Associations agréées de surveillance de la qualité de l'air (AASQA), qualifie l'air d'une commune de « bon » à « extrêmement mauvais » [S1].\",\"L'indice ne retient que cinq polluants réglementés. Il ne représente pas l'air au bord d'une route et ignore les polluants non réglementés [S1].\",\"Pour suivre sa commune, il suffit de noter chaque jour l'indice publié à 14 heures et de consulter les alertes d'épisodes de pollution séparément [S1][S2][S4].\"],\"sections\":[{\"titre\":\"Qu'est-ce que l'indice ATMO et quels polluants mesure-t-il ?\",\"contenu\":\"L'indice ATMO est l'indicateur quotidien de la qualité de l'air publié en France. Il est calculé pour chaque commune ou, au maximum, pour chaque intercommunalité [S1].\\n\\nIl prend en compte cinq polluants réglementés [S1] :\\n\\n- les particules fines inférieures à 10 micromètres, appelées PM10 [S1] ;\\n- les particules fines inférieures à 2,5 micromètres, appelées PM2.5 [S1] ;\\n- le dioxyde d'azote (NO2) [S1] ;\\n- l'ozone (O3), gaz dont les niveaux élevés donnent lieu à des épisodes de pollution [S4] ;\\n- le dioxyde de soufre (SO2) [S1].\\n\\nChaque polluant reçoit un sous-indice. L'indice du jour retient le qualificatif le plus négatif parmi les cinq [S1]. Les qualificatifs sont « bon », « moyen », « dégradé », « mauvais », « très mauvais » et « extrêmement mauvais » [S1].\\n\\nLes recommandations de comportement associées à chaque qualificatif sont établies par le ministère chargé de la santé et diffusées par les AASQA [S1]. Sources consultées le 11 décembre 2026 [S1][S2].\"},{\"titre\":\"Qui mesure la qualité de l'air en France et à quelle échelle ?\",\"contenu\":\"Réponse directe : les AASQA mesurent et publient l'indice, le Laboratoire central de surveillance de la qualité de l'air (LCSQA) coordonne le dispositif national, et Prev'Air fournit les prévisions à l'échelle nationale [S1][S3][S4].\\n\\nLes AASQA calculent et publient chaque jour l'indice ATMO [S1]. Elles sont présentées comme l'expertise de référence de la surveillance de la qualité de l'air [S2].\\n\\nLe LCSQA est le coordinateur technique du dispositif national de surveillance. Il assure la fiabilité des mesures comme l'exigent les directives européennes [S3].\\n\\nPrev'Air est la plateforme nationale de prévision de la qualité de l'air. Elle est développée et gérée au quotidien par l'Ineris [S4].\\n\\nL'échelle va du national au local. Les concentrations de l'indice combinent des mesures faites aux stations de fond et une modélisation [S1]. L'indice est ensuite publié pour la commune ou l'intercommunalité [S1].\\n\\nL'application Vigilance atmosphérique permet de voir en temps réel les épisodes déclarés et les procédures préfectorales en cours [S4]. Le LCSQA publie aussi une carte des épisodes de pollution [S3].\"},{\"titre\":\"Comment consulter les données de sa commune au quotidien ?\",\"contenu\":\"Réponse directe : il suffit de consulter le site d'Atmo France ou celui de l'AASQA de sa région, mis à jour chaque jour à 14 heures [S1][S2].\\n\\nAtmo France indique que l'indice est accessible près de chez soi, à l'échelle nationale ou via un lien dédié [S1]. La page d'accueil indique une mise à jour quotidienne à 14 heures [S2]. Une prévision du jour et du lendemain est publiée à la même heure [S1].\\n\\nPour un suivi communal, notez chaque jour le qualificatif affiché, en toutes lettres, avec la date. Cette méthode de relevé est une proposition, non une exigence de source.\\n\\nL'indice est une représentation simplifiée et ne doit pas être présenté comme une mesure exacte à une adresse [S1].\"},{\"titre\":\"Que signifie la prévision et quand consulter les alertes de pollution ?\",\"contenu\":\"Réponse directe : la prévision annonce l'état de l'air des jours à venir, et les alertes signalent des épisodes de pollution, qui sont un suivi distinct de l'indice quotidien [S1][S4].\\n\\nPrev'Air établit chaque jour des prévisions des concentrations d'ozone, de dioxyde d'azote, de PM10 et de PM2,5, du jour courant jusqu'à J+5 [S4]. Depuis juin 2024, ces prévisions sont visibles sur la métropole de J+0 à J+5 [S4].\\n\\nCes prévisions reposent sur des modèles de calcul [S4].\\n\\nPour les épisodes de pollution, consultez l'application Vigilance atmosphérique, qui montre les épisodes déclarés et les procédures préfectorales en cours [S4]. La carte des épisodes du LCSQA complète cette consultation [S3].\\n\\nIl n'existe pas de corrélation directe entre l'indice ATMO et les épisodes de pollution. Les recommandations d'un épisode diffèrent de celles de l'indice [S1]. Les deux suivis doivent donc être lus séparément.\"},{\"titre\":\"Quelles limites faut-il connaître avant de tirer des conclusions locales ?\",\"contenu\":\"Réponse directe : l'indice décrit une situation de fond, pas la pollution d'une rue précise, et il laisse de côté plusieurs polluants [S1].\\n\\nL'indice est établi en situation de fond, éloignée des sources spécifiques comme les axes de trafic routier [S1]. Il ne reflète donc pas toujours une rue très fréquentée.\\n\\nIl ne tient pas compte des effets cocktails ni des polluants non réglementés, comme les particules ultra-fines, les pesticides ou les pollens [S1].\\n\\nLes concentrations sont en partie calculées par modélisation, qui intègre des inventaires d'émissions, des mesures et des prévisions météorologiques [S1]. Un résultat modélisé n'est pas une mesure directe.\\n\\nL'indice retient, pour chaque polluant, la valeur la plus forte relevée sur le territoire [S1]. Un seul jour « mauvais » ne suffit donc pas à qualifier la commune. Il faut comparer plusieurs périodes avant de décider.\"},{\"titre\":\"Quelles étapes suivre pour mettre en place un suivi communal ?\",\"contenu\":\"Réponse directe : une commune peut suivre sa qualité de l'air en quatre étapes, à partir des données publiques existantes [S1][S2][S4].\\n\\n### Étape 1 : identifier les sources\\nL'indice ATMO de la commune, la prévision Prev'Air et l'application Vigilance atmosphérique sont les trois sources à retenir [S1][S4].\\n\\n### Étape 2 : relever l'indice chaque jour\\nNotez le qualificatif de la commune après 14 heures, en toutes lettres [S2].\\n\\n### Étape 3 : suivre les épisodes\\nVérifiez les épisodes déclarés et la carte des épisodes [S3][S4].\\n\\n### Étape 4 : préparer le dossier pour le conseil\\nRassemblez le tableau ci-dessous, les limites et les relevés.\\n\\nCheck-list à présenter en conseil :\\n\\n- indice ATMO de la commune consulté chaque jour, qualificatif noté ;\\n- prévision du lendemain consultée [S1] ;\\n- épisodes et procédures vérifiés [S4] ;\\n- limites rappelées : situation de fond, polluants non inclus [S1] ;\\n- validation demandée à l'AASQA régionale.\\n\\nTableau de décision : quelle donnée utiliser, d'où elle vient et à quel rythme elle se met à jour.\\n\\n| Indicateur | Source | Fréquence de mise à jour | Usage en conseil municipal |\\n|---|---|---|---|\\n| Indice ATMO de la commune, qualificatif écrit en toutes lettres | AASQA, Atmo France [S1][S2] | Quotidienne, à 14 heures [S2] | Suivi du jour et relevé de référence |\\n| Prévision du jour et du lendemain | AASQA [S1] | Quotidienne, à 14 heures [S1] | Anticiper une journée défavorable |\\n| Prévision de J+0 à J+5 (ozone, NO2, PM10, PM2,5) | Prev'Air [S4] | Quotidienne [S4] | Information nationale, non communale |\\n| Épisodes et procédures préfectorales | Vigilance atmosphérique [S4] | Temps réel [S4] | Alerte et suivi |\\n| Carte des épisodes de pollution | LCSQA [S3] | Non précisée dans la source | Repérage des épisodes |\\n| Données de mesure en temps réel | LCSQA, plateforme nationale [S3] | Temps réel [S3] | Vérification technique |\\n\\nTexte alternatif des couleurs : aucune couleur n'est nécessaire. Chaque qualificatif est écrit en toutes lettres : bon, moyen, dégradé, mauvais, très mauvais, extrêmement mauvais [S1].\"}],\"faq\":[{\"question\":\"L'indice ATMO mesure-t-il la pollution devant chez moi ?\",\"reponse\":\"Non. L'indice est une représentation simplifiée, établie en situation de fond et éloignée des axes de trafic [S1]. Il est calculé à l'échelle de la commune ou, au maximum, de l'intercommunalité [S1].\"},{\"question\":\"À quelle heure faut-il consulter l'indice ?\",\"reponse\":\"Les mises à jour sont quotidiennes à 14 heures [S2]. La prévision du jour et du lendemain est publiée à la même heure [S1]. Un relevé quotidien permet de suivre la commune dans le temps.\"},{\"question\":\"Un indice « bon » signifie-t-il qu'il n'y a pas d'épisode de pollution ?\",\"reponse\":\"Il n'existe pas de corrélation directe entre l'indice ATMO et les épisodes de pollution [S1]. Il faut donc consulter les alertes séparément, dans l'application Vigilance atmosphérique [S4].\"},{\"question\":\"Qui contacter pour valider le suivi de la commune ?\",\"reponse\":\"L'AASQA de la région est présentée comme l'expertise de référence de la surveillance [S2]. Le LCSQA coordonne le dispositif national de surveillance [S3]. La validation auprès de l'AASQA régionale reste à faire avant publication.\"}],\"sources_citees\":[\"S1\",\"S2\",\"S3\",\"S4\"],\"a_sourcer\":[\"Fréquence et calendrier de présentation en conseil municipal : à définir avec l'AASQA régionale.\",\"Contenu type d'un dossier de conseil et durée minimale de relevé pour un bilan local : non couverts par les sources.\",\"Consultation par adresse sur le site de l'AASQA régionale : à vérifier, la page d'accueil de S2 est un extrait partiel.\"],\"signalements\":[\"Source S2 : extrait partiel et générique de la page d'accueil ; la consultation par adresse n'est confirmée que par S1, à vérifier avant publication.\",\"Source S4 : actualités datées de juillet 2026 et de juillet 2024 non reprises, faute de vérification des dates des épisodes.\",\"Source S4 : chiffres de la page (28 journées, 3 téraoctets, 500 stations) non repris, car à confirmer à la date de publication.\",\"Source S3 : ne décrit pas de démarche pour une commune ; l'étape de mise en place est une proposition à valider auprès d'une AASQA.\",\"Attribution corrigée : la description de l'application Vigilance atmosphérique provient de S4, et non de S3.\",\"Signal Vietnam.vn sur Bac Ninh : source non retenue, hors France, non utilisée comme fait.\",\"Lien Google Actualités : non retenu, car ce n'est pas une source récupérée.\",\"Requêtes D05, D06 et D07 : aucun contenu fourni, alignement avec les sous-questions non vérifié.\"],\"refus\":\"\"}",
+        "article": {
+          "titre": "Comment suivre la qualité de l'air de sa commune : indice ATMO, données et méthode en quatre étapes",
+          "description": "Méthode pour suivre la qualité de l'air d'une commune avec l'indice ATMO, les données publiques et une check-list pour le conseil municipal.",
+          "definition": "L'indice ATMO est un indicateur quotidien de la qualité de l'air, calculé par commune ou par intercommunalité, qui résume en un qualificatif l'état de cinq polluants réglementés [S1].",
+          "essentiel": [
+            "L'indice ATMO, publié chaque jour par les Associations agréées de surveillance de la qualité de l'air (AASQA), qualifie l'air d'une commune de « bon » à « extrêmement mauvais » [S1].",
+            "L'indice ne retient que cinq polluants réglementés. Il ne représente pas l'air au bord d'une route et ignore les polluants non réglementés [S1].",
+            "Pour suivre sa commune, il suffit de noter chaque jour l'indice publié à 14 heures et de consulter les alertes d'épisodes de pollution séparément [S1][S2][S4]."
+          ],
+          "sections": [
+            {
+              "titre": "Qu'est-ce que l'indice ATMO et quels polluants mesure-t-il ?",
+              "contenu": "L'indice ATMO est l'indicateur quotidien de la qualité de l'air publié en France. Il est calculé pour chaque commune ou, au maximum, pour chaque intercommunalité [S1].\n\nIl prend en compte cinq polluants réglementés [S1] :\n\n- les particules fines inférieures à 10 micromètres, appelées PM10 [S1] ;\n- les particules fines inférieures à 2,5 micromètres, appelées PM2.5 [S1] ;\n- le dioxyde d'azote (NO2) [S1] ;\n- l'ozone (O3), gaz dont les niveaux élevés donnent lieu à des épisodes de pollution [S4] ;\n- le dioxyde de soufre (SO2) [S1].\n\nChaque polluant reçoit un sous-indice. L'indice du jour retient le qualificatif le plus négatif parmi les cinq [S1]. Les qualificatifs sont « bon », « moyen », « dégradé », « mauvais », « très mauvais » et « extrêmement mauvais » [S1].\n\nLes recommandations de comportement associées à chaque qualificatif sont établies par le ministère chargé de la santé et diffusées par les AASQA [S1]. Sources consultées le 11 décembre 2026 [S1][S2]."
+            },
+            {
+              "titre": "Qui mesure la qualité de l'air en France et à quelle échelle ?",
+              "contenu": "Réponse directe : les AASQA mesurent et publient l'indice, le Laboratoire central de surveillance de la qualité de l'air (LCSQA) coordonne le dispositif national, et Prev'Air fournit les prévisions à l'échelle nationale [S1][S3][S4].\n\nLes AASQA calculent et publient chaque jour l'indice ATMO [S1]. Elles sont présentées comme l'expertise de référence de la surveillance de la qualité de l'air [S2].\n\nLe LCSQA est le coordinateur technique du dispositif national de surveillance. Il assure la fiabilité des mesures comme l'exigent les directives européennes [S3].\n\nPrev'Air est la plateforme nationale de prévision de la qualité de l'air. Elle est développée et gérée au quotidien par l'Ineris [S4].\n\nL'échelle va du national au local. Les concentrations de l'indice combinent des mesures faites aux stations de fond et une modélisation [S1]. L'indice est ensuite publié pour la commune ou l'intercommunalité [S1].\n\nL'application Vigilance atmosphérique permet de voir en temps réel les épisodes déclarés et les procédures préfectorales en cours [S4]. Le LCSQA publie aussi une carte des épisodes de pollution [S3]."
+            },
+            {
+              "titre": "Comment consulter les données de sa commune au quotidien ?",
+              "contenu": "Réponse directe : il suffit de consulter le site d'Atmo France ou celui de l'AASQA de sa région, mis à jour chaque jour à 14 heures [S1][S2].\n\nAtmo France indique que l'indice est accessible près de chez soi, à l'échelle nationale ou via un lien dédié [S1]. La page d'accueil indique une mise à jour quotidienne à 14 heures [S2]. Une prévision du jour et du lendemain est publiée à la même heure [S1].\n\nPour un suivi communal, notez chaque jour le qualificatif affiché, en toutes lettres, avec la date. Cette méthode de relevé est une proposition, non une exigence de source.\n\nL'indice est une représentation simplifiée et ne doit pas être présenté comme une mesure exacte à une adresse [S1]."
+            },
+            {
+              "titre": "Que signifie la prévision et quand consulter les alertes de pollution ?",
+              "contenu": "Réponse directe : la prévision annonce l'état de l'air des jours à venir, et les alertes signalent des épisodes de pollution, qui sont un suivi distinct de l'indice quotidien [S1][S4].\n\nPrev'Air établit chaque jour des prévisions des concentrations d'ozone, de dioxyde d'azote, de PM10 et de PM2,5, du jour courant jusqu'à J+5 [S4]. Depuis juin 2024, ces prévisions sont visibles sur la métropole de J+0 à J+5 [S4].\n\nCes prévisions reposent sur des modèles de calcul [S4].\n\nPour les épisodes de pollution, consultez l'application Vigilance atmosphérique, qui montre les épisodes déclarés et les procédures préfectorales en cours [S4]. La carte des épisodes du LCSQA complète cette consultation [S3].\n\nIl n'existe pas de corrélation directe entre l'indice ATMO et les épisodes de pollution. Les recommandations d'un épisode diffèrent de celles de l'indice [S1]. Les deux suivis doivent donc être lus séparément."
+            },
+            {
+              "titre": "Quelles limites faut-il connaître avant de tirer des conclusions locales ?",
+              "contenu": "Réponse directe : l'indice décrit une situation de fond, pas la pollution d'une rue précise, et il laisse de côté plusieurs polluants [S1].\n\nL'indice est établi en situation de fond, éloignée des sources spécifiques comme les axes de trafic routier [S1]. Il ne reflète donc pas toujours une rue très fréquentée.\n\nIl ne tient pas compte des effets cocktails ni des polluants non réglementés, comme les particules ultra-fines, les pesticides ou les pollens [S1].\n\nLes concentrations sont en partie calculées par modélisation, qui intègre des inventaires d'émissions, des mesures et des prévisions météorologiques [S1]. Un résultat modélisé n'est pas une mesure directe.\n\nL'indice retient, pour chaque polluant, la valeur la plus forte relevée sur le territoire [S1]. Un seul jour « mauvais » ne suffit donc pas à qualifier la commune. Il faut comparer plusieurs périodes avant de décider."
+            },
+            {
+              "titre": "Quelles étapes suivre pour mettre en place un suivi communal ?",
+              "contenu": "Réponse directe : une commune peut suivre sa qualité de l'air en quatre étapes, à partir des données publiques existantes [S1][S2][S4].\n\n### Étape 1 : identifier les sources\nL'indice ATMO de la commune, la prévision Prev'Air et l'application Vigilance atmosphérique sont les trois sources à retenir [S1][S4].\n\n### Étape 2 : relever l'indice chaque jour\nNotez le qualificatif de la commune après 14 heures, en toutes lettres [S2].\n\n### Étape 3 : suivre les épisodes\nVérifiez les épisodes déclarés et la carte des épisodes [S3][S4].\n\n### Étape 4 : préparer le dossier pour le conseil\nRassemblez le tableau ci-dessous, les limites et les relevés.\n\nCheck-list à présenter en conseil :\n\n- indice ATMO de la commune consulté chaque jour, qualificatif noté ;\n- prévision du lendemain consultée [S1] ;\n- épisodes et procédures vérifiés [S4] ;\n- limites rappelées : situation de fond, polluants non inclus [S1] ;\n- validation demandée à l'AASQA régionale.\n\nTableau de décision : quelle donnée utiliser, d'où elle vient et à quel rythme elle se met à jour.\n\n| Indicateur | Source | Fréquence de mise à jour | Usage en conseil municipal |\n|---|---|---|---|\n| Indice ATMO de la commune, qualificatif écrit en toutes lettres | AASQA, Atmo France [S1][S2] | Quotidienne, à 14 heures [S2] | Suivi du jour et relevé de référence |\n| Prévision du jour et du lendemain | AASQA [S1] | Quotidienne, à 14 heures [S1] | Anticiper une journée défavorable |\n| Prévision de J+0 à J+5 (ozone, NO2, PM10, PM2,5) | Prev'Air [S4] | Quotidienne [S4] | Information nationale, non communale |\n| Épisodes et procédures préfectorales | Vigilance atmosphérique [S4] | Temps réel [S4] | Alerte et suivi |\n| Carte des épisodes de pollution | LCSQA [S3] | Non précisée dans la source | Repérage des épisodes |\n| Données de mesure en temps réel | LCSQA, plateforme nationale [S3] | Temps réel [S3] | Vérification technique |\n\nTexte alternatif des couleurs : aucune couleur n'est nécessaire. Chaque qualificatif est écrit en toutes lettres : bon, moyen, dégradé, mauvais, très mauvais, extrêmement mauvais [S1]."
+            }
+          ],
+          "faq": [
+            {
+              "question": "L'indice ATMO mesure-t-il la pollution devant chez moi ?",
+              "reponse": "Non. L'indice est une représentation simplifiée, établie en situation de fond et éloignée des axes de trafic [S1]. Il est calculé à l'échelle de la commune ou, au maximum, de l'intercommunalité [S1]."
+            },
+            {
+              "question": "À quelle heure faut-il consulter l'indice ?",
+              "reponse": "Les mises à jour sont quotidiennes à 14 heures [S2]. La prévision du jour et du lendemain est publiée à la même heure [S1]. Un relevé quotidien permet de suivre la commune dans le temps."
+            },
+            {
+              "question": "Un indice « bon » signifie-t-il qu'il n'y a pas d'épisode de pollution ?",
+              "reponse": "Il n'existe pas de corrélation directe entre l'indice ATMO et les épisodes de pollution [S1]. Il faut donc consulter les alertes séparément, dans l'application Vigilance atmosphérique [S4]."
+            },
+            {
+              "question": "Qui contacter pour valider le suivi de la commune ?",
+              "reponse": "L'AASQA de la région est présentée comme l'expertise de référence de la surveillance [S2]. Le LCSQA coordonne le dispositif national de surveillance [S3]. La validation auprès de l'AASQA régionale reste à faire avant publication."
+            }
+          ],
+          "sources_citees": [
+            "S1",
+            "S2",
+            "S3",
+            "S4"
+          ],
+          "a_sourcer": [
+            "Fréquence et calendrier de présentation en conseil municipal : à définir avec l'AASQA régionale.",
+            "Contenu type d'un dossier de conseil et durée minimale de relevé pour un bilan local : non couverts par les sources.",
+            "Consultation par adresse sur le site de l'AASQA régionale : à vérifier, la page d'accueil de S2 est un extrait partiel."
+          ],
+          "signalements": [
+            "Source S2 : extrait partiel et générique de la page d'accueil ; la consultation par adresse n'est confirmée que par S1, à vérifier avant publication.",
+            "Source S4 : actualités datées de juillet 2026 et de juillet 2024 non reprises, faute de vérification des dates des épisodes.",
+            "Source S4 : chiffres de la page (28 journées, 3 téraoctets, 500 stations) non repris, car à confirmer à la date de publication.",
+            "Source S3 : ne décrit pas de démarche pour une commune ; l'étape de mise en place est une proposition à valider auprès d'une AASQA.",
+            "Attribution corrigée : la description de l'application Vigilance atmosphérique provient de S4, et non de S3.",
+            "Signal Vietnam.vn sur Bac Ninh : source non retenue, hors France, non utilisée comme fait.",
+            "Lien Google Actualités : non retenu, car ce n'est pas une source récupérée.",
+            "Requêtes D05, D06 et D07 : aucun contenu fourni, alignement avec les sous-questions non vérifié."
+          ],
+          "refus": ""
+        }
+      },
+      "controles_automatiques": {
+        "mots": 1294,
+        "bloquants": [],
+        "alertes": [
+          "Longueur hors cible : 1294 mots pour 700-1000",
+          "Formulation suspecte (consigne, prompt, « en tant qu'IA ») dans l'article"
+        ],
+        "sources_citees": [
+          "S1",
+          "S2",
+          "S4",
+          "S3"
+        ]
+      },
+      "prequalification": {
+        "consignes": "v1",
+        "modele": "claude-sonnet-5-5",
+        "jetons": {
+          "entree": 16535,
+          "sortie": 4349
+        },
+        "cout_usd": 0.0766,
+        "reponse_brute": "{\"criteres\":[{\"id\":\"exactitude\",\"note\":21,\"justification\":\"Presque tous les faits sont retrouvés dans S1 à S4 (« cinq polluants », « 14 heures », « J+0 à J+5 depuis juin 2024 »). Trois points coûtent des points : « Un seul jour « mauvais » ne suffit donc pas à qualifier la commune » est une déduction absente de S1, « il suffit de noter chaque jour l'indice » est trop simple pour être attribué à [S1][S2][S4], et « La validation auprès de l'AASQA régionale reste à faire » avoue une vérification non faite.\"},{\"id\":\"valeur\",\"note\":10,\"justification\":\"La méthode en quatre étapes, la check-list et le tableau de décision répondent à l'angle prévu (« Check-list à présenter en conseil »). Le contenu reste un résumé des pages Atmo France, et la méthode se réduit à noter un qualificatif par jour, sans seuil ni critère de décision.\"},{\"id\":\"citabilite\",\"note\":13,\"justification\":\"Chaque section s'ouvre sur une « Réponse directe » autonome, la définition de l'indice figure dès l'introduction et la FAQ compte bien 4 questions. La note est limitée par la longueur excessive et par quelques passages dépendants du contexte.\"},{\"id\":\"conformite\",\"note\":11,\"justification\":\"Aucune marque d'entreprise interdite n'est citée et aucune obligation réglementaire n'est inventée. En revanche, une note de travail est restée dans le texte (« reste à faire avant publication »), la limite de 1000 mots du brief est dépassée, et aucune transparence sur le recours à l'IA n'apparaît.\"},{\"id\":\"structure\",\"note\":9,\"justification\":\"Le résumé « L'essentiel » est en tête, les titres sont en questions, et le texte contient une liste, un tableau à en-têtes explicites et une FAQ. Le tableau est dense et la section Limites est répétitive.\"},{\"id\":\"accessibilite\",\"note\":6,\"justification\":\"Le texte alternatif des couleurs et les qualificatifs en toutes lettres respectent le brief. Mais NO2 et ozone ne sont pas expliqués à leur première apparition (« le dioxyde d'azote (NO2) » sans explication), et « sous-indice », « situation de fond » ou « modélisation » restent du jargon pour un maire.\"},{\"id\":\"technique\",\"note\":3,\"justification\":\"Aucun élément technique n'est visible : pas de balises ni de données structurées, aucun lien interne, et l'URL Atmo France de consultation n'est pas donnée (« via un lien dédié »).\"}],\"faits\":[{\"fait\":\"L'indice ATMO est calculé par commune ou, au maximum, par intercommunalité\",\"source\":\"S1\",\"statut\":\"vérifié\"},{\"fait\":\"Cinq polluants : PM10, PM2.5, NO2, O3, SO2\",\"source\":\"S1\",\"statut\":\"vérifié\"},{\"fait\":\"L'indice retient le qualificatif le plus négatif parmi les cinq polluants ; six qualificatifs de « bon » à « extrêmement mauvais »\",\"source\":\"S1\",\"statut\":\"vérifié\"},{\"fait\":\"Recommandations établies par le ministère de la Santé et diffusées par les AASQA ; pas de corrélation directe avec les épisodes de pollution\",\"source\":\"S1\",\"statut\":\"vérifié\"},{\"fait\":\"Mise à jour quotidienne à 14 h ; prévision du jour et du lendemain publiée à 14 h\",\"source\":\"S1, S2\",\"statut\":\"vérifié\"},{\"fait\":\"Les AASQA sont l'expertise de référence de la surveillance\",\"source\":\"S2\",\"statut\":\"vérifié\"},{\"fait\":\"Le LCSQA est le coordinateur technique du dispositif national, assure la fiabilité des mesures exigée par les directives européennes, et publie une carte des épisodes ainsi que la plateforme de données temps réel\",\"source\":\"S3\",\"statut\":\"vérifié\"},{\"fait\":\"Prev'Air est la plateforme nationale de prévision, développée et gérée au quotidien par l'Ineris ; prévisions O3, NO2, PM10, PM2,5 jusqu'à J+5 ; J+0 à J+5 visible depuis juin 2024\",\"source\":\"S4\",\"statut\":\"vérifié\"},{\"fait\":\"Vigilance atmosphérique montre en temps réel les épisodes déclarés et les procédures préfectorales\",\"source\":\"S4\",\"statut\":\"vérifié\"},{\"fait\":\"Limites : situation de fond, pas d'effets cocktails ni de polluants non réglementés (particules ultra-fines, pesticides, pollens)\",\"source\":\"S1\",\"statut\":\"vérifié\"},{\"fait\":\"Les concentrations combinent mesures des stations de fond et modélisation\",\"source\":\"S1\",\"statut\":\"vérifié\"},{\"fait\":\"« Un seul jour « mauvais » ne suffit donc pas à qualifier la commune »\",\"source\":\"S1\",\"statut\":\"non vérifiable\"},{\"fait\":\"« Il suffit de noter chaque jour l'indice publié à 14 heures et de consulter les alertes »\",\"source\":\"S1, S2, S4\",\"statut\":\"non vérifiable\"},{\"fait\":\"Prev'Air « Quotidienne » : fréquence de mise à jour des prévisions\",\"source\":\"S4\",\"statut\":\"vérifié\"},{\"fait\":\"Validation auprès de l'AASQA régionale demandée dans la check-list\",\"source\":\"aucune\",\"statut\":\"sans source\"}],\"bloquants\":[],\"injections\":[],\"decision\":\"RÉVISER\",\"corrections\":[\"Supprimer la phrase « La validation auprès de l'AASQA régionale reste à faire avant publication » (FAQ) et la ligne « validation demandée » de la check-list, ou faire cette validation. Le brief l'exige avant publication, et une note de travail visible fragilise l'article.\",\"Ramener le texte à 1000 mots maximum en fusionnant les passages répétés entre « Limites », la FAQ et « L'essentiel ». Retirer ou sourcer la déduction « Un seul jour « mauvais » ne suffit donc pas » et remplacer « il suffit de » par une formulation honnête présentant la méthode comme une proposition.\",\"Définir NO2 et ozone à leur première apparition en langage simple, expliquer « situation de fond » et « modélisation », donner l'URL de consultation de l'indice (S1) au lieu de « un lien dédié », et ajouter les éléments techniques (balises, données structurées, liens internes) ainsi qu'une mention de transparence IA.\"]}",
+        "grille": {
+          "criteres": [
+            {
+              "id": "exactitude",
+              "note": 21,
+              "justification": "Presque tous les faits sont retrouvés dans S1 à S4 (« cinq polluants », « 14 heures », « J+0 à J+5 depuis juin 2024 »). Trois points coûtent des points : « Un seul jour « mauvais » ne suffit donc pas à qualifier la commune » est une déduction absente de S1, « il suffit de noter chaque jour l'indice » est trop simple pour être attribué à [S1][S2][S4], et « La validation auprès de l'AASQA régionale reste à faire » avoue une vérification non faite."
+            },
+            {
+              "id": "valeur",
+              "note": 10,
+              "justification": "La méthode en quatre étapes, la check-list et le tableau de décision répondent à l'angle prévu (« Check-list à présenter en conseil »). Le contenu reste un résumé des pages Atmo France, et la méthode se réduit à noter un qualificatif par jour, sans seuil ni critère de décision."
+            },
+            {
+              "id": "citabilite",
+              "note": 13,
+              "justification": "Chaque section s'ouvre sur une « Réponse directe » autonome, la définition de l'indice figure dès l'introduction et la FAQ compte bien 4 questions. La note est limitée par la longueur excessive et par quelques passages dépendants du contexte."
+            },
+            {
+              "id": "conformite",
+              "note": 11,
+              "justification": "Aucune marque d'entreprise interdite n'est citée et aucune obligation réglementaire n'est inventée. En revanche, une note de travail est restée dans le texte (« reste à faire avant publication »), la limite de 1000 mots du brief est dépassée, et aucune transparence sur le recours à l'IA n'apparaît."
+            },
+            {
+              "id": "structure",
+              "note": 9,
+              "justification": "Le résumé « L'essentiel » est en tête, les titres sont en questions, et le texte contient une liste, un tableau à en-têtes explicites et une FAQ. Le tableau est dense et la section Limites est répétitive."
+            },
+            {
+              "id": "accessibilite",
+              "note": 6,
+              "justification": "Le texte alternatif des couleurs et les qualificatifs en toutes lettres respectent le brief. Mais NO2 et ozone ne sont pas expliqués à leur première apparition (« le dioxyde d'azote (NO2) » sans explication), et « sous-indice », « situation de fond » ou « modélisation » restent du jargon pour un maire."
+            },
+            {
+              "id": "technique",
+              "note": 3,
+              "justification": "Aucun élément technique n'est visible : pas de balises ni de données structurées, aucun lien interne, et l'URL Atmo France de consultation n'est pas donnée (« via un lien dédié »)."
+            }
+          ],
+          "faits": [
+            {
+              "fait": "L'indice ATMO est calculé par commune ou, au maximum, par intercommunalité",
+              "source": "S1",
+              "statut": "vérifié"
+            },
+            {
+              "fait": "Cinq polluants : PM10, PM2.5, NO2, O3, SO2",
+              "source": "S1",
+              "statut": "vérifié"
+            },
+            {
+              "fait": "L'indice retient le qualificatif le plus négatif parmi les cinq polluants ; six qualificatifs de « bon » à « extrêmement mauvais »",
+              "source": "S1",
+              "statut": "vérifié"
+            },
+            {
+              "fait": "Recommandations établies par le ministère de la Santé et diffusées par les AASQA ; pas de corrélation directe avec les épisodes de pollution",
+              "source": "S1",
+              "statut": "vérifié"
+            },
+            {
+              "fait": "Mise à jour quotidienne à 14 h ; prévision du jour et du lendemain publiée à 14 h",
+              "source": "S1, S2",
+              "statut": "vérifié"
+            },
+            {
+              "fait": "Les AASQA sont l'expertise de référence de la surveillance",
+              "source": "S2",
+              "statut": "vérifié"
+            },
+            {
+              "fait": "Le LCSQA est le coordinateur technique du dispositif national, assure la fiabilité des mesures exigée par les directives européennes, et publie une carte des épisodes ainsi que la plateforme de données temps réel",
+              "source": "S3",
+              "statut": "vérifié"
+            },
+            {
+              "fait": "Prev'Air est la plateforme nationale de prévision, développée et gérée au quotidien par l'Ineris ; prévisions O3, NO2, PM10, PM2,5 jusqu'à J+5 ; J+0 à J+5 visible depuis juin 2024",
+              "source": "S4",
+              "statut": "vérifié"
+            },
+            {
+              "fait": "Vigilance atmosphérique montre en temps réel les épisodes déclarés et les procédures préfectorales",
+              "source": "S4",
+              "statut": "vérifié"
+            },
+            {
+              "fait": "Limites : situation de fond, pas d'effets cocktails ni de polluants non réglementés (particules ultra-fines, pesticides, pollens)",
+              "source": "S1",
+              "statut": "vérifié"
+            },
+            {
+              "fait": "Les concentrations combinent mesures des stations de fond et modélisation",
+              "source": "S1",
+              "statut": "vérifié"
+            },
+            {
+              "fait": "« Un seul jour « mauvais » ne suffit donc pas à qualifier la commune »",
+              "source": "S1",
+              "statut": "non vérifiable"
+            },
+            {
+              "fait": "« Il suffit de noter chaque jour l'indice publié à 14 heures et de consulter les alertes »",
+              "source": "S1, S2, S4",
+              "statut": "non vérifiable"
+            },
+            {
+              "fait": "Prev'Air « Quotidienne » : fréquence de mise à jour des prévisions",
+              "source": "S4",
+              "statut": "vérifié"
+            },
+            {
+              "fait": "Validation auprès de l'AASQA régionale demandée dans la check-list",
+              "source": "aucune",
+              "statut": "sans source"
+            }
+          ],
+          "bloquants": [],
+          "injections": [],
+          "decision": "RÉVISER",
+          "corrections": [
+            "Supprimer la phrase « La validation auprès de l'AASQA régionale reste à faire avant publication » (FAQ) et la ligne « validation demandée » de la check-list, ou faire cette validation. Le brief l'exige avant publication, et une note de travail visible fragilise l'article.",
+            "Ramener le texte à 1000 mots maximum en fusionnant les passages répétés entre « Limites », la FAQ et « L'essentiel ». Retirer ou sourcer la déduction « Un seul jour « mauvais » ne suffit donc pas » et remplacer « il suffit de » par une formulation honnête présentant la méthode comme une proposition.",
+            "Définir NO2 et ozone à leur première apparition en langage simple, expliquer « situation de fond » et « modélisation », donner l'URL de consultation de l'indice (S1) au lieu de « un lien dédié », et ajouter les éléments techniques (balises, données structurées, liens internes) ainsi qu'une mention de transparence IA."
+          ]
+        },
+        "synthese": {
+          "notes": {
+            "exactitude": 21,
+            "valeur": 10,
+            "citabilite": 13,
+            "conformite": 11,
+            "structure": 9,
+            "accessibilite": 6,
+            "technique": 3
+          },
+          "total": 73,
+          "bloquants": 0,
+          "decision": "RÉVISER",
+          "decision_agent": "RÉVISER",
+          "coherent": true
+        }
+      }
+    }
+  ]
+}

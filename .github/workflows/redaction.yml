@@ -55,12 +55,24 @@ jobs:
           git commit -m "Article : $TITRE (agent : $SCORE/100, $DECISION)"
           git push --force -u origin "$BRANCHE"
           gh label create "decision:$DECISION" --color ededed --force
-          DRAFT=""; if [ "$DECISION" != "PUBLIER" ]; then DRAFT="--draft"; fi
-          URL=$(gh pr create --base main --head "$BRANCHE" $DRAFT \
-            --title "Article : $TITRE" --body-file "$SORTIE_PR" \
-            --label article --label "decision:$DECISION" --label "sujet:$(grep -m1 '^sujet_id:' content/articles/$SLUG.md | cut -d' ' -f2)")
+          SUJET="sujet:$(grep -m1 '^sujet_id:' content/articles/$SLUG.md | cut -d' ' -f2)"
+          URL=$(gh pr list --head "$BRANCHE" --state open --json url -q '.[0].url')
+          if [ -n "$URL" ]; then
+            # Nouvelle rédaction d'un brief déjà traité : on met à jour la PR existante
+            # (l'ancienne version reste consultable dans l'historique de la PR).
+            gh pr edit "$URL" --title "Article : $TITRE" --body-file "$SORTIE_PR"
+            for d in PUBLIER RÉVISER REJETER; do gh pr edit "$URL" --remove-label "decision:$d" 2>/dev/null || true; done
+            gh pr edit "$URL" --add-label "decision:$DECISION"
+            if [ "$DECISION" = "PUBLIER" ]; then gh pr ready "$URL"; else gh pr ready --undo "$URL" 2>/dev/null || true; fi
+            gh pr comment "$URL" --body "🔁 Nouvelle rédaction (consignes en production au $(date +%F)) : **$SCORE/100, $DECISION**."
+          else
+            DRAFT=""; if [ "$DECISION" != "PUBLIER" ]; then DRAFT="--draft"; fi
+            URL=$(gh pr create --base main --head "$BRANCHE" $DRAFT \
+              --title "Article : $TITRE" --body-file "$SORTIE_PR" \
+              --label article --label "decision:$DECISION" --label "$SUJET")
+          fi
           gh issue comment "$N" --body "📄 Article prêt pour relecture humaine : $URL (agent : **$SCORE/100, $DECISION**)."
-          gh issue edit "$N" --remove-label "brief:proposé"
+          gh issue edit "$N" --remove-label "brief:proposé" 2>/dev/null || true
           # Une PR ouverte par GITHUB_TOKEN ne déclenche aucun autre workflow (règle GitHub) :
           # on lance explicitement les contrôles sur la branche, leur résultat s'affiche dans la PR.
           gh workflow run controles --ref "$BRANCHE"
