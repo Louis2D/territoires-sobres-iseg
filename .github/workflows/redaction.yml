@@ -9,6 +9,7 @@ permissions:
   contents: write
   issues: write
   pull-requests: write
+  actions: write # pour lancer « controles » sur la PR (voir plus bas)
 concurrency: { group: "redaction-${{ github.event.issue.number }}", cancel-in-progress: false }
 jobs:
   rediger:
@@ -60,6 +61,9 @@ jobs:
             --label article --label "decision:$DECISION" --label "sujet:$(grep -m1 '^sujet_id:' content/articles/$SLUG.md | cut -d' ' -f2)")
           gh issue comment "$N" --body "📄 Article prêt pour relecture humaine : $URL (agent : **$SCORE/100, $DECISION**)."
           gh issue edit "$N" --remove-label "brief:proposé"
+          # Une PR ouverte par GITHUB_TOKEN ne déclenche aucun autre workflow (règle GitHub) :
+          # on lance explicitement les contrôles sur la branche, leur résultat s'affiche dans la PR.
+          gh workflow run controles --ref "$BRANCHE"
       - name: Signaler l'échec sur l'issue
         if: failure()
         run: gh issue comment "$N" --body "⛔ La chaîne s'est arrêtée (sources insuffisantes, refus du rédacteur ou erreur). Détails dans le [journal d'exécution](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}). Corriger le brief puis retirer et remettre le label \`brief:validé\`."
