@@ -19,10 +19,9 @@ essentiel:
 date_publication: 2026-12-11
 date_mise_a_jour: 2026-12-11
 auteurs:
-  - "[à compléter]"
-  - "[à compléter]"
-  - "[à compléter]"
-  - "[à compléter]"
+  - Louis Delporte
+  - Tristan Loison
+  - Maxence Brung
 relu_par: "[à compléter]"
 valide_par: "[à compléter]"
 sources:
