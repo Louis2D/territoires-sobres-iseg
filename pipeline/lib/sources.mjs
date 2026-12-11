@@ -16,6 +16,16 @@ export function domaineAutorise(url) {
 const ENTITES = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", rsquo: "’", lsquo: "‘", laquo: "«", raquo: "»", eacute: "é", egrave: "è", agrave: "à", ccedil: "ç", ecirc: "ê", ocirc: "ô", hellip: "…", ndash: "–", mdash: "—" };
 
 export function htmlVersTexte(html) {
+  // Si la page balise son contenu principal (<main>, sinon <article>), on ne garde que lui :
+  // menus, encarts et pieds de page coûtent des jetons et brouillent les agents.
+  for (const motif of [/<main\b[^>]*>([\s\S]*)<\/main>/i, /<article\b[^>]*>([\s\S]*)<\/article>/i]) {
+    const m = html.match(motif);
+    if (m && texteBrut(m[1]).length > 800) return texteBrut(m[1]);
+  }
+  return texteBrut(html);
+}
+
+function texteBrut(html) {
   return html
     .replace(/<(script|style|noscript|svg|nav|footer|header|form|iframe)[\s\S]*?<\/\1>/gi, " ")
     .replace(/<!--[\s\S]*?-->/g, " ")

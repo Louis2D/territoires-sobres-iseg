@@ -35,14 +35,14 @@ export async function rediger({ brief, sources, corrections, version }) {
 // ---------------------------------------------------------------- pré-qualificateur
 export async function prequalifier({ article, brief, sources, version }) {
   const c = consignes("prequalificateur", version);
+  // Ce qui ne change pas d'un passage à l'autre (brief, sources, grille) vient d'abord et
+  // est mis en cache : le contrôle de la version révisée le relit pour un dixième du prix.
   const entree = [
-    `<article>\n${articleEnTexte(article)}\n</article>`,
-    `<brief>\n${YAML.stringify(brief)}</brief>`,
-    baliserSources(sources),
-    `<grille>\n${YAML.stringify(grille)}</grille>`,
-  ].join("\n\n");
+    { texte: [`<brief>\n${YAML.stringify(brief)}</brief>`, baliserSources(sources), `<grille>\n${YAML.stringify(grille)}</grille>`].join("\n\n"), cache: true },
+    { texte: `<article>\n${articleEnTexte(article)}\n</article>` },
+  ];
   const r = await appelerAgent("prequalificateur", c.texte, entree, Qualification);
-  return { ...r, version: c.version, entree, synthese: synthese(r.donnees) };
+  return { ...r, version: c.version, synthese: synthese(r.donnees) };
 }
 
 /** Recalcule score et décision par la règle : le code ne fait pas confiance

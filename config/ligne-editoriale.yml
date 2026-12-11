@@ -229,7 +229,7 @@ glossaire:
 modeles:
   briefeur: { fournisseur: anthropic, modele_env: CLAUDE_REDACTION_MODEL, defaut: "claude-haiku-5-5", effort: low }
   redacteur: { fournisseur: anthropic, modele_env: CLAUDE_REDACTION_MODEL, defaut: "claude-haiku-5-5", effort: medium }
-  prequalificateur: { fournisseur: anthropic, modele_env: CLAUDE_MODEL, defaut: "claude-sonnet-5-5", effort: medium }
+  prequalificateur: { fournisseur: anthropic, modele_env: CLAUDE_MODEL, defaut: "claude-sonnet-5-5", effort: low }  # low depuis le 11/12/2026 (coût ÷ ~2, voir fiche)
   banc_gemini: { fournisseur: google, modele_env: GEMINI_MODEL, defaut: "gemini-flash-latest" }
   banc_claude: { fournisseur: anthropic, modele_env: CLAUDE_BANC_MODEL, defaut: "claude-haiku-5-5", effort: low }
 

@@ -7,16 +7,22 @@ import { z } from "zod";
 import { modele } from "./config.mjs";
 
 // Tarifs publics en USD par million de jetons (vérifiés le 11/12/2026).
+// Cache : écriture à 1,25 fois le prix d'entrée, lecture au tarif « lecture_cache ».
 const TARIFS = {
-  "claude-opus-5-5": { entree: 4, sortie: 20 },
-  "claude-sonnet-5-5": { entree: 2, sortie: 10 },
-  "claude-haiku-5-5": { entree: 0.1, sortie: 0.5 }, // jusqu'à 100 000 jetons d'entrée
+  "claude-opus-5-5": { entree: 4, sortie: 20, lecture_cache: 0.2 },
+  "claude-sonnet-5-5": { entree: 2, sortie: 10, lecture_cache: 0.1 },
+  "claude-haiku-5-5": { entree: 0.1, sortie: 0.5, lecture_cache: 0.01 }, // jusqu'à 100 000 jetons d'entrée
 };
-const cout = (nom, entree, sortie) => {
+const cout = (nom, j) => {
   const t = TARIFS[nom];
   if (!t) return 0; // Gemini : offre gratuite de Google AI Studio (quotas), coût nul
-  return +((entree * t.entree + sortie * t.sortie) / 1e6).toFixed(4);
+  const usd = j.entree * t.entree + (j.ecriture_cache ?? 0) * t.entree * 1.25 + (j.lecture_cache ?? 0) * t.lecture_cache + j.sortie * t.sortie;
+  return +(usd / 1e6).toFixed(4);
 };
+
+/** L'entrée peut être un texte, ou des morceaux { texte, cache } : le morceau marqué « cache »
+ *  (ce qui ne change pas entre deux passages : brief, sources, grille) est mis en cache chez Anthropic. */
+export const entreeEnTexte = (entree) => (Array.isArray(entree) ? entree.map((m) => m.texte).join("\n\n") : entree);
 
 const attendre = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -33,14 +39,15 @@ export async function appelerAgent(agent, systeme, entree, schema, { modeleForce
   const debut = Date.now();
   const res = m.fournisseur === "anthropic"
     ? await appelerClaude(m.nom, systeme, entree, schema, m.effort)
-    : await appelerGemini(m.nom, systeme, entree, schema);
+    : await appelerGemini(m.nom, systeme, entreeEnTexte(entree), schema);
   return {
     ...res,
     agent,
     fournisseur: m.fournisseur,
     modele: res.modele || m.nom,
     duree_s: +((Date.now() - debut) / 1000).toFixed(1),
-    cout_usd: cout(res.modele || m.nom, res.jetons.entree, res.jetons.sortie),
+    entree: entreeEnTexte(entree),
+    cout_usd: cout(res.modele || m.nom, res.jetons),
   };
 }
 
@@ -57,7 +64,12 @@ async function appelerClaude(nom, systeme, entree, schema, effort = "medium") {
     max_tokens: 16000,
     ...repli,
     system: systeme,
-    messages: [{ role: "user", content: entree }],
+    messages: [{
+      role: "user",
+      content: Array.isArray(entree)
+        ? entree.map((m) => ({ type: "text", text: m.texte, ...(m.cache ? { cache_control: { type: "ephemeral" } } : {}) }))
+        : entree,
+    }],
     output_config: { effort, format: betaZodOutputFormat(schema) },
   });
   if (r.stop_reason === "refusal") {
@@ -70,7 +82,12 @@ async function appelerClaude(nom, systeme, entree, schema, effort = "medium") {
     donnees: r.parsed_output,
     brut,
     modele: r.model,
-    jetons: { entree: r.usage.input_tokens, sortie: r.usage.output_tokens },
+    jetons: {
+      entree: r.usage.input_tokens,
+      ecriture_cache: r.usage.cache_creation_input_tokens ?? 0,
+      lecture_cache: r.usage.cache_read_input_tokens ?? 0,
+      sortie: r.usage.output_tokens,
+    },
   };
 }
 
