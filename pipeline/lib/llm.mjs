@@ -80,11 +80,35 @@ function schemaPourGemini(schema) {
   return js;
 }
 
-async function appelerGemini(nom, systeme, entree, schema) {
+// Les alias de modèles Gemini changent souvent : on vérifie que le modèle demandé existe
+// pour cette clé ; sinon on prend le Flash stable le plus récent (jamais Pro : sobriété et quotas).
+let geminiResolu = null;
+async function resoudreGemini(ai, demande) {
+  if (geminiResolu) return geminiResolu;
+  try {
+    const dispo = [];
+    for await (const m of await ai.models.list()) {
+      if ((m.supportedActions ?? ["generateContent"]).includes("generateContent")) dispo.push(m.name.replace(/^models\//, ""));
+    }
+    if (dispo.includes(demande)) return (geminiResolu = demande);
+    const version = (n) => parseFloat(n.match(/^gemini-(\d+(?:\.\d+)?)/)?.[1] ?? "0");
+    const flash = dispo.filter((n) => /^gemini-\d+(\.\d+)?-flash$/.test(n)).sort((a, b) => version(b) - version(a));
+    const repli = flash[0] ?? dispo.filter((n) => /flash/.test(n) && !/lite|image|tts|live|audio|embedding/.test(n)).sort((a, b) => version(b) - version(a))[0];
+    if (!repli) throw new Error(`aucun modèle Flash parmi : ${dispo.join(", ")}`);
+    console.warn(`  Modèle « ${demande} » indisponible pour cette clé : utilisation de « ${repli} ».`);
+    return (geminiResolu = repli);
+  } catch (e) {
+    console.warn(`  Liste des modèles Gemini impossible (${e.message}) : essai direct de « ${demande} ».`);
+    return (geminiResolu = demande);
+  }
+}
+
+async function appelerGemini(nomDemande, systeme, entree, schema) {
   if (!process.env.GEMINI_API_KEY) {
     throw new Error("GEMINI_API_KEY manquante (clé gratuite Google AI Studio, secret GitHub ou .env).");
   }
   const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+  const nom = await resoudreGemini(ai, nomDemande);
   let derniere;
   for (let essai = 1; essai <= 4; essai++) {
     try {
