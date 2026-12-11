@@ -2,7 +2,7 @@
 // détection d'instructions cachées, balisage pour les agents.
 import { config, aujourdhui } from "./config.mjs";
 
-const MAX_CARACTERES = 30000; // par source ; toute coupe est signalée à l'agent et au journal
+const MAX_CARACTERES = 15000; // par source (≈ 4 000 jetons) : borne le coût du contrôle ; toute coupe est signalée à l'agent et au journal
 
 export function domaineAutorise(url) {
   try {

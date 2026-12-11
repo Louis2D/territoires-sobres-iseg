@@ -195,11 +195,11 @@ ecrire("/a-propos/", page({
 <h2>Les IA utilisées, et pour quoi</h2>
 <div class="tableau"><table><caption>Agents de la chaîne de production</caption>
 <thead><tr><th scope="col">Agent</th><th scope="col">Rôle</th><th scope="col">Modèle</th></tr></thead><tbody>
-<tr><td>Briefeur</td><td>Transforme une question et des sources en brief</td><td>${esc(m.briefeur.defaut)} (Google)</td></tr>
-<tr><td>Rédacteur</td><td>Rédige à partir du brief validé et des seules sources fournies</td><td>${esc(m.redacteur.defaut)} (Google)</td></tr>
+<tr><td>Briefeur</td><td>Transforme une question et des sources en brief</td><td>${esc(m.briefeur.defaut)} (${m.briefeur.fournisseur === "google" ? "Google" : "Anthropic"})</td></tr>
+<tr><td>Rédacteur</td><td>Rédige à partir du brief validé et des seules sources fournies</td><td>${esc(m.redacteur.defaut)} (${m.redacteur.fournisseur === "google" ? "Google" : "Anthropic"})</td></tr>
 <tr><td>Pré-qualificateur</td><td>Note l'article sur 100, vérifie chaque fait, peut bloquer la publication</td><td>${esc(m.prequalificateur.defaut)} (Anthropic)</td></tr>
 </tbody></table></div>
-<p>Le rédacteur et le contrôleur sont deux modèles de deux fournisseurs différents : celui qui rédige n'est pas celui qui contrôle.</p>
+<p>Le rédacteur et le contrôleur sont deux modèles différents, et le contrôleur est le plus capable des deux : celui qui rédige n'est pas celui qui contrôle. Le banc de citabilité interroge deux IA de deux fournisseurs (${esc(m.banc_gemini.defaut)} et ${esc(m.banc_claude.defaut)}).</p>
 <h2>Notre méthode</h2>
 <ol>
 <li>Chaque article répond à une vraie question posée aux IA, issue de notre panel de requêtes du cas 1.</li>
@@ -221,10 +221,10 @@ ecrire("/a-propos/", page({
 const ETAPES = [
   ["Veille", "Flux RSS (Cerema, actualités) lus chaque lundi", "GitHub Actions"],
   ["Planification", "Rattachement à la carte des sujets (fan-out du cas 1)", "Script"],
-  ["Brief", "Proposé par l'agent briefeur, validé par le responsable éditorial", "Gemini + humain", true],
+  ["Brief", "Proposé par l'agent briefeur, validé par le responsable éditorial", "Claude Haiku + humain", true],
   ["Recherche", "Téléchargement des sources en liste blanche, détection d'injections", "Script"],
-  ["Rédaction", "Agent rédacteur, sources balisées comme données", "Gemini"],
-  ["Pré-qualification", "Agent indépendant + contrôles automatiques + note humaine", "Claude + humain", true],
+  ["Rédaction", "Agent rédacteur, sources balisées comme données", "Claude Haiku"],
+  ["Pré-qualification", "Agent indépendant + contrôles automatiques + note humaine", "Claude Sonnet + humain", true],
   ["Validation", "Relecture sur l'aperçu Vercel, fusion de la Pull Request", "Humain nommé", true],
   ["Publication", "Déploiement automatique, noindex vérifié", "Vercel"],
   ["Diffusion", "Déclinaisons (hors bac à sable)", "Équipe"],

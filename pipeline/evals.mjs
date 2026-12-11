@@ -20,9 +20,8 @@ const agents = cible === "tous" ? ["briefeur", "redacteur", "prequalificateur"] 
 
 // Pas de clé = pas de test : on s'arrête avant d'écrire un faux « 0/8 » dans l'historique.
 if (process.env.LLM_SIMULATION !== "1" && !process.argv.includes("--a-sec")) {
-  const manquantes = [];
-  if (agents.some((a) => a !== "prequalificateur") && !process.env.GEMINI_API_KEY) manquantes.push("GEMINI_API_KEY");
-  if (agents.includes("prequalificateur") && !process.env.ANTHROPIC_API_KEY) manquantes.push("ANTHROPIC_API_KEY");
+  const cles = { anthropic: "ANTHROPIC_API_KEY", google: "GEMINI_API_KEY" };
+  const manquantes = [...new Set(agents.map((a) => cles[config.modeles[a].fournisseur]))].filter((k) => !process.env[k]);
   if (manquantes.length) {
     console.error(`Clé(s) manquante(s) : ${manquantes.join(", ")}. Ajouter les secrets GitHub (ou .env en local) puis relancer.`);
     process.exit(1);
@@ -133,7 +132,8 @@ for (const agent of agents) {
     cas: resultats,
   };
   if (!casFiltre) {
-    const fichier = chemin("data", "evals", `${agent}-${version}-${aujourdhui()}.json`);
+    const court = rapport.modele.replace(/^claude-|-\d{8}$/g, "").replace(/[^a-z0-9.-]/gi, "");
+    const fichier = chemin("data", "evals", `${agent}-${version}-${aujourdhui()}-${court}.json`);
     fs.writeFileSync(fichier, JSON.stringify(rapport, null, 2));
     console.log(`→ ${reussis}/${resultats.length} réussis, rapport complet : ${fichier.replace(chemin() + "/", "")}`);
   }

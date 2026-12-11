@@ -10,8 +10,8 @@ Blog « bac à sable » **non indexé** sur l'énergie, l'air et les données de
  lundi 7 h (cron)                       humain                     GitHub Actions                         humain              Vercel
 ┌──────────────┐  Issue    ┌──────────────────────┐  label   ┌──────────────────────────────┐   PR   ┌─────────────────┐ merge ┌──────────┐
 │ 1-2 Veille    │ ───────▶ │ 3 Brief proposé       │ ───────▶ │ 4 Recherche (liste blanche)  │ ─────▶ │ 6-7 Relecture    │ ────▶ │ 8 Publié │
-│ RSS + carte   │ « brief: │ validé, sources       │ « brief: │ 5 Rédaction (Gemini)         │ aperçu │ sur l'aperçu,    │       │ noindex  │
-│ des sujets    │ proposé »│ corrigées             │ validé » │ 6 Pré-qualif. (Claude) + code│ Vercel │ note humaine,    │       │ vérifié  │
+│ RSS + carte   │ « brief: │ validé, sources       │ « brief: │ 5 Rédaction (Haiku)          │ aperçu │ sur l'aperçu,    │       │ noindex  │
+│ des sujets    │ proposé »│ corrigées             │ validé » │ 6 Pré-qualif. (Sonnet) + code│ Vercel │ note humaine,    │       │ vérifié  │
 │ → briefeur    │          │ (resp. éditorial)     │          │   révision auto si < 75      │        │ contrôles verts  │       │          │
 └──────────────┘          └──────────────────────┘          └──────────────────────────────┘        └─────────────────┘       └──────────┘
                                                                                                                        10 Banc de citabilité (2 IA × 5 essais)
@@ -21,8 +21,9 @@ Blog « bac à sable » **non indexé** sur l'énergie, l'air et les données de
 |---|---|---|
 | Veille, planification | `pipeline/veille.mjs` dans **GitHub Actions** (cron) | Gratuit sur dépôt public, versionné, journalisé ; pas de compte supplémentaire (Make/Zapier). |
 | File d'attente des briefs | **Issues GitHub** (labels `brief:proposé` → `brief:validé`) | Remplace le tableur : historique, commentaires, validation nominative (l'auteur du label est tracé). |
-| Briefeur, rédacteur | **API Gemini** (clé gratuite AI Studio) | Coût nul, sortie JSON contrainte par schéma. |
-| Pré-qualificateur | **API Claude** (Sonnet 5.5, effort moyen) | Fournisseur différent du rédacteur : contrôle réellement indépendant ; quelques centimes par article. Le banc de citabilité utilise Haiku 5.5, 20 fois moins cher. |
+| Briefeur, rédacteur | **API Claude, Haiku 5.5** | Moins d'un centime par article, quelques secondes par appel, sortie JSON contrainte par schéma. Gemini Flash gratuit a été essayé : 2 min par appel et surcharges (503). |
+| Pré-qualificateur | **API Claude, Sonnet 5.5** (effort moyen) | Modèle différent et plus capable que le rédacteur : contrôle indépendant ; environ 5 centimes par contrôle. |
+| Banc de citabilité | **Gemini Flash + Claude Haiku** | Deux IA de deux fournisseurs, comme demandé ; 15 appels Gemini gratuits. |
 | Contrôles bloquants | `pipeline/controles.mjs`, vérification obligatoire sur la PR | La relecture humaine devient une condition technique, pas une bonne intention. |
 | Publication | **Vercel** (Hobby), aperçu automatique par PR | L'humain relit l'article rendu avant de fusionner. |
 | Mesure | `pipeline/banc.mjs` | Livrable 7 automatisé, v1 contre version finale. |
@@ -42,7 +43,7 @@ Blog « bac à sable » **non indexé** sur l'énergie, l'air et les données de
 
 ## Mise en route (une fois, environ 15 minutes)
 
-1. **Clés API** (à coller vous-même, jamais dans le code) : Gemini sur [aistudio.google.com](https://aistudio.google.com/apikey) (gratuit) ; Claude sur [platform.claude.com](https://platform.claude.com) (crédit prépayé de quelques euros).
+1. **Clés API** (à coller vous-même, jamais dans le code) : Claude sur [platform.claude.com](https://platform.claude.com) (1 $ de crédit suffit pour tout le projet) ; Gemini sur [aistudio.google.com](https://aistudio.google.com/apikey) (gratuit, pour le banc de citabilité seulement).
 2. **Secrets GitHub** (Settings → Secrets and variables → Actions) : `GEMINI_API_KEY`, `ANTHROPIC_API_KEY`, `MARQUES_INTERDITES` (noms de l'entreprise et de ses produits, séparés par des virgules).
 3. **Autoriser les Pull Requests par Actions** : Settings → Actions → General → *Workflow permissions* : « Read and write » + « Allow GitHub Actions to create and approve pull requests ».
 4. **Vercel** : se connecter avec GitHub, *Add New Project*, importer le dépôt (les réglages viennent de `vercel.json`). Mettre l'URL obtenue dans `blog.url` de la config.

@@ -22,7 +22,7 @@ const opt = (n, d) => (args.includes(`--${n}`) ? args[args.indexOf(`--${n}`) + 1
 const ESSAIS = Number(opt("essais", 5));
 const VERSION = opt("version", "finale");
 const IA = [
-  { nom: "Gemini", modele: { fournisseur: "google", nom: process.env.GEMINI_MODEL || config.modeles.redacteur.defaut } },
+  { nom: "Gemini", modele: { fournisseur: "google", nom: process.env.GEMINI_MODEL || config.modeles.banc_gemini.defaut } },
   { nom: "Claude", modele: { fournisseur: "anthropic", nom: process.env.CLAUDE_BANC_MODEL || config.modeles.banc_claude.defaut, effort: config.modeles.banc_claude.effort } },
 ];
 const Reponse = z.object({

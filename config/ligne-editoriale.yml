@@ -183,17 +183,22 @@ glossaire:
     definition: "Les données ouvertes sont des données publiques mises à disposition de tous, gratuitement et dans un format réutilisable."
 
 # Modèles utilisés par chaque agent (déclarés aussi sur la page À propos).
-# Choix par la sobriété (support, partie 12 : « le bon modèle pour la tâche ») :
-# - Gemini Flash (offre gratuite) pour briefer et rédiger : coût nul ;
-# - Claude Sonnet 5.5, effort moyen, pour contrôler : il faut du jugement pour
-#   vérifier chaque fait, mais pas le modèle le plus cher (2 $/10 $ par million de jetons) ;
-# - Claude Haiku 5.5, effort faible, pour le banc de citabilité : il joue « une IA qui
-#   répond à une question », 40 fois moins cher qu'Opus (0,10 $/0,50 $).
-# Une variable GitHub (GEMINI_MODEL, CLAUDE_MODEL) peut forcer un autre modèle sans toucher au code.
+# Choix par la sobriété (support, partie 12 : « le bon modèle pour la tâche ») et par les tests :
+# - Claude Haiku 5.5 pour briefer et rédiger : rapide, 0,10 $ / 0,50 $ par million de jetons,
+#   soit moins d'un centime par article. (Gemini Flash gratuit a été essayé le 11/12/2026 :
+#   environ 2 minutes par appel et des erreurs 503 de surcharge, trop lent pour la chaîne.)
+# - Claude Sonnet 5.5, effort moyen, pour contrôler : un modèle DIFFÉRENT et plus capable que
+#   le rédacteur, car vérifier chaque fait demande du jugement (2 $ / 10 $, environ 5 centimes
+#   par contrôle) ; 8/8 sur le jeu de test v1.
+# - Banc de citabilité : deux IA de deux fournisseurs (Gemini Flash et Claude Haiku), comme
+#   le demande le support ; 15 appels Gemini seulement, la lenteur n'y gêne pas.
+# Une variable GitHub (CLAUDE_REDACTION_MODEL, CLAUDE_MODEL, GEMINI_MODEL…) peut forcer un
+# autre modèle sans toucher au code.
 modeles:
-  briefeur: { fournisseur: google, modele_env: GEMINI_MODEL, defaut: "gemini-flash-latest" }
-  redacteur: { fournisseur: google, modele_env: GEMINI_MODEL, defaut: "gemini-flash-latest" }
+  briefeur: { fournisseur: anthropic, modele_env: CLAUDE_REDACTION_MODEL, defaut: "claude-haiku-5-5", effort: low }
+  redacteur: { fournisseur: anthropic, modele_env: CLAUDE_REDACTION_MODEL, defaut: "claude-haiku-5-5", effort: medium }
   prequalificateur: { fournisseur: anthropic, modele_env: CLAUDE_MODEL, defaut: "claude-sonnet-5-5", effort: medium }
+  banc_gemini: { fournisseur: google, modele_env: GEMINI_MODEL, defaut: "gemini-flash-latest" }
   banc_claude: { fournisseur: anthropic, modele_env: CLAUDE_BANC_MODEL, defaut: "claude-haiku-5-5", effort: low }
 
 # Versions de consignes en production (les tests rejouent chaque version).

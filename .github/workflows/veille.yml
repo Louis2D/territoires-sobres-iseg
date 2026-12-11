@@ -36,8 +36,8 @@ jobs:
           for s in pilier led aides air interventions; do gh label create "sujet:$s" --color c5def5 --force; done
       - name: Veille et briefs
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CLAUDE_REDACTION_MODEL: ${{ vars.CLAUDE_REDACTION_MODEL }}
           MARQUES_INTERDITES: ${{ secrets.MARQUES_INTERDITES }}
           GITHUB_TOKEN: ${{ github.token }}
           SUJET: ${{ inputs.sujet }}

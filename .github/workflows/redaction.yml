@@ -31,6 +31,7 @@ jobs:
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL }}
+          CLAUDE_REDACTION_MODEL: ${{ vars.CLAUDE_REDACTION_MODEL }}
           MARQUES_INTERDITES: ${{ secrets.MARQUES_INTERDITES }}
           GITHUB_TOKEN: ${{ github.token }}
           SORTIE_PR: ${{ runner.temp }}/pr.md
