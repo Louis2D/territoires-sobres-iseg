@@ -25,8 +25,8 @@ auteurs:
   - Louis Delporte
   - Tristan Loison
   - Maxence Brung
-relu_par: "[à compléter]"
-valide_par: "[à compléter]"
+relu_par: "Louis Delporte"
+valide_par: "Tristan Loison"
 sources:
   - id: S1
     url: https://www.ecologie.gouv.fr/politiques-publiques/pollution-lumineuse
