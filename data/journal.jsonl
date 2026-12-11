@@ -1,1 +1,2 @@
 {"date":"2026-12-11T13:03:46.763Z","execution":"gh-48788019705","etape":"evals","agent":"prequalificateur","version_consignes":"v1","modele":"claude-sonnet-5-5","reussis":8,"total":8,"cout_usd":0.2145}
+{"date":"2026-12-11T13:23:00.526Z","execution":"gh-48788431641","etape":"evals","agent":"briefeur","version_consignes":"v1","modele":"gemini-3.8-flash","reussis":7,"total":8,"cout_usd":0}
