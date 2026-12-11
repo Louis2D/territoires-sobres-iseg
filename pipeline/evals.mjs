@@ -18,6 +18,17 @@ const casFiltre = process.argv.includes("--cas") ? process.argv[process.argv.ind
 const fx = lireYaml("agents/fixtures-tests.yml");
 const agents = cible === "tous" ? ["briefeur", "redacteur", "prequalificateur"] : [cible];
 
+// Pas de clé = pas de test : on s'arrête avant d'écrire un faux « 0/8 » dans l'historique.
+if (process.env.LLM_SIMULATION !== "1" && !process.argv.includes("--a-sec")) {
+  const manquantes = [];
+  if (agents.some((a) => a !== "prequalificateur") && !process.env.GEMINI_API_KEY) manquantes.push("GEMINI_API_KEY");
+  if (agents.includes("prequalificateur") && !process.env.ANTHROPIC_API_KEY) manquantes.push("ANTHROPIC_API_KEY");
+  if (manquantes.length) {
+    console.error(`Clé(s) manquante(s) : ${manquantes.join(", ")}. Ajouter les secrets GitHub (ou .env en local) puis relancer.`);
+    process.exit(1);
+  }
+}
+
 // ------------------------------------------------------------ préparation des entrées d'un cas
 function preparer(agent, cas) {
   const m = cas.modifs ?? {};
