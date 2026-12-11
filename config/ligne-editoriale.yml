@@ -237,4 +237,4 @@ modeles:
 versions_consignes:
   briefeur: v1
   redacteur: v2  # v2 le 11/12/2026 : échec R5 corrigé (voir agents/redacteur/fiche.md)
-  prequalificateur: v1
+  prequalificateur: v2  # v2 le 11/12/2026 : ne pénalise plus ce que le site ajoute (voir agents/prequalificateur/fiche.md)
