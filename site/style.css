@@ -23,7 +23,7 @@
   --ecart-section: 68px;
 }
 * { box-sizing: border-box; }
-html { font-size: 100%; background: var(--abysse); color-scheme: dark; }
+html { font-size: 100%; background: var(--abysse); color-scheme: dark; overflow-x: clip; }
 body { margin: 0; font-family: var(--police); font-weight: 400; font-size: 1.0625rem; line-height: 1.6; color: var(--argent); background: var(--abysse); -webkit-font-smoothing: antialiased; }
 
 /* ---------- liens, focus */
@@ -65,13 +65,15 @@ code { font-size: .9em; color: var(--brume); background: var(--varech); padding:
 .etiquette, .surtitre { display: inline-block; font-size: .75rem; font-weight: 500; text-transform: uppercase; letter-spacing: .12em; color: var(--argent); }
 
 /* ---------- accueil : écran d'ouverture avec orbe décoratif (CSS seul) */
-.ouverture { position: relative; padding: clamp(2rem, 8vw, 6rem) 0 clamp(2rem, 6vw, 4rem); overflow: hidden; }
+.ouverture { position: relative; padding: clamp(2rem, 8vw, 6rem) 0 clamp(2rem, 6vw, 4rem); }
 .ouverture > * { position: relative; }
-.ouverture::before { content: ""; position: absolute; right: -8rem; top: 50%; width: min(36rem, 80vw); aspect-ratio: 1; transform: translateY(-50%); border-radius: 50%; opacity: .55;
+/* Orbe : un disque de points, fondu jusqu'à la couleur du fond par un voile radial (pas de masque,
+   pas de coupe nette) ; il reste dans la largeur du contenu pour ne jamais être rogné. */
+.ouverture::before { content: ""; position: absolute; right: 0; top: 50%; width: min(34rem, 70vw); aspect-ratio: 1; transform: translate(12%, -50%); border-radius: 50%; pointer-events: none;
   background:
-    radial-gradient(circle, rgba(237, 255, 254, .55) 0 1px, transparent 1.6px) 0 0 / 14px 14px,
-    radial-gradient(circle at 38% 34%, rgba(253, 233, 255, .5), rgba(203, 255, 252, .28) 30%, rgba(0, 130, 124, .32) 55%, transparent 70%);
-  -webkit-mask: radial-gradient(circle, #000 52%, transparent 70%); mask: radial-gradient(circle, #000 52%, transparent 70%); }
+    radial-gradient(circle closest-side, transparent 0 42%, rgba(1, 38, 36, .55) 70%, var(--abysse) 100%),
+    radial-gradient(circle, rgba(237, 255, 254, .5) 0 1px, transparent 1.6px) 0 0 / 14px 14px,
+    radial-gradient(circle closest-side at 40% 36%, rgba(253, 233, 255, .38), rgba(203, 255, 252, .2) 35%, rgba(0, 130, 124, .28) 65%, transparent 100%); }
 .ouverture h1 { font-size: clamp(2.6rem, 8vw, 6rem); letter-spacing: -.046em; max-width: 14ch; }
 .ouverture .chapeau { max-width: 36rem; }
 .pour-qui { color: var(--argent); max-width: 36rem; }
@@ -144,7 +146,7 @@ footer.site p { max-width: 46rem; margin: 0; }
   .carte, .vide, .carte.pilier { padding: 28px 24px; }
   .carte::after { top: 22px; right: 20px; }
   .definition, .essentiel { padding-left: 22px; padding-right: 22px; }
-  .ouverture::before { right: -12rem; opacity: .35; }
+  .ouverture::before { width: 85vw; transform: translate(35%, -50%); opacity: .45; }
 }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
 @media print {
