@@ -1,0 +1,143 @@
+// Appels aux modèles. Chaque appel renvoie la sortie validée par un schéma (zod),
+// la réponse brute (pour l'annexe IA), les jetons consommés et le coût estimé.
+import Anthropic from "@anthropic-ai/sdk";
+import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
+import { GoogleGenAI } from "@google/genai";
+import { z } from "zod";
+import { modele } from "./config.mjs";
+
+// Tarifs publics en USD par million de jetons (vérifiés le 11/12/2026).
+const TARIFS = {
+  "claude-opus-5-5": { entree: 4, sortie: 20 },
+  "claude-sonnet-5-5": { entree: 2, sortie: 10 },
+  "claude-haiku-5-5": { entree: 0.1, sortie: 0.5 },
+};
+const cout = (nom, entree, sortie) => {
+  const t = TARIFS[nom];
+  if (!t) return 0; // Gemini : offre gratuite de Google AI Studio (quotas), coût nul
+  return +((entree * t.entree + sortie * t.sortie) / 1e6).toFixed(4);
+};
+
+const attendre = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/**
+ * Appelle l'agent avec ses consignes (system) et ses entrées (données balisées).
+ * @param {string} agent  briefeur | redacteur | prequalificateur
+ * @param {string} systeme consignes versionnées
+ * @param {string} entree  données de la tâche, entre balises
+ * @param {z.ZodType} schema format de sortie imposé
+ */
+export async function appelerAgent(agent, systeme, entree, schema, { modeleForce } = {}) {
+  if (process.env.LLM_SIMULATION === "1") return simuler(agent, schema);
+  const m = modeleForce || modele(agent);
+  const debut = Date.now();
+  const res = m.fournisseur === "anthropic"
+    ? await appelerClaude(m.nom, systeme, entree, schema)
+    : await appelerGemini(m.nom, systeme, entree, schema);
+  return {
+    ...res,
+    agent,
+    fournisseur: m.fournisseur,
+    modele: res.modele || m.nom,
+    duree_s: +((Date.now() - debut) / 1000).toFixed(1),
+    cout_usd: cout(res.modele || m.nom, res.jetons.entree, res.jetons.sortie),
+  };
+}
+
+async function appelerClaude(nom, systeme, entree, schema) {
+  if (!process.env.ANTHROPIC_API_KEY && !process.env.ANTHROPIC_AUTH_TOKEN) {
+    throw new Error("ANTHROPIC_API_KEY manquante (secret GitHub ou fichier .env local).");
+  }
+  const client = new Anthropic();
+  const r = await client.beta.messages.parse({
+    model: nom,
+    max_tokens: 16000,
+    // Repli côté serveur si un classifieur de sécurité refuse la requête.
+    betas: ["server-side-fallback-2026-07-01"],
+    fallbacks: "default",
+    system: systeme,
+    messages: [{ role: "user", content: entree }],
+    output_config: { effort: "high", format: betaZodOutputFormat(schema) },
+  });
+  if (r.stop_reason === "refusal") {
+    throw new Error(`Refus du modèle (${r.stop_details?.category ?? "sans catégorie"}).`);
+  }
+  if (r.stop_reason === "max_tokens") throw new Error("Réponse tronquée (max_tokens atteint).");
+  const brut = r.content.filter((b) => b.type === "text").map((b) => b.text).join("");
+  if (!r.parsed_output) throw new Error("Sortie non conforme au schéma.");
+  return {
+    donnees: r.parsed_output,
+    brut,
+    modele: r.model,
+    jetons: { entree: r.usage.input_tokens, sortie: r.usage.output_tokens },
+  };
+}
+
+function schemaPourGemini(schema) {
+  const js = z.toJSONSchema(schema);
+  delete js.$schema;
+  return js;
+}
+
+async function appelerGemini(nom, systeme, entree, schema) {
+  if (!process.env.GEMINI_API_KEY) {
+    throw new Error("GEMINI_API_KEY manquante (clé gratuite Google AI Studio, secret GitHub ou .env).");
+  }
+  const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+  let derniere;
+  for (let essai = 1; essai <= 4; essai++) {
+    try {
+      const r = await ai.models.generateContent({
+        model: nom,
+        contents: entree,
+        config: {
+          systemInstruction: systeme,
+          responseMimeType: "application/json",
+          responseJsonSchema: schemaPourGemini(schema),
+          temperature: 0.4,
+        },
+      });
+      const brut = r.text ?? "";
+      const donnees = schema.parse(JSON.parse(brut));
+      return {
+        donnees,
+        brut,
+        modele: r.modelVersion || nom,
+        jetons: {
+          entree: r.usageMetadata?.promptTokenCount ?? 0,
+          sortie: (r.usageMetadata?.candidatesTokenCount ?? 0) + (r.usageMetadata?.thoughtsTokenCount ?? 0),
+        },
+      };
+    } catch (e) {
+      derniere = e;
+      const statut = e?.status ?? e?.code;
+      const reessayable = [429, 500, 503].includes(statut) || e instanceof SyntaxError || e instanceof z.ZodError;
+      if (!reessayable || essai === 4) break;
+      console.warn(`  Gemini, essai ${essai} échoué (${statut ?? e.name}) : nouvel essai…`);
+      await attendre(essai * 8000);
+    }
+  }
+  throw derniere;
+}
+
+// Mode simulation (LLM_SIMULATION=1) : teste la plomberie de la chaîne sans appel payant,
+// avec les données FICTIVES de agents/fixtures-tests.yml. Jamais utilisé pour publier.
+async function simuler(agent, schema) {
+  const { lireYaml } = await import("./config.mjs");
+  const fx = lireYaml("agents/fixtures-tests.yml");
+  const donnees = {
+    briefeur: fx.brief_base,
+    redacteur: fx.article_base,
+    prequalificateur: {
+      criteres: ["exactitude", "valeur", "citabilite", "conformite", "structure", "accessibilite", "technique"].map((id, i) => ({ id, note: [21, 11, 13, 14, 9, 8, 8][i], justification: "Simulation." })),
+      faits: [{ fait: "30 % de la facture", source: "S1", statut: "vérifié" }],
+      bloquants: [],
+      injections: [],
+      decision: "PUBLIER",
+      corrections: ["Simulation 1", "Simulation 2", "Simulation 3"],
+    },
+    banc: { reponse: "Simulation [A].", documents_cites: ["A"] },
+  }[agent];
+  const valide = schema.parse(structuredClone(donnees));
+  return { donnees: valide, brut: JSON.stringify(valide), agent, fournisseur: "simulation", modele: "simulation", jetons: { entree: 0, sortie: 0 }, duree_s: 0, cout_usd: 0 };
+}

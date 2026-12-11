@@ -1,0 +1,195 @@
+# Ligne éditoriale du blog : la SEULE source de vérité du projet.
+# Le site, les trois agents, la veille et les contrôles lisent ce fichier.
+# Changer de thématique = changer ce fichier, rien d'autre.
+
+blog:
+  nom: "Territoires sobres"
+  sous_titre: "Carnet pédagogique sur l'énergie, l'air et les données des communes"
+  langue: fr
+  # Adresse de production Vercel (à mettre à jour après le premier déploiement)
+  url: "https://territoires-sobres-iseg.vercel.app"
+  bandeau: >-
+    Projet pédagogique ISEG : contenus d'exercice, non indexés,
+    rédigés avec l'aide de l'IA et relus par l'équipe.
+
+lecteur:
+  qui: "Maire, adjoint ou DGS d'une commune de 2 000 à 20 000 habitants"
+  niveau: "Non spécialiste de l'énergie ou de la qualité de l'air, pas de service énergie dédié"
+  contexte: "Budget contraint, besoin de décider vite et de justifier la décision en conseil municipal"
+
+promesse: >-
+  Des réponses claires, sourcées et datées pour qu'un élu passe de la question
+  à la décision, sans jargon et sans argument commercial.
+
+# Personnes réelles de l'équipe : les points de contrôle humains portent un nom.
+# À COMPLÉTER avant publication (les contrôles signalent les [à compléter]).
+equipe:
+  - nom: "[à compléter]"
+    role: "Responsable éditorial : valide les briefs et la publication"
+  - nom: "[à compléter]"
+    role: "Relecture et note humaine de pré-qualification"
+  - nom: "[à compléter]"
+    role: "Vérification des sources et des faits"
+  - nom: "[à compléter]"
+    role: "Intégration technique : site, données structurées, accessibilité"
+
+# Carte des sujets : 1 pilier + 4 satellites, issus du fan-out du cas 1.
+# "panel" renvoie aux identifiants des requêtes du relevé du cas 1.
+carte_des_sujets:
+  - id: pilier
+    mots_cles: ["éclairage public", "facture", "lampadaire", "extinction", "sobriété"]
+    type: pilier
+    question: "Comment une commune peut-elle réduire la facture de son éclairage public ?"
+    panel: [D02, D01, D17]
+    mots: [1200, 1800]
+  - id: led
+    mots_cles: ["LED", "lampadaire", "luminaire", "rénovation de l'éclairage", "pollution lumineuse"]
+    type: satellite
+    question: "Comment prioriser le passage en LED de l'éclairage public ?"
+    panel: [D04, D03]
+    mots: [700, 1000]
+  - id: aides
+    mots_cles: ["aide", "subvention", "financement", "fonds vert", "CEE", "certificats d'économies"]
+    type: satellite
+    question: "Quelles aides pour financer la modernisation de l'éclairage public ?"
+    panel: [D13]
+    mots: [700, 1000]
+  - id: air
+    mots_cles: ["qualité de l'air", "pollution de l'air", "ATMO", "particules", "ozone"]
+    type: satellite
+    question: "Comment une commune peut-elle suivre la qualité de l'air sur son territoire ?"
+    panel: [D06, D07, D05]
+    mots: [700, 1000]
+  - id: interventions
+    mots_cles: ["services techniques", "intervention", "GMAO", "patrimoine", "données ouvertes"]
+    type: satellite
+    question: "Comment suivre les interventions des services techniques municipaux ?"
+    panel: [D08, D11]
+    mots: [700, 1000]
+
+# Interdits éditoriaux (la liste des marques interdites est dans la variable
+# d'environnement MARQUES_INTERDITES, pour ne pas les écrire dans un dépôt public).
+interdits:
+  - "Toute marque d'entreprise, produit commercial ou fournisseur nommé"
+  - "Tout chiffre, date ou citation sans source de la liste du brief"
+  - "Toute promesse commerciale ou de résultat (« garanti », « jusqu'à X % d'économies »)"
+  - "Tout expert, client, témoignage ou commune exemple inventés"
+
+# Liste blanche : seules ces sources peuvent alimenter un article.
+domaines_autorises:
+  - ademe.fr
+  - cerema.fr
+  - ecologie.gouv.fr
+  - legifrance.gouv.fr
+  - service-public.fr
+  - vie-publique.fr
+  - collectivites-locales.gouv.fr
+  - data.gouv.fr
+  - statistiques.developpement-durable.gouv.fr
+  - insee.fr
+  - atmo-france.org
+  - ineris.fr
+  - prevair.org
+  - lcsqa.org
+  - programme-cee-actee.fr
+  - fnccr.asso.fr
+  - afe-eclairage.fr
+  - aides-territoires.beta.gouv.fr
+  - banquedesterritoires.fr
+  - agence-cohesion-territoires.gouv.fr
+  - eur-lex.europa.eu
+  - europa.eu
+
+# Sources de référence vérifiées (HTTP 200 le 11/12/2026), proposées au briefeur.
+sources_reference:
+  - url: "https://www.ecologie.gouv.fr/politiques-publiques/pollution-lumineuse"
+    editeur: "Ministère de la Transition écologique"
+    sujets: [pilier, led]
+  - url: "https://www.ecologie.gouv.fr/politiques-publiques/dispositif-certificats-deconomies-denergie"
+    editeur: "Ministère de la Transition écologique"
+    sujets: [aides, pilier]
+  - url: "https://www.ecologie.gouv.fr/fonds-vert"
+    editeur: "Ministère de la Transition écologique"
+    sujets: [aides]
+  - url: "https://www.programme-cee-actee.fr/"
+    editeur: "FNCCR, programme ACTEE"
+    sujets: [aides, pilier]
+  - url: "https://aides-territoires.beta.gouv.fr/"
+    editeur: "Aides-territoires (État)"
+    sujets: [aides]
+  - url: "https://www.afe-eclairage.fr/"
+    editeur: "Association française de l'éclairage"
+    sujets: [led, pilier]
+  - url: "https://www.atmo-france.org/"
+    editeur: "Atmo France, fédération des AASQA"
+    sujets: [air]
+  - url: "https://www.data.gouv.fr/fr/datasets/?q=eclairage+public"
+    editeur: "data.gouv.fr"
+    sujets: [interventions, pilier]
+  - url: "https://www.atmo-france.org/article/lindice-atmo"
+    editeur: "Atmo France, fédération des AASQA"
+    sujets: [air]
+  - url: "https://www.lcsqa.org/fr"
+    editeur: "Laboratoire central de surveillance de la qualité de l'air"
+    sujets: [air]
+  - url: "https://www.prevair.org/"
+    editeur: "Prev'Air, plateforme nationale de prévision"
+    sujets: [air]
+  - url: "https://www.cerema.fr/fr/mots-cles/eclairage-public"
+    editeur: "Cerema"
+    sujets: [led, pilier, interventions]
+  - url: "https://guides.data.gouv.fr/"
+    editeur: "data.gouv.fr, guides de la donnée publique"
+    sujets: [interventions]
+
+# Veille : flux lus par l'automatisation. Ce sont des SIGNAUX (actualité),
+# pas des sources : un article ne cite que la liste blanche ci-dessus.
+# Le robot s'annonce honnêtement (User-Agent) : un site qui le refuse est retiré, pas contourné.
+veille:
+  jours: 14
+  max_briefs_par_execution: 2
+  mots_cles: ["éclairage", "lampadaire", "LED", "pollution lumineuse", "qualité de l'air", "pollution", "services techniques", "sobriété", "énergie", "collectivité", "commune", "données ouvertes"]
+  flux:
+    - nom: "Cerema, actualités"
+      url: "https://www.cerema.fr/rss/news/feed"
+    - nom: "Google Actualités : financement éclairage public"
+      url: "https://news.google.com/rss/search?q=%C3%A9clairage+public+%28%22fonds+vert%22+OR+subvention+OR+CEE%29&hl=fr&gl=FR&ceid=FR:fr"
+    - nom: "Google Actualités : éclairage public commune"
+      url: "https://news.google.com/rss/search?q=%22%C3%A9clairage+public%22+commune&hl=fr&gl=FR&ceid=FR:fr"
+    - nom: "Google Actualités : qualité de l'air commune"
+      url: "https://news.google.com/rss/search?q=%22qualit%C3%A9+de+l%27air%22+commune&hl=fr&gl=FR&ceid=FR:fr"
+
+# Glossaire : 10 termes, une phrase chacun (livrable 1).
+glossaire:
+  - terme: "Point lumineux"
+    definition: "Un point lumineux est l'ensemble formé par un support, une lanterne et sa source de lumière, unité de base de l'inventaire d'éclairage public."
+  - terme: "Armoire de commande"
+    definition: "Une armoire de commande est le coffret électrique qui alimente et pilote l'allumage d'un groupe de points lumineux."
+  - terme: "Télégestion"
+    definition: "La télégestion est le pilotage à distance de l'éclairage public, qui permet de programmer les horaires, régler la puissance et détecter les pannes sans déplacement."
+  - terme: "Abaissement de puissance"
+    definition: "L'abaissement de puissance, ou gradation, réduit l'intensité lumineuse à certaines heures de la nuit pour diminuer la consommation sans éteindre."
+  - terme: "Extinction en cœur de nuit"
+    definition: "L'extinction en cœur de nuit est la coupure de l'éclairage public sur une plage horaire nocturne, décidée par le maire au titre de ses pouvoirs de police."
+  - terme: "Certificats d'économies d'énergie (CEE)"
+    definition: "Les certificats d'économies d'énergie sont un dispositif réglementaire qui oblige les fournisseurs d'énergie à financer des économies d'énergie, y compris des travaux portés par les collectivités."
+  - terme: "Sobriété énergétique"
+    definition: "La sobriété énergétique consiste à réduire les consommations d'énergie en changeant les usages et l'organisation, avant même d'investir dans des équipements plus efficaces."
+  - terme: "AASQA"
+    definition: "Une AASQA est une association agréée de surveillance de la qualité de l'air, chargée de mesurer, prévoir et informer sur la qualité de l'air dans sa région."
+  - terme: "Indice ATMO"
+    definition: "L'indice ATMO est l'indicateur journalier qui résume la qualité de l'air d'un territoire en classes allant de « bon » à « extrêmement mauvais »."
+  - terme: "Données ouvertes"
+    definition: "Les données ouvertes sont des données publiques mises à disposition de tous, gratuitement et dans un format réutilisable."
+
+# Modèles utilisés par chaque agent (déclarés aussi sur la page À propos).
+modeles:
+  briefeur: { fournisseur: google, modele_env: GEMINI_MODEL, defaut: "gemini-flash-latest" }
+  redacteur: { fournisseur: google, modele_env: GEMINI_MODEL, defaut: "gemini-flash-latest" }
+  prequalificateur: { fournisseur: anthropic, modele_env: CLAUDE_MODEL, defaut: "claude-opus-5-5" }
+
+# Versions de consignes en production (les tests rejouent chaque version).
+versions_consignes:
+  briefeur: v1
+  redacteur: v1
+  prequalificateur: v1

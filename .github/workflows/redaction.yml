@@ -1,0 +1,64 @@
+# ÉTAPES 4-6 : brief validé -> recherche -> rédaction -> pré-qualification -> Pull Request.
+# Déclenché UNIQUEMENT quand un humain pose le label « brief:validé ».
+# La publication (étape 7) reste humaine : relecture sur l'aperçu Vercel puis fusion.
+name: redaction
+on:
+  issues:
+    types: [labeled]
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+concurrency: { group: "redaction-${{ github.event.issue.number }}", cancel-in-progress: false }
+jobs:
+  rediger:
+    if: github.event.label.name == 'brief:validé'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      N: ${{ github.event.issue.number }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: gh issue comment "$N" --body "✍️ Brief validé par @${{ github.actor }}. Rédaction et pré-qualification en cours… ([suivi](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}))"
+      - name: Rédaction, pré-qualification, révision éventuelle
+        id: redac
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL }}
+          MARQUES_INTERDITES: ${{ secrets.MARQUES_INTERDITES }}
+          GITHUB_TOKEN: ${{ github.token }}
+          SORTIE_PR: ${{ runner.temp }}/pr.md
+        run: node pipeline/rediger.mjs --issue "$N"
+      - name: Le site se construit avec l'article
+        run: npm run build
+      - name: Ouvrir la Pull Request (aperçu Vercel automatique)
+        env:
+          SLUG: ${{ steps.redac.outputs.slug }}
+          DECISION: ${{ steps.redac.outputs.decision }}
+          SCORE: ${{ steps.redac.outputs.score }}
+          TITRE: ${{ steps.redac.outputs.titre }}
+          SORTIE_PR: ${{ runner.temp }}/pr.md
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          BRANCHE="article/$SLUG"
+          git checkout -b "$BRANCHE"
+          git add content data
+          git commit -m "Article : $TITRE (agent : $SCORE/100, $DECISION)"
+          git push --force -u origin "$BRANCHE"
+          gh label create "decision:$DECISION" --color ededed --force
+          DRAFT=""; if [ "$DECISION" != "PUBLIER" ]; then DRAFT="--draft"; fi
+          URL=$(gh pr create --base main --head "$BRANCHE" $DRAFT \
+            --title "Article : $TITRE" --body-file "$SORTIE_PR" \
+            --label article --label "decision:$DECISION" --label "sujet:$(grep -m1 '^sujet_id:' content/articles/$SLUG.md | cut -d' ' -f2)")
+          gh issue comment "$N" --body "📄 Article prêt pour relecture humaine : $URL (agent : **$SCORE/100, $DECISION**)."
+          gh issue edit "$N" --remove-label "brief:proposé"
+      - name: Signaler l'échec sur l'issue
+        if: failure()
+        run: gh issue comment "$N" --body "⛔ La chaîne s'est arrêtée (sources insuffisantes, refus du rédacteur ou erreur). Détails dans le [journal d'exécution](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}). Corriger le brief puis retirer et remettre le label \`brief:validé\`."

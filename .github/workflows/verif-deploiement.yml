@@ -1,0 +1,45 @@
+# ÉTAPE 8 : après chaque déploiement de production Vercel, vérifie le bac à sable
+# (en-tête noindex, robots.txt) et l'accessibilité (Lighthouse >= 90).
+name: verif-deploiement
+on:
+  deployment_status:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "URL à vérifier"
+        required: true
+permissions:
+  contents: read
+jobs:
+  verifier:
+    if: github.event_name == 'workflow_dispatch' || (github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      URL: ${{ inputs.url || github.event.deployment_status.environment_url || github.event.deployment_status.target_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: En-tête X-Robots-Tag noindex (curl -I)
+        run: |
+          echo "Vérification de $URL"
+          curl -sI "$URL" | tee entetes.txt
+          grep -i "^x-robots-tag: .*noindex" entetes.txt
+      - name: robots.txt bloque tout
+        run: |
+          curl -s "$URL/robots.txt" | tee robots.txt
+          grep -E "^Disallow: /[[:space:]]*$" robots.txt
+      - name: Balise meta robots et bandeau sur la page d'accueil
+        run: |
+          curl -s "$URL/" > accueil.html
+          grep -q '<meta name="robots" content="noindex, nofollow">' accueil.html
+          grep -q 'role="note"' accueil.html
+      - name: Lighthouse (accessibilité, performance, bonnes pratiques)
+        uses: treosh/lighthouse-ci-action@v12
+        with:
+          urls: |
+            ${{ env.URL }}/
+            ${{ env.URL }}/a-propos/
+            ${{ env.URL }}/coulisses/
+          uploadArtifacts: true
+          temporaryPublicStorage: true
+          configPath: ./.github/lighthouserc.json

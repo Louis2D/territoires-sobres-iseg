@@ -1,0 +1,28 @@
+{
+  "name": "territoires-sobres-iseg",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cas pratique 2 ISEG : usine à contenus responsable et blog bac à sable (non indexé).",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node site/build.mjs",
+    "dev": "node site/build.mjs && npx --yes serve dist -l 4321",
+    "controles": "node pipeline/controles.mjs",
+    "veille": "node pipeline/veille.mjs",
+    "rediger": "node pipeline/rediger.mjs",
+    "evals": "node pipeline/evals.mjs",
+    "banc": "node pipeline/banc.mjs",
+    "test": "node pipeline/controles.mjs && node site/build.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0",
+    "@google/genai": "^3.9.0",
+    "fast-xml-parser": "^5.12.1",
+    "marked": "^18.4.1",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  }
+}

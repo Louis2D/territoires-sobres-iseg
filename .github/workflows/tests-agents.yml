@@ -1,0 +1,43 @@
+# Rejoue les 8 cas de test de chaque agent (dont piège et injection) quand ses consignes
+# changent, ou à la demande. Les réponses complètes sont archivées dans data/evals/.
+name: tests-agents
+on:
+  workflow_dispatch:
+    inputs:
+      agent:
+        description: "briefeur, redacteur, prequalificateur ou tous"
+        default: "tous"
+      version:
+        description: "Version des consignes (vide = version en production)"
+        required: false
+  push:
+    branches: [main]
+    paths: ["agents/*/v*.md", "agents/*/tests.yml", "agents/fixtures-tests.yml"]
+permissions:
+  contents: write
+concurrency: { group: journal, cancel-in-progress: false }
+jobs:
+  evals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - name: Jeux de test
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL }}
+          MARQUES_INTERDITES: ${{ secrets.MARQUES_INTERDITES }}
+          AGENT: ${{ inputs.agent || 'tous' }}
+          VERSION: ${{ inputs.version }}
+        run: node pipeline/evals.mjs "$AGENT" $VERSION
+      - name: Archiver les résultats
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/evals data/journal.jsonl
+          git diff --cached --quiet || (git commit -m "Tests des agents du $(date +%F)" && git pull --rebase && git push)

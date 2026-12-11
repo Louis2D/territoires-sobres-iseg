@@ -1,0 +1,3 @@
+# Bac à sable pédagogique ISEG : aucun robot, ni moteur ni IA.
+User-agent: *
+Disallow: /

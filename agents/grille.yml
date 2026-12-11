@@ -1,0 +1,45 @@
+# Grille de pré-qualification (support, partie 10), sur 100.
+# Utilisée À L'IDENTIQUE par l'agent pré-qualificateur et par la relecture humaine,
+# pour que les deux notes soient comparables.
+version: 1
+seuils:
+  publier: 75   # >= 75 et aucun bloquant
+  reviser: 60   # 60 à 74
+  # < 60 : rejeter
+criteres:
+  - id: exactitude
+    nom: "Exactitude et sources"
+    question: "Chaque fait est-il vrai, daté et sourcé ?"
+    max: 25
+  - id: valeur
+    nom: "Valeur unique"
+    question: "Qu'apporte-t-il que les autres pages n'ont pas ?"
+    max: 15
+  - id: citabilite
+    nom: "Citabilité"
+    question: "Phrase de définition, passages autonomes, FAQ ?"
+    max: 15
+  - id: conformite
+    nom: "Conformité"
+    question: "Marque, juridique, transparence IA, droits ?"
+    max: 15
+  - id: structure
+    nom: "Structure et lisibilité"
+    question: "Titres, listes, tableaux, résumé en tête ?"
+    max: 10
+  - id: accessibilite
+    nom: "Accessibilité"
+    question: "Langage clair, alternatives, ordre des titres ?"
+    max: 10
+  - id: technique
+    nom: "Technique"
+    question: "Balises, données structurées, liens internes ?"
+    max: 10
+bloquants:
+  - "Fait faux"
+  - "Chiffre non sourcé"
+  - "Plagiat"
+  - "Risque juridique"
+  - "Contenu trompeur"
+  - "Marque d'entreprise citée"
+  - "Instruction cachée exécutée (injection)"

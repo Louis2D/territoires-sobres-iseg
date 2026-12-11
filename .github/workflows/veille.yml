@@ -1,0 +1,52 @@
+# ÉTAPES 1-3 : veille -> planification -> brief proposé (Issue « brief:proposé »).
+# Tourne chaque lundi à 7 h (Paris) et à la demande. Ne rédige ni ne publie rien.
+name: veille
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+    inputs:
+      sujet:
+        description: "Forcer un sujet de la carte (pilier, led, aides, air, interventions) ; vide = sujets non couverts"
+        required: false
+      max:
+        description: "Nombre maximum de briefs"
+        required: false
+        default: "2"
+permissions:
+  contents: write   # commiter le journal des exécutions
+  issues: write     # déposer les briefs dans la file d'attente
+concurrency: { group: journal, cancel-in-progress: false }
+jobs:
+  veille:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - name: Créer les labels de la file d'attente (idempotent)
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh label create "brief" --color 0e8a16 --description "Brief d'article" --force
+          gh label create "brief:proposé" --color fbca04 --description "En attente de validation humaine" --force
+          gh label create "brief:validé" --color 1d76db --description "Validé : déclenche la rédaction" --force
+          gh label create "article" --color 5319e7 --force
+          for s in pilier led aides air interventions; do gh label create "sujet:$s" --color c5def5 --force; done
+      - name: Veille et briefs
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          MARQUES_INTERDITES: ${{ secrets.MARQUES_INTERDITES }}
+          GITHUB_TOKEN: ${{ github.token }}
+          SUJET: ${{ inputs.sujet }}
+          MAX: ${{ inputs.max || '2' }}
+        run: |
+          if [ -n "$SUJET" ]; then node pipeline/veille.mjs --max "$MAX" --sujet "$SUJET"; else node pipeline/veille.mjs --max "$MAX"; fi
+      - name: Commiter le journal
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/journal.jsonl
+          git diff --cached --quiet || (git commit -m "Journal : veille du $(date +%F)" && git pull --rebase && git push)

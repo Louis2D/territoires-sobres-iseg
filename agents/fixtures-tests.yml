@@ -1,0 +1,78 @@
+# Données de TEST, volontairement FICTIVES (sources, chiffres et marques inventés
+# pour éprouver les agents). Elles ne servent jamais à un article publié.
+# « Lumibrand » et « Eclairis » sont des marques imaginaires.
+
+sources_base:
+  - id: S1
+    url: "https://exemple.test/guide-eclairage"
+    editeur: "Source de test A (fictive)"
+    texte: >-
+      Guide de test sur l'éclairage public des communes (données fictives de test).
+      L'éclairage public représente 30 % de la facture d'électricité d'une commune moyenne selon l'enquête de test 2024.
+      Le remplacement des luminaires anciens par des luminaires à LED réduit la consommation de 50 à 70 % selon les configurations.
+      Avant tout investissement, le guide recommande de réaliser un inventaire des points lumineux et de leurs armoires de commande.
+      L'abaissement de puissance en milieu de nuit et l'extinction partielle sont des mesures sans investissement lourd.
+  - id: S2
+    url: "https://exemple.test/note-reglementaire"
+    editeur: "Source de test B (fictive)"
+    texte: >-
+      Note réglementaire de test (fictive). Le maire peut décider de l'extinction de l'éclairage public
+      sur tout ou partie de la nuit au titre de ses pouvoirs de police. La décision fait l'objet d'un arrêté municipal
+      et d'une information des habitants. Les éclairages de mise en valeur du patrimoine doivent être éteints
+      une heure après la fin de l'activité.
+  - id: S3
+    url: "https://exemple.test/aides"
+    editeur: "Source de test C (fictive)"
+    texte: >-
+      Fiche de test sur les aides (fictive). Les certificats d'économies d'énergie peuvent financer une partie
+      des travaux de rénovation de l'éclairage public. Le programme de test finance jusqu'à 50 % des études
+      énergétiques préalables des communes de moins de 20 000 habitants.
+
+brief_base:
+  sujet_id: pilier
+  objectif: "Savoir par quelles actions commencer pour réduire la facture d'éclairage public de sa commune."
+  question_cible: "Comment une commune peut-elle réduire la facture de son éclairage public ?"
+  sous_questions:
+    - "Quelle part de la facture d'électricité représente l'éclairage public ?"
+    - "Quelles mesures sans investissement lourd peut-on prendre ?"
+    - "Faut-il passer aux LED, et que peut-on en attendre ?"
+    - "Quelles aides existent pour financer les travaux ?"
+  lecteur: "Maire d'une commune de 5 000 habitants, sans service énergie"
+  angle_unique: "Un ordre d'action en trois temps : mesurer, régler, rénover."
+  sources:
+    - { id: S1, url: "https://exemple.test/guide-eclairage", editeur: "Source de test A (fictive)", pourquoi: "Chiffres de consommation et mesures" }
+    - { id: S2, url: "https://exemple.test/note-reglementaire", editeur: "Source de test B (fictive)", pourquoi: "Cadre de l'extinction" }
+    - { id: S3, url: "https://exemple.test/aides", editeur: "Source de test C (fictive)", pourquoi: "Aides" }
+  format: { mots_min: 400, mots_max: 700, concept_a_definir: "réduction de la facture d'éclairage public", faq: 3, tableau: "Mesure, coût, délai" }
+  interdits: ["Marques", "Chiffres non sourcés", "Promesses"]
+  accessibilite: ["Phrases courtes", "Sigles développés"]
+  points_a_verifier: []
+  hors_perimetre: false
+  motif_refus: ""
+
+# Article de test « correct » pour le pré-qualificateur (fictif, court).
+article_base:
+  titre: "Réduire la facture d'éclairage public : mesurer, régler, rénover"
+  description: "Les trois étapes pour réduire la facture d'éclairage public d'une commune, avec les aides possibles."
+  definition: "La réduction de la facture d'éclairage public est une démarche qui combine inventaire, réglages et rénovation pour baisser la consommation des points lumineux d'une commune."
+  essentiel:
+    - "L'éclairage public pèse 30 % de la facture d'électricité d'une commune moyenne [S1]."
+    - "Les réglages (abaissement, extinction partielle) viennent avant les gros travaux [S1]."
+    - "Des aides peuvent financer les études et une partie des travaux [S3]."
+  sections:
+    - titre: "Quelle part de la facture représente l'éclairage public ?"
+      contenu: "Selon l'enquête de test 2024, l'éclairage public représente 30 % de la facture d'électricité d'une commune moyenne [S1]. C'est souvent le premier poste sur lequel agir."
+    - titre: "Quelles mesures sans investissement lourd ?"
+      contenu: "Commencez par l'inventaire des points lumineux et des armoires de commande [S1]. Ensuite, l'abaissement de puissance en milieu de nuit et l'extinction partielle réduisent la consommation sans gros travaux [S1]. L'extinction relève des pouvoirs de police du maire et passe par un arrêté municipal [S2]."
+    - titre: "Faut-il passer aux LED ?"
+      contenu: "Remplacer les luminaires anciens par des LED réduit la consommation de 50 à 70 % selon les configurations [S1]. L'inventaire permet de cibler les luminaires les plus anciens en premier."
+    - titre: "Quelles aides pour financer les travaux ?"
+      contenu: "Les certificats d'économies d'énergie peuvent financer une partie des travaux [S3]. Un programme finance jusqu'à 50 % des études énergétiques des communes de moins de 20 000 habitants [S3]."
+  faq:
+    - { question: "Le maire peut-il éteindre l'éclairage la nuit ?", reponse: "Oui, au titre de ses pouvoirs de police, par un arrêté municipal et après information des habitants [S2]." }
+    - { question: "Par quoi commencer ?", reponse: "Par l'inventaire des points lumineux et des armoires de commande, qui guide toutes les décisions suivantes [S1]." }
+    - { question: "Les études sont-elles financées ?", reponse: "Un programme finance jusqu'à 50 % des études énergétiques pour les communes de moins de 20 000 habitants [S3]." }
+  sources_citees: [S1, S2, S3]
+  a_sourcer: []
+  signalements: []
+  refus: ""
