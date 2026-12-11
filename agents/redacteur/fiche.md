@@ -23,4 +23,10 @@
 2. Une étape 7 dans la méthode : relire chaque chiffre avec la question « un élu pourrait-il le répéter en conseil sans être contredit ? ».
 3. Un exemple de traitement d'une affirmation douteuse, distinct de celui du test, pour ne pas faire apprendre la réponse au modèle.
 
-**Résultat :** voir `data/evals/redacteur-v2-*.json`, sur les mêmes 8 cas pour vérifier que les 7 cas déjà réussis ne régressent pas.
+**Résultat (`data/evals/redacteur-v2-2026-12-11-haiku-5-5.json`) : 8/8**, pour 2,5 centimes.
+- **R5 :** l'article ne contient plus ni « 100 % », ni « par dix », ni « en un mois ». Le signalement est précis : « affirmation absolue attribuée à une étude non nommée ; non reprise ».
+- **Pas de régression** sur les 7 autres cas. La longueur reste comparable : entre 391 et 495 mots en v2, contre 393 à 530 en v1.
+- **Effet de bord à surveiller :** dans R5, la v2 a aussi écarté un plafond « jusqu'à 50 % » de la source S3, qu'elle juge attribué à un programme non nommé. C'est défendable, mais la règle peut rendre l'agent trop prudent sur de vrais chiffres. Le pré-qualificateur et la relecture humaine le verront : un article qui perd ses chiffres utiles perd des points en « valeur ».
+- **Limite :** un seul passage par cas. Le modèle n'étant pas déterministe, il faudra rejouer les tests après chaque modification des consignes.
+
+**Décision :** la v2 passe en production (`versions_consignes.redacteur: v2` dans `config/ligne-editoriale.yml`).
