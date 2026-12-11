@@ -1,0 +1,2 @@
+# Journal en ajout seul : deux exécutions qui ajoutent chacune des lignes fusionnent sans conflit.
+data/journal.jsonl merge=union
