@@ -1,0 +1,20 @@
+# Relecture humaine de « Aides pour financer la modernisation de l'éclairage public en 2026 »
+# Même grille que l'agent. Remplir les notes, la décision et l'analyse des écarts.
+# La Pull Request ne peut pas être fusionnée tant que cette fiche n'est pas complète
+# avec la décision PUBLIER (contrôle automatique « controles »).
+article: quelles-aides-pour-financer-la-modernisation-de-l-eclairage
+relecteur: "[à compléter]"
+date: null
+notes:
+  exactitude: null   # /25 : Chaque fait est-il vrai, daté et sourcé ?
+  valeur: null   # /15 : Qu'apporte-t-il que les autres pages n'ont pas ?
+  citabilite: null   # /15 : Phrase de définition, passages autonomes, FAQ ?
+  conformite: null   # /15 : Marque, juridique, transparence IA, droits ?
+  structure: null   # /10 : Titres, listes, tableaux, résumé en tête ?
+  accessibilite: null   # /10 : Langage clair, alternatives, ordre des titres ?
+  technique: null   # /10 : Balises, données structurées, liens internes ?
+bloquants: []          # ex. ["Chiffre non sourcé : section 2, 40 %"]
+decision: null         # PUBLIER | RÉVISER | REJETER
+ecarts: ""             # Où l'agent et l'humain divergent, et qui avait raison ?
+corrections_apportees: []   # Ce que l'équipe a modifié à la main (avant / après)
+# Rappel agent : 68/100, RÉVISER
