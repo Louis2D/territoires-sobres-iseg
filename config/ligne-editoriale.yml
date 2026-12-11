@@ -22,16 +22,13 @@ promesse: >-
   à la décision, sans jargon et sans argument commercial.
 
 # Personnes réelles de l'équipe : les points de contrôle humains portent un nom.
-# À COMPLÉTER avant publication (les contrôles signalent les [à compléter]).
 equipe:
-  - nom: "[à compléter]"
-    role: "Responsable éditorial : valide les briefs et la publication"
-  - nom: "[à compléter]"
-    role: "Relecture et note humaine de pré-qualification"
-  - nom: "[à compléter]"
-    role: "Vérification des sources et des faits"
-  - nom: "[à compléter]"
-    role: "Intégration technique : site, données structurées, accessibilité"
+  - nom: "Louis Delporte"
+    role: "Équipe projet : briefs, relecture, vérification des sources, site"
+  - nom: "Tristan Loison"
+    role: "Équipe projet : briefs, relecture, vérification des sources, site"
+  - nom: "Maxence Brung"
+    role: "Équipe projet : briefs, relecture, vérification des sources, site"
 
 # Carte des sujets : 1 pilier + 4 satellites, issus du fan-out du cas 1.
 # "panel" renvoie aux identifiants des requêtes du relevé du cas 1.
