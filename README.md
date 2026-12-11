@@ -22,7 +22,7 @@ Blog « bac à sable » **non indexé** sur l'énergie, l'air et les données de
 | Veille, planification | `pipeline/veille.mjs` dans **GitHub Actions** (cron) | Gratuit sur dépôt public, versionné, journalisé ; pas de compte supplémentaire (Make/Zapier). |
 | File d'attente des briefs | **Issues GitHub** (labels `brief:proposé` → `brief:validé`) | Remplace le tableur : historique, commentaires, validation nominative (l'auteur du label est tracé). |
 | Briefeur, rédacteur | **API Claude, Haiku 5.5** | Moins d'un centime par article, quelques secondes par appel, sortie JSON contrainte par schéma. Gemini Flash gratuit a été essayé : 2 min par appel et surcharges (503). |
-| Pré-qualificateur | **API Claude, Sonnet 5.5** (effort moyen) | Modèle différent et plus capable que le rédacteur : contrôle indépendant ; environ 5 centimes par contrôle. |
+| Pré-qualificateur | **API Claude, Sonnet 5.5** (effort « low » depuis la v2) | Modèle différent et plus capable que le rédacteur : contrôle indépendant. Coût réel : 0,06 à 0,15 $ par article, révision comprise (voir `data/journal.jsonl`). |
 | Banc de citabilité | **Gemini Flash + Claude Haiku** | Deux IA de deux fournisseurs, comme demandé ; 15 appels Gemini gratuits. |
 | Contrôles bloquants | `pipeline/controles.mjs`, vérification obligatoire sur la PR | La relecture humaine devient une condition technique, pas une bonne intention. |
 | Publication | **Vercel** (Hobby), aperçu automatique par PR | L'humain relit l'article rendu avant de fusionner. |
