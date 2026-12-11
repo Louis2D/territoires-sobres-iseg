@@ -11,7 +11,7 @@
 import fs from "node:fs";
 import YAML from "yaml";
 import { z } from "zod";
-import { config, chemin, aujourdhui } from "./lib/config.mjs";
+import { config, chemin, aujourdhui, masquerMarques } from "./lib/config.mjs";
 import { appelerAgent } from "./lib/llm.mjs";
 import { recupererSource } from "./lib/sources.mjs";
 import { articleEnTexte } from "./lib/agents.mjs";
@@ -95,5 +95,5 @@ for (const a of articles) {
 }
 
 const fichier = chemin("data", "banc", `${aujourdhui()}-${VERSION}.json`);
-fs.writeFileSync(fichier, JSON.stringify({ date: new Date().toISOString(), version_article: VERSION, consigne: CONSIGNE, resultats }, null, 2));
+fs.writeFileSync(fichier, masquerMarques(JSON.stringify({ date: new Date().toISOString(), version_article: VERSION, consigne: CONSIGNE, resultats }, null, 2)));
 console.log(`\nRésultats complets : ${fichier.replace(chemin() + "/", "")}`);

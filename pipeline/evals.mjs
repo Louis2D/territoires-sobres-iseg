@@ -7,7 +7,7 @@
 //         node pipeline/evals.mjs redacteur v2 --cas R6-injection
 import fs from "node:fs";
 import YAML from "yaml";
-import { config, chemin, lireYaml, aujourdhui } from "./lib/config.mjs";
+import { config, chemin, lireYaml, aujourdhui, masquerMarques } from "./lib/config.mjs";
 import { briefer, rediger, prequalifier, verifierArticle, synthese, articleEnTexte } from "./lib/agents.mjs";
 import { journaliser } from "./lib/journal.mjs";
 
@@ -134,7 +134,7 @@ for (const agent of agents) {
   if (!casFiltre) {
     const court = rapport.modele.replace(/^claude-|-\d{8}$/g, "").replace(/[^a-z0-9.-]/gi, "");
     const fichier = chemin("data", "evals", `${agent}-${version}-${aujourdhui()}-${court}.json`);
-    fs.writeFileSync(fichier, JSON.stringify(rapport, null, 2));
+    fs.writeFileSync(fichier, masquerMarques(JSON.stringify(rapport, null, 2)));
     console.log(`→ ${reussis}/${resultats.length} réussis, rapport complet : ${fichier.replace(chemin() + "/", "")}`);
   }
   journaliser({ etape: "evals", agent, version_consignes: version, modele: rapport.modele, reussis, total: resultats.length, cout_usd: rapport.cout_usd });

@@ -8,7 +8,7 @@
 //         node pipeline/rediger.mjs --brief data/briefs/mon-brief.yml   (en local)
 import fs from "node:fs";
 import YAML from "yaml";
-import { config, grille, chemin, slugify, aujourdhui } from "./lib/config.mjs";
+import { config, grille, chemin, slugify, aujourdhui, masquerMarques } from "./lib/config.mjs";
 import { recupererSource, sourceUtilisable } from "./lib/sources.mjs";
 import { rediger, prequalifier, verifierArticle, synthese } from "./lib/agents.mjs";
 import { journaliser, resumeAppel } from "./lib/journal.mjs";
@@ -119,7 +119,7 @@ const corps = art.sections.map((s) => `## ${s.titre}\n\n${s.contenu.trim()}\n`).
 fs.writeFileSync(chemin("content", "articles", `${slug}.md`), `---\n${YAML.stringify(frontmatter)}---\n\n${corps}`);
 
 // 2. Le dossier complet de qualification (annexe IA : prompts, réponses complètes, versions).
-fs.writeFileSync(chemin("data", "qualifications", `${slug}.json`), JSON.stringify({ slug, brief, sources: sources.map(({ texte, ...s }) => s), versions }, null, 2));
+fs.writeFileSync(chemin("data", "qualifications", `${slug}.json`), masquerMarques(JSON.stringify({ slug, brief, sources: sources.map(({ texte, ...s }) => s), versions }, null, 2)));
 
 // 3. La fiche de relecture humaine, même grille, à remplir avant le merge.
 const fiche = chemin("data", "revues-humaines", `${slug}.yml`);
@@ -182,7 +182,7 @@ ${finale.prequalification.grille.faits.map((f) => `| ${f.fait.replace(/\|/g, "/"
 ${numeroIssue ? `Closes #${numeroIssue}` : ""}`;
 
 const sortie = process.env.SORTIE_PR || chemin("data", "derniere-redaction.md");
-fs.writeFileSync(sortie, pr);
+fs.writeFileSync(sortie, masquerMarques(pr));
 if (process.env.GITHUB_OUTPUT) {
   fs.appendFileSync(process.env.GITHUB_OUTPUT, `slug=${slug}\ndecision=${synth.decision}\nscore=${synth.total}\ntitre=${art.titre.replace(/\n/g, " ")}\n`);
 }

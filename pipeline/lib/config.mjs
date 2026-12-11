@@ -28,6 +28,19 @@ export function marquesInterdites() {
     .filter(Boolean);
 }
 
+/**
+ * Masque les marques interdites dans tout ce qui devient public (issues, PR, fichiers commités).
+ * Les agents reçoivent la liste en clair pour pouvoir l'appliquer, mais elle ne doit jamais
+ * apparaître dans le dépôt public : un blog qui ne cite pas ces marques ne les affiche pas non plus.
+ */
+export function masquerMarques(texte) {
+  let t = String(texte);
+  for (const m of marquesInterdites()) {
+    t = t.replace(new RegExp(`\\b${m.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "gi"), "[marque interdite]");
+  }
+  return t;
+}
+
 /** Consignes d'un agent, dans la version demandée (ou celle en production),
  *  avec les variables de la ligne éditoriale remplacées. */
 export function consignes(agent, version = config.versions_consignes[agent]) {

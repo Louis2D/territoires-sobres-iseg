@@ -1,7 +1,7 @@
 // Journal des actions : chaque exécution d'agent est tracée (preuve d'exécution,
 // annexe IA, coût). Format JSON Lines, une ligne par événement, commité dans le dépôt.
 import fs from "node:fs";
-import { chemin } from "./config.mjs";
+import { chemin, masquerMarques } from "./config.mjs";
 
 const FICHIER = chemin("data", "journal.jsonl");
 
@@ -11,7 +11,7 @@ export function journaliser(evenement) {
     execution: process.env.GITHUB_RUN_ID ? `gh-${process.env.GITHUB_RUN_ID}` : "local",
     ...evenement,
   };
-  fs.appendFileSync(FICHIER, JSON.stringify(ligne) + "\n");
+  fs.appendFileSync(FICHIER, masquerMarques(JSON.stringify(ligne)) + "\n");
   return ligne;
 }
 

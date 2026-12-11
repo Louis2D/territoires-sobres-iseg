@@ -2,6 +2,7 @@
 // Dans GitHub Actions, GITHUB_TOKEN et GITHUB_REPOSITORY sont fournis automatiquement
 // (moindre privilège : permissions déclarées dans chaque workflow).
 import YAML from "yaml";
+import { masquerMarques } from "./config.mjs";
 
 const API = "https://api.github.com";
 export const surGitHub = () => Boolean(process.env.GITHUB_TOKEN && process.env.GITHUB_REPOSITORY);
@@ -14,7 +15,7 @@ async function gh(methode, route, corps) {
       Accept: "application/vnd.github+json",
       "X-GitHub-Api-Version": "2022-11-28",
     },
-    body: corps ? JSON.stringify(corps) : undefined,
+    body: corps ? masquerMarques(JSON.stringify(corps)) : undefined, // rien de public ne contient les marques
   });
   if (!r.ok) throw new Error(`GitHub ${methode} ${route} : HTTP ${r.status} ${await r.text()}`);
   return r.status === 204 ? null : r.json();
