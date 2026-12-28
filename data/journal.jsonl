@@ -19,3 +19,4 @@
 {"date":"2026-12-11T15:33:19.877Z","execution":"gh-48814396164","etape":"prequalification","slug":"comment-prioriser-le-passage-en-led-de-l-eclairage-public-d","tour":1,"version_consignes":"v2","agent":"prequalificateur","modele":"claude-sonnet-5-5","jetons_entree":3491,"jetons_sortie":1969,"cout_usd":0.029,"duree_s":13.3,"score":75,"decision":"PUBLIER","decision_agent":"RÉVISER"}
 {"date":"2026-12-14T06:22:23.646Z","execution":"gh-49226399458","etape":"veille","signaux":13,"briefs":[]}
 {"date":"2026-12-21T06:16:40.838Z","execution":"gh-50741575366","etape":"veille","signaux":12,"briefs":[]}
+{"date":"2026-12-28T06:17:05.933Z","execution":"gh-52238082372","etape":"veille","signaux":17,"briefs":[]}
